@@ -1,0 +1,11 @@
+<!-- Tool launch file for recording sensors data-->
+<!-- run example: roslaunch navamap_sensors rosbag_record_rs_locally.launch output_file_path:={path_to_file} -->
+
+<launch>
+
+    <arg name="output_file_path" default="rs_D435.bag"/>
+    <arg name="topic_names"      default="/d435/aligned_depth_to_color/image_filtered /d435/color/image_rect_color"/>
+    
+    <node name="record" pkg="rosbag" type="record" args="-O $(arg output_file_path) $(arg topic_names)" />
+
+</launch>
