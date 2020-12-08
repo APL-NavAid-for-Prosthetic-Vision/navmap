@@ -47,7 +47,8 @@ vi:                     0.0
 handheld_base_controller_node:
   control_loop_rate:    50
   end_pause_distance:   0.2
-  octomap_padding:      1.0
+  #v_threshold:          0.1
+  #yaw_threshold:        0.175
 
 handheld_base_simulator_node:
   simulator_loop_rate:  50
@@ -71,7 +72,7 @@ handheld_base_map_converter:
   ugv_converted_map_topic:  '/ugv/map'
 
 ugv_odometry_estimator_node:
-  loop_rate:        30
+  loop_rate:        15
   tf_rate_tolerance: 0.02
   tf_correction_enable: True
   odom_frame: 't265_odom_frame'

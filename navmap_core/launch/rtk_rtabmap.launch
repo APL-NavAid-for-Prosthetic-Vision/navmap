@@ -36,10 +36,10 @@
     <arg name="localization"                default="true"/>
     <arg name="map_always_update"           default="false"/>
     <arg name="raytracing"                  default="true"/>
+    <arg name="rtabmap_detectionRate"       default="5"/>
     <arg name="grid_maxObstacleHeight"      default="0.5"/>
     <arg name="bayes_fullPredictionUpdate"  default="true"/>
   </include>
-  
 
   <!-- PUMA/CAPRA ENVIRONMENT -->
   <include file="$(find ugv_simulator)/launch/base/base_environment.launch">
