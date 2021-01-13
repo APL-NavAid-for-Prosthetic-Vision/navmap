@@ -1,12 +1,16 @@
 <launch>
   <!-- ********** RealSense cameras LAUNCH ********** -->	
   <arg name="serial_no_camera1"    	  default="943222110165"/>
-  <arg name="serial_no_camera2"    	  default="035722250269"/>        
+  <arg name="serial_no_camera2"    	  default="035722250269"/>
+  <arg name="enable_semanticSegmentation" default="true"/>        
   
   <include file="$(find navmap_sensors)/launch/rs_d455_t265_base.launch">
     <arg name="serial_no_camera1"        value="$(arg serial_no_camera1)"/>
     <arg name="serial_no_camera2"        value="$(arg serial_no_camera2)"/>
   </include>
+
+  <!-- Object Recognition node -->
+  <node if="$(arg enable_semanticSegmentation)" pkg="objectrecognition" type="objectrecognition_node.py" name="objectrecognition_node" />
 
   <!-- static TF of ground to where sensor would be -->
   <node pkg="tf" type="static_transform_publisher" name="base_to_t265_pose" args="0.0 0.0 0.0 0.0 0.0 0.0 /t265_pose_frame /base_link 100"/>
