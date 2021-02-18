@@ -1,34 +1,44 @@
 <launch>
   <!-- ********** RealSense cameras LAUNCH ********** -->	
-  <arg name="serial_no_camera1"    	  default="943222110165"/>
-  <arg name="serial_no_camera2"    	  default="035722250269"/>
-  <arg name="enable_semanticSegmentation" default="true"/>        
-  
+  <arg name="serial_no_camera1"    	      default="943222110165"/>
+  <arg name="serial_no_camera2"    	      default="035722250269"/>
+         
   <include file="$(find navmap_sensors)/launch/rs_d455_t265_base.launch">
     <arg name="serial_no_camera1"        value="$(arg serial_no_camera1)"/>
     <arg name="serial_no_camera2"        value="$(arg serial_no_camera2)"/>
   </include>
 
   <!-- Object Recognition node -->
+  <arg name="enable_semanticSegmentation" default="true"/> 
+
   <node if="$(arg enable_semanticSegmentation)" pkg="objectrecognition" type="objectrecognition_node.py" name="objectrecognition_node" />
 
   <!-- static TF of ground to where sensor would be -->
   <node pkg="tf" type="static_transform_publisher" name="base_to_t265_pose" args="0.0 0.0 0.0 0.0 0.0 0.0 /t265_pose_frame /base_link 100"/>
 
   <!-- APL rtabmap_ros -->
+  <!-- 
+    launch_prefix: {xterm -e gdb -ex run -args} 
+    rtabmap_args:  uinfo, udebug 
+  -->
+  <arg name="rtabmap_args"             default="--delete_db_on_start"/>
+  <arg name="launch_prefix"            default=""/>
+
   <include file="$(find rtabmap_ros)/launch/rtabmap_extOdom_jetson.launch" >
-    <arg name="rtabmap_args"            default="--delete_db_on_start"/>
-    <arg name="rtabmap_output"          default="screen"/>
-    <arg name="frame_id"                default="base_link"/>
-    <arg name="odom_topic"              default="/t265/odom/sample"/>
-    <arg name="rgb_topic"               default="/d400/color/image_rect"/>
-    <arg name="camera_info_topic"       default="/d400/color/camera_info"/>
-    <arg name="depth_topic"             default="/d400/aligned_depth_to_color/image_rect"/>
-    <arg name="depth_camera_info_topic" default="/d400/aligned_depth_to_color/camera_info"/>
-    <arg name="map_frame_id"            default="world"/> 
-    <arg name="localization"            default="false"/>
-    <arg name="map_always_update"       default="true"/>
-    <arg name="raytracing"              default="true"/>
-    <arg name="grid_maxObstacleHeight"  default="0.5"/>
+    <arg name="launch_prefix"                 default="$(arg launch_prefix)"/>
+    <arg name="rtabmap_args"                  default="$(arg rtabmap_args)"/>
+    <arg name="rtabmap_output"                default="screen"/>
+    <arg name="map_frame_id"                  default="world"/>
+    <arg name="frame_id"                      default="base_link"/>
+    <arg name="odom_topic"                    default="/t265/odom/sample"/>
+    <arg name="rgb_topic"                     default="/d400/color/image_rect"/>
+    <arg name="camera_info_topic"             default="/d400/color/camera_info"/>
+    <arg name="depth_topic"                   default="/d400/aligned_depth_to_color/image_rect"/>
+    <arg name="depth_camera_info_topic"       default="/d400/aligned_depth_to_color/camera_info"/>
+    <arg name="rgbd_semantic_detection_sync"  default="$(arg enable_semanticSegmentation)"/>
+    <arg name="localization"                  default="false"/>
+    <arg name="map_always_update"             default="false"/>
+    <arg name="raytracing"                    default="false"/>
+    <arg name="grid_maxObstacleHeight"        default="0.5"/>
   </include>
 </launch>

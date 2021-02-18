@@ -38,11 +38,11 @@ ugv_hardware_control_topic: '/hardware_control'
 ugv_odometry_topic:         '/t265/odom/sample' 
 
 # Initial Condition
-xi:                     0.0
-yi:                     0.0
-zi:                     0.0
-yawi:                   0.0
-vi:                     0.0
+#xi:                     0.0
+#yi:                     0.0
+#zi:                     0.0
+#yawi:                   0.0
+#vi:                     0.0
 
 handheld_base_controller_node:
   control_loop_rate:    50

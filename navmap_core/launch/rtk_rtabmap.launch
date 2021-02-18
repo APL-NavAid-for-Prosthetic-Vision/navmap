@@ -21,7 +21,7 @@
   <node pkg="tf" type="static_transform_publisher" name="base_to_t265_pose" args="0.0 0.0 0.0 0.0 0.0 0.0 /t265_pose_frame /body_link 100"/>
 
   <!-- Object Recognition node -->
-  <arg name="enable_semanticSegmentation" default="true"/>
+  <arg name="enable_semanticSegmentation" default="false"/>
   
   <node if="$(arg enable_semanticSegmentation)" pkg="objectrecognition" type="objectrecognition_node.py" name="objectrecognition_node" />
 
@@ -29,21 +29,22 @@
   <arg name="rtabmap_args"                  default=""/>
 
   <include file="$(find rtabmap_ros)/launch/rtabmap_extOdom_jetson.launch" >
-    <arg name="rtabmap_args"                default="$(arg rtabmap_args)"/>
-    <arg name="rtabmap_output"              default="log"/>
-    <arg name="map_frame_id"                default="world" /> 
-    <arg name="frame_id"                    default="body_link"/>
-    <arg name="odom_topic"                  default="/t265/odom/sample"/>
-    <arg name="rgb_topic"                   default="/d400/color/image_rect"/>
-    <arg name="camera_info_topic"           default="/d400/color/camera_info"/>
-    <arg name="depth_topic"                 default="/d400/aligned_depth_to_color/image_rect"/>
-    <arg name="depth_camera_info_topic"     default="/d400/aligned_depth_to_color/camera_info"/>
-    <arg name="localization"                default="true"/>
-    <arg name="map_always_update"           default="false"/>
-    <arg name="raytracing"                  default="true"/>
-    <arg name="rtabmap_detectionRate"       default="5"/>
-    <arg name="grid_maxObstacleHeight"      default="0.5"/>
-    <arg name="bayes_fullPredictionUpdate"  default="true"/>
+    <arg name="rtabmap_args"                  default="$(arg rtabmap_args)"/>
+    <arg name="rtabmap_output"                default="log"/>
+    <arg name="map_frame_id"                  default="world" /> 
+    <arg name="frame_id"                      default="body_link"/>
+    <arg name="odom_topic"                    default="/t265/odom/sample"/>
+    <arg name="rgb_topic"                     default="/d400/color/image_rect"/>
+    <arg name="camera_info_topic"             default="/d400/color/camera_info"/>
+    <arg name="depth_topic"                   default="/d400/aligned_depth_to_color/image_rect"/>
+    <arg name="depth_camera_info_topic"       default="/d400/aligned_depth_to_color/camera_info"/>
+    <arg name="rgbd_semantic_detection_sync"  default="$(arg enable_semanticSegmentation)"/>
+    <arg name="localization"                  default="true"/>
+    <arg name="map_always_update"             default="false"/>
+    <arg name="raytracing"                    default="true"/>
+    <arg name="rtabmap_detectionRate"         default="5"/>
+    <arg name="grid_maxObstacleHeight"        default="0.5"/>
+    <arg name="bayes_fullPredictionUpdate"    default="true"/>
   </include>
 
   <!-- PUMA/CAPRA ENVIRONMENT -->
@@ -54,7 +55,7 @@
   </include>
 
   <!-- PUMA/CAPRA PLATFORM -->
-  <!-- ctrl_prefix_args : {xterm -e gdb -ex run -args} launch-prefix args to pass for gdb debugging for the controller node-->
+  <!-- ctrl_prefix_args : {xterm -e gdb -ex run - -args} launch-prefix args to pass for gdb debugging for the controller node-->
   <include file="$(find ugv_simulator)/launch/base/base_platform.launch">
     <arg name="ugv_name"            value="$(arg biped_name)"/>
     <arg name="platform_yaml"       value="$(arg ugv_config_file_path)" />
