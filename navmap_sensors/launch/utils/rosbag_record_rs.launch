@@ -3,15 +3,17 @@
 
 <launch>
 
-    <arg name="output_file_path"             default="/home/slamr01/user_workspace/rtabmap_depthMode_d455_t265.bag"/>
+    <arg name="output"                       default="screen"/> 
+    <arg name="output_file_path"             default="/home/slamr01/user_workspace/sensors_d455_t265.bag"/>
     <arg name="depth_topic"                  default="/d400/aligned_depth_to_color/image_rect"/>
     <arg name="odom_topic"                   default="/t265/odom/sample"/>
     <arg name="rgb_topic"                    default="/d400/color/image_rect"/>
     <arg name="camera_info_topic"            default="/d400/color/camera_info"/>
     <arg name="depth_topic_raw"              default="/d400/aligned_depth_to_color/image_raw"/>
     <arg name="rgb_topic_raw"                default="/d400/color/image_raw"/>
-    <arg name="topic_names"      default="$(arg odom_topic) $(arg rgb_topic) $(arg depth_topic) $(arg camera_info_topic) $(arg depth_topic_raw) $(arg rgb_topic_raw)"/>
+    <arg name="tf"                           default="/tf /tf_static"/>
+    <arg name="topic_names"      default="$(arg odom_topic) $(arg rgb_topic) $(arg depth_topic) $(arg camera_info_topic) $(arg depth_topic_raw) $(arg rgb_topic_raw) $(arg tf)"/>
     
-    <node name="record" pkg="rosbag" type="record" args="-O $(arg output_file_path) $(arg topic_names)" />
+    <node name="record" pkg="rosbag" type="record" args="-O $(arg output_file_path) $(arg topic_names)" output="$(arg output)" />
 
 </launch>
