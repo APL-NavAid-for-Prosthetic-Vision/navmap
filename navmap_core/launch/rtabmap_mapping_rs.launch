@@ -25,7 +25,7 @@
     launch_prefix: {xterm -e gdb -ex run -args} 
     rtabmap_args:  uinfo, udebug 
   -->
-  <arg name="rtabmap_args"             default="- -delete_db_on_start"/>
+  <arg name="rtabmap_args"             default="--delete_db_on_start"/>
   <arg name="launch_prefix"            default=""/>
 
   <include file="$(find rtabmap_ros)/launch/rtabmap_extOdom_jetson.launch" >
