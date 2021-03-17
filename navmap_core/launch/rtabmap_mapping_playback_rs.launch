@@ -1,5 +1,4 @@
 <launch>
-  
   <!-- Object Recognition node -->
   <arg name="enable_semanticSegmentation" default="false"/>
   <arg name="model_classes_file_path"     default="$(find navmap_core)/config/deeplabv3_class_names_architecture.yaml" />
@@ -36,7 +35,7 @@
     <arg name="localization"                  default="false"/>
     <arg name="map_always_update"             default="false"/>
     <arg name="raytracing"                    default="false"/>
-    <arg name="grid_maxObstacleHeight"        default="0.5"/>
+    <arg name="grid_maxObstacleHeight"        default="1.2"/>
     <arg name="orb_cuda"                      default="false" />
     <arg name="model_classes_file_path"       default="$(arg model_classes_file_path)"/>
   </include>
@@ -47,11 +46,10 @@
   <arg name="tf_prefix_camera1"             default="$(arg camera1)"/>
   <arg name="tf_prefix_camera2"             default="$(arg camera2)"/>
 
-  <node pkg="tf" type="static_transform_publisher" name="t265_to_d400" args="0.0 0.0 -0.03 0.0 0.0 0.0 /$(arg tf_prefix_camera1)_link /$(arg tf_prefix_camera2)_link 100"/>
   <!-- static TF of ground to where sensor would be -->
-  <node pkg="tf" type="static_transform_publisher" name="base_to_t265_pose" args="0.0 0.0 0.0 0.0 0.0 0.0 /t265_odom_frame /base_link 100"/>
+  <node pkg="tf" type="static_transform_publisher" name="base_to_t265_pose" args="0.0 0.0 0.0 0.0 0.0 0.0 /t265_pose_frame /base_link 100"/>
   
-  <arg name="rosbag_file_path" default="/home/norenn1/projects/SLAMR01/rosbags/rtabmap_depthMode_d455_t265.bag" />
+  <arg name="rosbag_file_path" default="/home/norenn1/projects/SLAMR01/rosbags/sensors_d455_t265.bag" />
 
   <node name="player" pkg="rosbag" type="play" args="--clock $(arg rosbag_file_path)" output="screen" />
 
