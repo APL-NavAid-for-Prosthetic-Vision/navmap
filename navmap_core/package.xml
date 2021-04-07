@@ -17,5 +17,8 @@
 
   <run_depend>roscpp</run_depend>
 
+  <!-- added by APL -->
+  <run_depend>navmap_sensors</run_depend>
+  <run_depend>rtabmap_ros</run_depend>
 
 </package>

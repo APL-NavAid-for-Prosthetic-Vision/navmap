@@ -20,6 +20,8 @@
   <arg name="depth_fps"                 default="15"/>
   <arg name="color_fps"                 default="15"/>
   <arg name="json_file_path"            default="$(find navmap_sensors)/config/d455/d455_high_accuracy.json"/>
+  <arg name="record_rosbag"             default="false" />
+  <arg name="filters"                   default=""/>
   
   <group ns="$(arg camera1)">
     <include file="$(find realsense2_camera)/launch/includes/nodelet.launch.xml">
@@ -43,7 +45,7 @@
       <arg name="tf_prefix"		          value="$(arg tf_prefix_camera2)"/>
       <arg name="initial_reset"         value="$(arg initial_reset)"/>
       <arg name="align_depth"           value="true"/>
-      <arg name="filters"               value="pointcloud"/>
+      <arg name="filters"               value="$(arg filters)"/>
       <arg name="color_width"           value="$(arg color_width)"/>
       <arg name="color_height"          value="$(arg color_height)"/>
       <arg name="depth_width"           value="$(arg depth_width)"/>
@@ -85,4 +87,8 @@
 
   <node pkg="tf" type="static_transform_publisher" name="t265_to_d400" args="0.0 0.0 -0.03 0.0 0.0 0.0 /$(arg tf_prefix_camera1)_link /$(arg tf_prefix_camera2)_link 100"/>
   
+  <group if="$(arg record_rosbag)">
+    <include file="$(find navmap_sensors)/launch/utils/rosbag_record_rs.launch" />
+  </group>
+
 </launch>

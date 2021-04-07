@@ -1,6 +1,6 @@
 <launch>
 
-    <arg name="rviz_config" default="$(find navmap_core)/config/rviz/base_rtk_rs_perception.rviz"/>
+    <arg name="rviz_config" default="$(find navmap_core)/config/rviz/rtk_rs_perception.rviz"/>
 
 
     <node name="rviz" pkg="rviz" type="rviz" args="-d $(arg rviz_config)" required="true"/>
