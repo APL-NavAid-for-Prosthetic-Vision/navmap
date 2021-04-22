@@ -1,6 +1,9 @@
 # THIS IS THE STRUCTURE REQUIRED FOR RTABMAP in SEMANTIC SEGMENTATION MODE
 
 static:
+  unknown:
+    id: 0
+    color: [0, 0, 0]
   wall: 
     id: 1
     color: [120, 120, 120] 
@@ -91,21 +94,12 @@ static:
   base;pedestal;stand: 
     id: 41
     color: [255, 122, 8]
-  box: 
-    id: 42
-    color: [0, 255, 20]
   column;pillar: 
     id: 43
     color: [255, 8, 41]
   signboard;sign: 
     id: 44
     color: [255, 5, 153]
-  chest;of;drawers;chest;bureau;dresser: 
-    id: 45
-    color: [6, 51, 255]
-  counter: 
-    id: 46
-    color: [235, 12, 255]
   sand: 
     id: 47
     color: [160, 150, 20]
@@ -172,9 +166,6 @@ static:
   bench: 
     id: 70
     color: [194, 255, 0]
-  countertop: 
-    id: 71
-    color: [0, 143, 255]
   stove;kitchen;stove;range;kitchen;range;cooking;stove: 
     id: 72
     color: [51, 255, 0]
@@ -229,9 +220,6 @@ static:
   ottoman;pouf;pouffe;puff;hassock:
     id: 98
     color: [255, 153, 0]
-  buffet;counter;sideboard: 
-    id: 100
-    color: [255, 112, 0]
   poster;posting;placard;notice;bill;card: 
     id: 101
     color: [143, 255, 0]
@@ -324,6 +312,21 @@ static:
     color: [255, 214, 0]
   
 movable:
+  box: 
+    id: 42
+    color: [0, 255, 20]
+  chest;of;drawers;chest;bureau;dresser: 
+    id: 45
+    color: [6, 51, 255]
+  counter: 
+    id: 46
+    color: [235, 12, 255]
+  countertop: 
+    id: 71
+    color: [0, 143, 255]
+  buffet;counter;sideboard: 
+    id: 100
+    color: [255, 112, 0]
   van: 
     id: 103
     color: [163, 255, 0]
