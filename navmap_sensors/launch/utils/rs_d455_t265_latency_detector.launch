@@ -1,0 +1,11 @@
+<launch>
+
+    <include file="$(find navmap_sensors)/launch/rs_d455_t265_base.launch">
+        <arg name="depth_fps"                 value="60"/>
+        <arg name="color_fps"                 value="60"/>
+    </include>
+
+   <node pkg="navmap_sensors" type="t265_d455_latency_detector.py" name="latency_detector" output="screen">
+   </node>
+
+</launch>
