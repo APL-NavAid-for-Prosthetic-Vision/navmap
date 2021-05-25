@@ -1,7 +1,7 @@
 <launch>
   <!-- Object Recognition node -->
   <arg name="enable_semanticSegmentation" default="true"/>
-  <arg name="model_ckpt"                  default="$(env HOME)/user_workspace/models_weights/mobilenetv2/"/>
+  <arg name="model_ckpt"                  default="$(env HOME)/slamr01_workspace/models_weights/mobilenetv2/"/>
   <arg name="model_classes_file_path"     default="$(find navmap_core)/config/sceneParse150_class_name_architecture.yaml" />
 
   <node if="$(arg enable_semanticSegmentation)" pkg="objectrecognition" type="objectrecognition_node.py" name="objectrecognition_node" >
@@ -19,8 +19,8 @@
   <arg name="rtabmap_workingDirectory" default="~/projects/SLAMR01/workspace_rtabmap/rtabmap"/>
   <arg name="database_path"            default="~/projects/SLAMR01/workspace_rtabmap/rtabmap_map.db"/>
   -->
-  <arg name="rtabmap_workingDirectory" default="~/user_workspace/.rtabmap"/>
-  <arg name="database_path"            default="~/user_workspace/rtabmap.db"/>
+  <arg name="rtabmap_workingDirectory" default="~/slamr01_workspace/.rtabmap"/>
+  <arg name="database_path"            default="~/slamr01_workspace/rtabmap.db"/>
   <arg name="use_sim_time"             default="true"/> 
 
   <include file="$(find rtabmap_ros)/launch/rtabmap_extOdom_jetson.launch" >

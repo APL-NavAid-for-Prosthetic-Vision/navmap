@@ -1,5 +1,5 @@
 <launch>
-  <arg name="device_type_camera1"    		default="d455"/> <!-- Note: using regular expression. match D435, D435i, D415... -->
+  <arg name="device_type_camera1"    		default="d435i"/> <!-- Note: using regular expression. match D435, D435i, D415... -->
   <arg name="serial_no_camera1"    			default=""/>
   <arg name="camera1"              			default="d400"/>
   <arg name="tf_prefix_camera1"         default="$(arg camera1)"/>
@@ -24,7 +24,7 @@
       <arg name="tf_prefix"		          value="$(arg tf_prefix_camera1)"/>
       <arg name="initial_reset"         value="$(arg initial_reset)"/>
       <arg name="align_depth"           value="true"/>
-      <arg name="filters"               value="pointcloud"/>
+      <arg name="filters"               value=""/>
       <arg name="color_width"           value="$(arg color_width)"/>
       <arg name="color_height"          value="$(arg color_height)"/>
       <arg name="depth_width"           value="$(arg depth_width)"/>

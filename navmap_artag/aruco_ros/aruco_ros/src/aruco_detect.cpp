@@ -302,13 +302,31 @@ public:
         markers[i].draw(inImage, cv::Scalar(0, 0, 255), 2);
         int lineType = cv::LINE_8;
         cv::Point marker_points[1][4];
-        marker_points[0][0] = markers[i][0];
-        marker_points[0][1] = markers[i][1];
-        marker_points[0][2] = markers[i][2];
-        marker_points[0][3] = markers[i][3];
+        
+        double area = 0.5 * abs(markers[i][0].x*markers[i][1].y + markers[i][1].x*markers[i][2].y + 
+                                markers[i][2].x*markers[i][3].y + markers[i][3].x*markers[i][0].y - 
+                                markers[i][1].x*markers[i][0].y - markers[i][2].x*markers[i][1].y - 
+                                markers[i][3].x*markers[i][2].y - markers[i][0].x*markers[i][3].y);
+        double scale = 0.5;
+        int length = int(sqrt(area) * scale);
+        int center_x = int(0.25 *(markers[i][0].x + markers[i][1].x + markers[i][2].x + markers[i][3].x));
+        int center_y = int(0.25 *(markers[i][0].y + markers[i][1].y + markers[i][2].y + markers[i][3].y));
+
+        marker_points[0][0] = cv::Point(center_x-length/2, center_y-length/2);
+        marker_points[0][1] = cv::Point(center_x+length/2, center_y-length/2);
+        marker_points[0][2] = cv::Point(center_x+length/2, center_y+length/2);
+        marker_points[0][3] = cv::Point(center_x-length/2, center_y+length/2);
         const cv::Point* ppt[1] = { marker_points[0] };
         int npt[] = { 4 };
         cv::fillPoly(outImage, ppt, npt, 1, cv::Scalar(255, 255, 255), lineType);
+
+        // marker_points[0][0] = markers[i][0];
+        // marker_points[0][1] = markers[i][1];
+        // marker_points[0][2] = markers[i][2];
+        // marker_points[0][3] = markers[i][3];
+        // const cv::Point* ppt[1] = { marker_points[0] };
+        // int npt[] = { 4 };
+        // cv::fillPoly(outImage, ppt, npt, 1, cv::Scalar(255, 255, 255), lineType);
 
       }
 
