@@ -25,12 +25,14 @@
  authors and should not be interpreted as representing official policies, either expressed
  or implied, of Rafael Muñoz Salinas.
  ********************************/
+// MODIFIED VERSION OF SIMPLE_SINGLE.CPP FROM ARUCO_ROS 
+// DEVELOPED BY APL
 /**
- * @file simple_single.cpp
- * @author Bence Magyar
+ * @file aruco_detect.cpp
+ * @author Adam Polevoy
  * @date June 2012
  * @version 0.1
- * @brief ROS version of the example named "simple" in the ArUco software package.
+ * @brief ROS version of the example named "simple" in the ArUco software package (modified by APL)
  */
 
 #include <iostream>
@@ -87,6 +89,7 @@ private:
 
   double marker_size;           // Marker size
   std::vector<int> marker_ids;  // Marks IDs
+  double display_scale;
 
   ros::NodeHandle nh; // Node handle
 
@@ -127,6 +130,7 @@ public:
     float min_marker_size; // percentage of image area
     nh.param<float>("min_marker_size", min_marker_size, 0.02);
     nh.param<double>("marker_size", marker_size, 0.05);
+    nh.param<double>("display_scale", display_scale, 1.0);
 
     // Marker IDs
     std::string marker_ids_string;
@@ -307,8 +311,7 @@ public:
                                 markers[i][2].x*markers[i][3].y + markers[i][3].x*markers[i][0].y - 
                                 markers[i][1].x*markers[i][0].y - markers[i][2].x*markers[i][1].y - 
                                 markers[i][3].x*markers[i][2].y - markers[i][0].x*markers[i][3].y);
-        double scale = 0.5;
-        int length = int(sqrt(area) * scale);
+        int length = int(sqrt(area) * display_scale);
         int center_x = int(0.25 *(markers[i][0].x + markers[i][1].x + markers[i][2].x + markers[i][3].x));
         int center_y = int(0.25 *(markers[i][0].y + markers[i][1].y + markers[i][2].y + markers[i][3].y));
 

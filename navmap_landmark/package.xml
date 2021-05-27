@@ -1,17 +1,12 @@
 <?xml version="1.0"?>
 <package format="2">
-  <name>aruco_ros</name>
+  <name>navmap_landmark</name>
   <version>2.1.1</version>
   <description>
-    The ARUCO Library has been developed by the Ava group of the Univeristy of Cordoba(Spain).
-    It provides real-time marker based 3D pose estimation using AR markers.
+    Generates landmarks for navmap
   </description>
-  <maintainer email="bence.magyar.robotics@gmail.com">Bence Magyar</maintainer>
+  <maintainer email="adam.polevoy@jhu.edu">Adam Polevoy</maintainer>
   <license>BSD</license>
-  <url type="website">http://www.uco.es/investiga/grupos/ava/node/26</url>
-  <author email="rmsalinas@uco.es">Rafael Muñoz Salinas</author>
-  <author email="bence.magyar@pal-robotics.com">Bence Magyar</author>
-
   <buildtool_depend>catkin</buildtool_depend>
 
   <depend>cv_bridge</depend>
@@ -22,6 +17,8 @@
   <depend>tf</depend>
   <depend>aruco</depend>
   <depend>aruco_msgs</depend>
+  <depend>aruco_ros</depend>
   <depend>sensor_msgs</depend>
   <depend>visualization_msgs</depend>
+  <depend>rtabmap_ros</depend>
 </package>
