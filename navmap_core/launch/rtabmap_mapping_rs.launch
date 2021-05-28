@@ -12,7 +12,7 @@
   <arg name="enable_semanticSegmentation" default="true"/>
   <arg name="model_ckpt"                  default="$(env HOME)/user_workspace/models_weights/MobilenetV2_LateDropout"/>
   <arg name="model_classes_file_path"     default="$(find navmap_core)/config/sceneParse150_class_name_architecture.yaml" />
-  <arg name="img_rows"                    default="480"/>
+  <arg name="img_rows"                    default="320"/>
   <arg name="output"                      default="log"/>
   
   <node if="$(arg enable_semanticSegmentation)" pkg="objectrecognition" type="objectrecognition_node.py" name="objectrecognition_node" output="$(arg output)" >
@@ -50,6 +50,7 @@
     <arg name="rgbd_semantic_detection_sync"  default="$(arg enable_semanticSegmentation)"/>
     <arg name="localization"                  default="false"/>
     <arg name="map_always_update"             default="true"/>
+    <arg name="rtabmap_detectionRate"         default="6"/>
     <arg name="grid_maxObstacleHeight"        default="0.5"/>
     <arg name="model_classes_file_path"       default="$(arg model_classes_file_path)"/>
     <arg name="queue_size_rgbd"               default="$(arg queue_size_rgbd)"/>  
