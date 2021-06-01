@@ -20,7 +20,7 @@
   <arg name="depth_fps"                 default="15"/>
   <arg name="color_fps"                 default="15"/>
   <arg name="json_file_path"            default="$(find navmap_sensors)/config/d455/d455_high_accuracy.json"/>
-  <arg name="record_rosbag"             default="true" />
+  <arg name="record_rosbag"             default="false" />
   <arg name="filters"                   default=""/>
   
   <group ns="$(arg camera1)">
