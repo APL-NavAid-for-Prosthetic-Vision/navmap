@@ -238,8 +238,6 @@ public:
         if (std::find(marker_ids.begin(), marker_ids.end(), markers[i].id) == marker_ids.end())
           return;
 
-        std::cout << "Found marker id: " << markers[i].id << std::endl;
-
         // get transform
         tf::Transform transform = aruco_ros::arucoMarker2Tf(markers[i]);
         tf::StampedTransform cameraToReference;
@@ -272,10 +270,6 @@ public:
         srv.request.landmarks = landmarks;
         if (!insert_landmark_client.call(srv))
           ROS_ERROR("Failed to call service LandmarksInsert");
-      }
-      else
-      {
-        ROS_ERROR("NO LANDMARKS");
       }
 
       return;
