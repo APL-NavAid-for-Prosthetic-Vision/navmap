@@ -4,7 +4,7 @@
 <launch>
 
     <arg name="output"                       default="screen"/> 
-    <arg name="output_file_path"             default="/home/slamr01/slamr01_workspace/sensors_d455_t265.bag"/>
+    <arg name="output_file_path"             default="/home/slamr01/user_workspace/sensors_d455_t265.bag"/>
     <arg name="depth_topic"                  default="/d400/aligned_depth_to_color/image_rect"/>
     <arg name="odom_topic"                   default="/t265/odom/sample"/>
     <arg name="rgb_topic"                    default="/d400/color/image_rect"/>
