@@ -218,7 +218,7 @@ public:
     {
 
       // Get image
-      cv_ptr = cv_bridge::toCvCopy(img, sensor_msgs::image_encodings::RGB8);
+      cv_ptr = cv_bridge::toCvCopy(img, sensor_msgs::image_encodings::TYPE_8UC3);
       inImage = cv_ptr->image;
 
       // detection results will go into "markers"
@@ -237,6 +237,8 @@ public:
         // only publishing the selected marker
         if (std::find(marker_ids.begin(), marker_ids.end(), markers[i].id) == marker_ids.end())
           return;
+
+        std::cout << "Found marker id: " << markers[i].id << std::endl;
 
         // get transform
         tf::Transform transform = aruco_ros::arucoMarker2Tf(markers[i]);
@@ -264,10 +266,17 @@ public:
       }
 
       // Client
-      rtabmap_ros::LandmarksInsert srv;
-      srv.request.landmarks = landmarks;
-      if (!insert_landmark_client.call(srv))
-        ROS_ERROR("Failed to call service LandmarksInsert");
+      if (landmarks.size() > 0)
+      {
+        rtabmap_ros::LandmarksInsert srv;
+        srv.request.landmarks = landmarks;
+        if (!insert_landmark_client.call(srv))
+          ROS_ERROR("Failed to call service LandmarksInsert");
+      }
+      else
+      {
+        ROS_ERROR("NO LANDMARKS");
+      }
 
       return;
     }
