@@ -9,8 +9,8 @@
   <param name="/platform_names"     value="handheld_base"/>
 
   <!-- ********** RealSense cameras LAUNCH ********** -->	
-  <arg name="serial_no_camera1"    	      default="943222110165"/>
-  <arg name="serial_no_camera2"    	      default="035722250269"/> 
+  <arg name="serial_no_camera1"    	  default="943222110165"/>
+  <arg name="serial_no_camera2"    	  default="035722250269"/> 
 
   <include file="$(find navmap_sensors)/launch/rs_d455_t265_base.launch">
     <arg name="serial_no_camera1"               value="$(arg serial_no_camera1)"/>
