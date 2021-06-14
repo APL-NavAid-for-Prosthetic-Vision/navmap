@@ -4,8 +4,10 @@
 <launch>
 
   <!-- GENERAL -->
-  <param name="/platform_names"   value="ugv_base"/>
+  <arg name="platform_name"       default="ugv_base"/> 
   <arg name="use_rviz"            default="true"/>
+
+  <param name="/platform_names"   value="$(arg platform_name)"/>
 
   <!-- ENVIRONMENT -->
   <include file="$(find ugv_simulator)/launch/base/base_environment.launch">
@@ -16,10 +18,19 @@
 
   <!-- PLATFORMS -->
   <include file="$(find ugv_simulator)/launch/base/base_platform.launch">
-    <arg name="ugv_name"          value="ugv_base"/>
+    <arg name="ugv_name"          value="$(arg platform_name)"/>
     <arg name="platform_yaml"     value="$(find navmap_core)/config/sim_platform.yaml"/>
   </include>
 
+  <!-- GOAL NODE -->
   <node name="ugv_goal_node" pkg="ugv_goal" type="ugv_goal_node" output="screen"/>
+
+
+  <!-- Goal manager -->
+  <node name="goal_manager" pkg="navmap_control" type="goal_manager.py" output="screen">
+    <param name="platform_name"     value="$(arg platform_name)"/>
+    <param name="landmark_id_topic" value="/goal_manager/landmark_id"/>
+    <param name="pose_topic"        value="/goal_manager/pose"/>
+  </node>
 
 </launch>

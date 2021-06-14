@@ -3,11 +3,9 @@
 # urdf_file specified as argument in launch file 
 # Launch files flags set internal to launch file
 
-# ugv_name:                   'biped'
-# use_simulator:              true
-# use_controller:             true
-# use_platform_map:           false
-
+use_simulator:              true
+use_controller:             true
+use_platform_map:           false
 
 # Biped
 urdf_plant_file:            'ugv/Biped/BipedPlant.urdf'
