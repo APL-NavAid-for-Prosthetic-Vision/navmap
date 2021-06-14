@@ -45,6 +45,8 @@ class GoalManager:
         # Publishers
         self.goals_publisher = rospy.Publisher("/goal_manager/goals", Goals, queue_size=1)
 
+        # Other variables
+        self.cnt = 0
 
         # spin
         rospy.spin()
@@ -60,7 +62,8 @@ class GoalManager:
 
         # Convert to goal message
         goal = Goal()
-        goal.target_id = "manual_navmap"
+        goal.target_id = "manual_navmap" + str(self.cnt)
+        self.cnt = self.cnt + 1
         goal.pose = msg
         goal.velocity = 0.0
         goal.pause_time = 1.0
