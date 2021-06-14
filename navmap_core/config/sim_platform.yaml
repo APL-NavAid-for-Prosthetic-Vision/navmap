@@ -1,0 +1,40 @@
+# Platform specific parameters 
+# ugv_name must be specified as argument in launch file 
+# urdf_file specified as argument in launch file 
+# Launch files flags set internal to launch file
+
+# ugv_name:                   'biped'
+# use_simulator:              true
+# use_controller:             true
+# use_platform_map:           false
+
+
+# Biped
+urdf_plant_file:            'ugv/Biped/BipedPlant.urdf'
+control_config_file:        'BipedFMP.xml'
+hardware_config_file:       'ugv/Biped/BipedHardware.xml'
+
+ugv_hardware_control_topic: '/hardware_control'
+ugv_odometry_topic:         '/t265/odom/sample' 
+
+# Initial Condition
+xi:                     5.5
+yi:                     1.0
+zi:                     0.3
+yawi:                   0.0
+vi:                     0.0
+
+$(arg ugv_name)_controller_node:
+  control_loop_rate:    50
+  end_pause_distance:   0.2
+
+$(arg ugv_name)_simulator_node:
+  simulator_loop_rate:  50
+  launch_delay:         0.0
+
+$(arg ugv_name)_interface_node:
+  interface_loop_rate:  100
+  launch_delay:         0.0
+
+$(arg ugv_name)_state_publisher:
+  tf_prefix: '$(arg ugv_name)'

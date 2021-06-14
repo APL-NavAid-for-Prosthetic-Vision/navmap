@@ -1,0 +1,25 @@
+<!-- launch file for grp4400 simulation in halls_shorter map
+     (default for base_environment and base_platform)
+-->
+<launch>
+
+  <!-- GENERAL -->
+  <param name="/platform_names"   value="ugv_base"/>
+  <arg name="use_rviz"            default="true"/>
+
+  <!-- ENVIRONMENT -->
+  <include file="$(find ugv_simulator)/launch/base/base_environment.launch">
+    <arg name="environment_yaml"  value="$(find navmap_core)/config/sim_environment.yaml"/>
+    <arg name="rviz_config"       value="$(find navmap_core)/config/rviz/rtk_sim.rviz"/>
+    <arg name="use_rviz"          value="$(arg use_rviz)"/>
+  </include>
+
+  <!-- PLATFORMS -->
+  <include file="$(find ugv_simulator)/launch/base/base_platform.launch">
+    <arg name="ugv_name"          value="ugv_base"/>
+    <arg name="platform_yaml"     value="$(find navmap_core)/config/sim_platform.yaml"/>
+  </include>
+
+  <node name="ugv_goal_node" pkg="ugv_goal" type="ugv_goal_node" output="screen"/>
+
+</launch>
