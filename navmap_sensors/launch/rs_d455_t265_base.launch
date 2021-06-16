@@ -59,6 +59,11 @@
     </include>
   </group>
 
+  <!-- Adjust t265 timestamp based on measured latency -->
+  <!-- <node pkg="navmap_sensors" type="t265_latency_corrector.py" name="latency_corrector">
+      <param name="latency"             value="-0.027824441591899"/>
+  </node> -->
+
   <!-- rgb image rectification -->
   <arg name="camera_raw_topic"         default="/d400/color/image_raw"/>
   <arg name="camera_info_topic"        default="/d400/color/camera_info"/>

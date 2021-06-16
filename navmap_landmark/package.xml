@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>navmap_landmark</name>
+  <version>2.1.1</version>
+  <description>
+    Generates landmarks for navmap
+  </description>
+  <maintainer email="adam.polevoy@jhu.edu">Adam Polevoy</maintainer>
+  <license>BSD</license>
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>cv_bridge</depend>
+  <depend>dynamic_reconfigure</depend>
+  <depend>geometry_msgs</depend>
+  <depend>image_transport</depend>
+  <depend>roscpp</depend>
+  <depend>tf</depend>
+  <depend>aruco</depend>
+  <depend>aruco_msgs</depend>
+  <depend>aruco_ros</depend>
+  <depend>sensor_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>rtabmap_ros</depend>
+</package>

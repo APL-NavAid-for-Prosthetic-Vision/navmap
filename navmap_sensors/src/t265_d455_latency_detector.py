@@ -3,11 +3,8 @@ import numpy as np
 
 # ROS Imports
 import rospy
-from geometry_msgs.msg import Vector3Stamped
-from geometry_msgs.msg import PointStamped
 from sensor_msgs.msg import Image
 from nav_msgs.msg import Odometry
-from tf import TransformListener
 from cv_bridge import CvBridge
 
 

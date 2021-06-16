@@ -1,0 +1,31 @@
+<launch>
+
+    <!-- Aruco Parameters -->
+    <arg name="markerId"                    default="4 0"/>
+    <arg name="markerSize"                  default="0.1"/>    <!-- in m -->
+
+    <!-- ROS Topics -->
+    <arg name="realsense_img_topic"         default="/d400/color/image_rect"/>
+    <arg name="cam_info_topic"              default="/d400/color/camera_info"/>
+
+    <!-- TF Frames -->
+    <arg name="camera_frame"                default="d400_color_optical_frame"/>
+
+    <!-- Launch camera -->
+    <include file="$(find navmap_sensors)/launch/rs_d455_base.launch">
+        <arg name="color_fps"               value="30"/>
+    </include>
+
+    <!-- Launch aruco -->
+    <node pkg="aruco_ros" type="aruco_detect" name="aruco_detect" output="screen">
+        <remap from="/camera_info"          to="$(arg cam_info_topic)"/>
+        <remap from="/image"                to="$(arg realsense_img_topic)"/>
+        <param name="image_is_rectified"    value="True"/>
+        <param name="marker_size"           value="$(arg markerSize)"/>
+        <param name="marker_id"             value="$(arg markerId)"/>
+        <param name="reference_frame"       value=""/>
+        <param name="camera_frame"          value="$(arg camera_frame)"/>
+        <param name="marker_frame"          value="aruco_marker_frame"/>
+    </node>
+
+</launch>
