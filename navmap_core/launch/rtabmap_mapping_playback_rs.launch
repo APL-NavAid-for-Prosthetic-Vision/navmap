@@ -22,6 +22,11 @@
   <arg name="rtabmap_workingDirectory" default="~/user_workspace/.rtabmap"/>
   <arg name="database_path"            default="~/user_workspace/rtabmap.db"/>
   <arg name="use_sim_time"             default="true"/> 
+  <arg if="$(arg enable_semanticSegmentation)"     name="queue_size_rgbd"  default="200"/>
+  <arg unless="$(arg enable_semanticSegmentation)" name="queue_size_rgbd"  default="30"/>
+
+  <arg if="$(arg enable_semanticSegmentation)"     name="queue_size"  default="1"/>
+  <arg unless="$(arg enable_semanticSegmentation)" name="queue_size"  default="200"/>
 
   <include file="$(find rtabmap_ros)/launch/rtabmap_extOdom_jetson.launch" >
     <arg name="launch_prefix"                 default="$(arg launch_prefix)"/>
@@ -39,11 +44,16 @@
     <arg name="depth_camera_info_topic"       default="/d400/aligned_depth_to_color/camera_info"/>
     <arg name="rgbd_semantic_detection_sync"  default="$(arg enable_semanticSegmentation)"/>
     <arg name="localization"                  default="false"/>
-    <arg name="map_always_update"             default="false"/>
-    <arg name="raytracing"                    default="false"/>
-    <arg name="grid_maxObstacleHeight"        default="1.2"/>
-    <arg name="orb_cuda"                      default="false" />
+    <arg name="map_always_update"             default="true"/>
+    <arg name="orb_cuda"                      default="true" />
+    <arg name="rtabmap_detectionRate"         default="6"/>
+    <arg name="grid_maxObstacleHeight"        default="0.5"/>
     <arg name="model_classes_file_path"       default="$(arg model_classes_file_path)"/>
+    <arg name="queue_size_rgbd"               default="$(arg queue_size_rgbd)"/>  
+    <arg name="queue_size"                    default="$(arg queue_size)"/>
+    <arg name="multi_level_cell_size"         default="0.05 0.05 0.05 0.02 0.01"/>   <!-- 5 layers supported {ground, ceiling, static, movable, dynamic} resolution of each octree -->
+    <arg name="ground_label_id"               default="4"/>   <!-- default -1 , disables  ground level layer, and ground gets added to static level layer -->
+    <arg name="ceiling_label_id"              default="6"/>   <!-- default -1 , disables  ceiling level layer, and ceiling gets added to static level layer -->
   </include>
 
   <!-- **********  ROSBAG playback ********** -->
@@ -58,7 +68,7 @@
   <!-- HOST PATH
   <arg name="rosbag_file_path" default="/home/norenn1/projects/SLAMR01/rosbags/sensors_d455_t265.bag" /> 
   -->
-  <arg name="rosbag_file_path" default="/home/slamr01/data/rosbags/sensors_d455_t265.bag" />
+  <arg name="rosbag_file_path" default="$(env HOME)/data/rosbags/sensors_d455_t265.bag" />
 
   <node name="player" pkg="rosbag" type="play" args="--clock $(arg rosbag_file_path)" output="screen" />
 
