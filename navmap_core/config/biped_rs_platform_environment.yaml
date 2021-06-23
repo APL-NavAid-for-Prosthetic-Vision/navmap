@@ -37,29 +37,25 @@ hardware_config_file:       'ugv/Biped/BipedHardware.xml'
 ugv_hardware_control_topic: '/hardware_control'
 ugv_odometry_topic:         '/t265/odom/sample' 
 
-device_base_controller_node:
+$(arg ugv_name)_controller_node:
   control_loop_rate:    10
   end_pause_distance:   0.2
   #v_threshold:          0.1
   #yaw_threshold:        0.175
   #remap_rate:           2
 
-device_base_simulator_node:
+$(arg ugv_name)_simulator_node:
   simulator_loop_rate:  20
   launch_delay:         0.0
 
-device_base_interface_node:
+$(arg ugv_name)_interface_node:
   interface_loop_rate:  5
   launch_delay:         0.0
   timeout_threshold:      0.249 
   zero_command_interval:  0.1
 
-device_base_state_publisher:
+$(arg ugv_name)_state_publisher:
   tf_prefix: 'device_base'
-
-rtk_republisher_node:
-  loop_rate:        10
-  rescan_seconds:   60
 
 ugv_odometry_estimator_node:
   loop_rate:        15
