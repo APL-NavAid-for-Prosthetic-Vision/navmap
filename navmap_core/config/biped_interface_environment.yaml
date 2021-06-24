@@ -7,7 +7,7 @@ map_file:               'indoor/halls_shorter/halls_shorter.bt'
 ugv_launch_topic:       '/ugv/launch'
 ugv_pause_topic:        '/ugv/pause'
 ugv_step_topic:         '/ugv/step'
-ugv_map_topic:          '/rtabmap/octomap_binary'
+ugv_map_topic:          '/ugv/map'
 find_platforms_topic:   '/find_platforms'
 
 goal_topic_suffix:          'goal'

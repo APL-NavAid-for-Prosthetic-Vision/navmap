@@ -55,7 +55,7 @@ $(arg ugv_name)_interface_node:
   zero_command_interval:  0.1
 
 $(arg ugv_name)_state_publisher:
-  tf_prefix: 'device_base'
+  tf_prefix: '$(arg ugv_name)'
 
 ugv_odometry_estimator_node:
   loop_rate:        15

@@ -66,7 +66,7 @@
   </include>
 
   <!-- PARAMS PUMA/CAPRA CONFIG -->
-  <arg name="biped_name"            default="device_base"/>
+  <arg name="platform_name"         default="device_base"/>
   <arg name="ugv_config_file"       default="biped_rs_platform_environment.yaml"/>
   <arg name="ugv_config_file_path"  default="$(find navmap_core)/config/$(arg ugv_config_file)"/>
   <arg name="use_simulator"         default="false"/>  <!-- True to use the simulator -->
@@ -81,7 +81,7 @@
   <!-- PUMA/CAPRA PLATFORM -->
   <!-- ctrl_prefix_args : { xterm -e gdb -ex run - -args } launch-prefix args to pass for gdb debugging for the controller node-->
   <include file="$(find ugv_simulator)/launch/base/base_platform.launch">
-    <arg name="ugv_name"                value="$(arg biped_name)"/>
+    <arg name="ugv_name"                value="$(arg platform_name)"/>
     <arg name="platform_yaml"           value="$(arg ugv_config_file_path)" />
     <arg name="use_simulator"           value="$(arg use_simulator)" />
     <arg name="use_controller"          value="true"/>
@@ -94,7 +94,9 @@
   </include>
 
   <!-- GOAL NODE -->
-  <node name="ugv_goal_node" pkg="ugv_goal" type="ugv_goal_node" output="screen" />
+  <node name="ugv_goal_node" pkg="ugv_goal" type="ugv_goal_node" output="screen" >
+    <param name="platform_name"   value="$(arg platform_name)"/>
+  </node>
   
   
 </launch>
