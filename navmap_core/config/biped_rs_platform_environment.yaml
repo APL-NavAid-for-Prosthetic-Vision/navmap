@@ -1,48 +1,24 @@
  
-# General platfom and environment parameters 
+# platform specific parameters
 
 use_static_map: false
-run_realtime:   true
 use_2D_map:     true
-map_file:       'indoor/halls_shorter/halls_shorter.bt'
 
-ugv_launch_topic:       '/ugv/launch'
-ugv_pause_topic:        '/ugv/pause'
-ugv_step_topic:         '/ugv/step'
-ugv_map_topic:          '/rtabmap/octomap_binary'
-find_platforms_topic:   '/find_platforms'
-
-goal_topic_suffix:      'goal'
-goal_vis_topic:         '/ugv/goal_vis'
-goal_manager_topic:     '/goal_manager/goals'
-rviz_goal_topic:        '/move_base_simple/goal'
-goal_complete_topic:    '/ugv/goal_complete'
-clear_goal_topic:       '/ugv/clear_goal'
-chain_rviz_goals_topic: '/ugv/chain_rviz_goals'
-rviz_goal_params_topic: '/ugv/rviz_goal_params'
-
-control_state_topic_suffix:   'control_state'
-control_topic_suffix:         'control'
-state_estimate_topic_suffix:  'state'
-joint_state_topic_suffix:     'joint_states'
-pose_topic_suffix:            'pose'
-ugv_traj_vis_topic_suffix:    'traj_vis'
-ugv_traj_topic_suffix:        'trajectory'
+ugv_hardware_control_topic: '/$(arg ugv_name)/hardware_control'
+ugv_odometry_topic:         '/t265/odom/sample' 
 
 # Biped
 urdf_plant_file:            'ugv/Biped/BipedPlant.urdf'
 control_config_file:        'BipedFMP.xml'
 hardware_config_file:       'ugv/Biped/BipedHardware.xml'
 
-ugv_hardware_control_topic: '/hardware_control'
-ugv_odometry_topic:         '/t265/odom/sample' 
-
 $(arg ugv_name)_controller_node:
   control_loop_rate:    10
   end_pause_distance:   0.2
+  remap_rate:           2
+  #octomap_padding:      1.0
   #v_threshold:          0.1
   #yaw_threshold:        0.175
-  #remap_rate:           2
 
 $(arg ugv_name)_simulator_node:
   simulator_loop_rate:  20

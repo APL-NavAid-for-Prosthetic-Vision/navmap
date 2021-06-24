@@ -2,8 +2,6 @@
  
   <!-- General arguments settings -->
   
-  <param name="/platform_names"     value="handheld_base"/>
-
   <!-- ********** RealSense cameras LAUNCH ********** -->	
   <arg name="serial_no_camera1"    	  default="943222110165"/>
   <arg name="serial_no_camera2"    	  default="035722250269"/> 
@@ -71,6 +69,8 @@
   <arg name="ugv_config_file_path"  default="$(find navmap_core)/config/$(arg ugv_config_file)"/>
   <arg name="use_simulator"         default="false"/>  <!-- True to use the simulator -->
 
+  <param name="/platform_names"     value="$(arg platform_name)"/>
+
   <!-- PUMA/CAPRA ENVIRONMENT -->
   <include file="$(find ugv_simulator)/launch/base/base_environment.launch">
     <arg name="environment_yaml"    value="$(find navmap_core)/config/biped_interface_environment.yaml"/>
@@ -95,7 +95,6 @@
 
   <!-- GOAL NODE -->
   <node name="ugv_goal_node" pkg="ugv_goal" type="ugv_goal_node" output="screen" >
-    <param name="platform_name"   value="$(arg platform_name)"/>
   </node>
   
   
