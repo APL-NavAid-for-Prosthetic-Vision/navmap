@@ -58,6 +58,7 @@
 #include <rtabmap_ros/Landmark.h>
 #include <rtabmap_ros/Landmarks.h>
 #include <rtabmap_ros/LandmarksInsert.h>
+#include <navmap_landmark/TriggerLandmarkInsert.h>
 
 class ArucoLandmarks
 {
@@ -80,6 +81,7 @@ private:
   ros::Subscriber image_sub;  // Image subscriber
 
   ros::ServiceClient insert_landmark_client;
+  ros::ServiceServer trigger_insert_landmark_server;
 
   std::string marker_frame;     // Marker frame
   std::string camera_frame;     // Camera frame
@@ -91,6 +93,8 @@ private:
   ros::NodeHandle nh; // Node handle
 
   dynamic_reconfigure::Server<aruco_ros::ArucoThresholdConfig> dyn_rec_server;
+
+  std::map<int, rtabmap_ros::Landmark> landmark_buffer;
 
 public:
   ArucoLandmarks() :
@@ -155,6 +159,8 @@ public:
     // Clients
     insert_landmark_client = nh.serviceClient<rtabmap_ros::LandmarksInsert>("/rtabmap/landmarks_insert");
 
+    // Servers
+    trigger_insert_landmark_server = nh.advertiseService("/navmap_landmark/trigger_insert_landmark", &ArucoLandmarks::triggerInsertLandmarkCallback, this);
 
     // Parameters
     nh.param<std::string>("reference_frame", reference_frame, "");
@@ -201,6 +207,7 @@ public:
     return true;
   }
 
+
   void semanticOccupancyGridCallback(const rtabmap_ros::SemanticOccupancyGridConstPtr& msg)
   {
 
@@ -227,13 +234,11 @@ public:
       // ok, let's detect
       mDetector.detect(inImage, markers, camParam, marker_size, false);
       
-      // landmarks
-      std::vector<rtabmap_ros::Landmark> landmarks;
 
       // for each marker, draw info and its boundaries in the image
       for (std::size_t i = 0; i < markers.size(); ++i)
       {
-
+        
         // only publishing the selected marker
         if (std::find(marker_ids.begin(), marker_ids.end(), markers[i].id) == marker_ids.end())
           return;
@@ -244,12 +249,13 @@ public:
         cameraToReference.setIdentity();
         if (reference_frame != camera_frame)
           getTransform(reference_frame, camera_frame, cameraToReference);
+        tf::StampedTransform referenceToWorld;
         transform = static_cast<tf::Transform>(cameraToReference) * 
                     static_cast<tf::Transform>(rightToLeft) * transform;
         geometry_msgs::Transform transform_msg;
-        tf::transformTFToMsg(transform, transform_msg); 		
+        tf::transformTFToMsg(transform, transform_msg); 	
 
-        // add to landmarks
+        // add landmark to buffer
         rtabmap_ros::Landmark landmark;
         landmark.landmarkId = markers[i].id;
         landmark.description = "aruco" + std::to_string(markers[i].id);
@@ -260,16 +266,7 @@ public:
         for (int i = 0; i < 6; i++)
           covariance.at(i*(6+1)) = 0.01;
         landmark.covariance = covariance;
-        landmarks.push_back(landmark);
-      }
-
-      // Client
-      if (landmarks.size() > 0)
-      {
-        rtabmap_ros::LandmarksInsert srv;
-        srv.request.landmarks = landmarks;
-        if (!insert_landmark_client.call(srv))
-          ROS_ERROR("Failed to call service LandmarksInsert");
+        landmark_buffer[markers[i].id] = landmark;
       }
 
       return;
@@ -280,6 +277,30 @@ public:
       return;
     }
   }
+
+
+  bool triggerInsertLandmarkCallback(navmap_landmark::TriggerLandmarkInsert::Request  &req,
+                                     navmap_landmark::TriggerLandmarkInsert::Response &res)
+  {
+
+    if (landmark_buffer.find(req.landmarkId) == landmark_buffer.end())
+    {
+      res.success = false;
+    }
+    else
+    {
+      std::vector<rtabmap_ros::Landmark> landmarks;
+      landmarks.push_back(landmark_buffer[req.landmarkId]);
+      rtabmap_ros::LandmarksInsert srv;
+      srv.request.landmarks = landmarks;
+      if (!insert_landmark_client.call(srv))
+        ROS_ERROR("Failed to call service LandmarksInsert");
+      res.success = true;
+    }
+    return true;
+
+  }
+  
 
   // wait for one camerainfo, then shut down that subscriber
   void cam_info_callback(const sensor_msgs::CameraInfo &msg)

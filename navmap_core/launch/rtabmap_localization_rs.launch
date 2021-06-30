@@ -10,7 +10,7 @@
 
   <!-- Object Recognition node -->
   <arg name="enable_semanticSegmentation" default="true"/>
-  <arg name="model_ckpt"                  default="$(env HOME)/user_workspace/models_weights/MobilenetV2_LateDropout"/>
+  <arg name="model_ckpt"                  default="$(find navmap_core)/../../../../models_weights/MobilenetV2_LateDropout"/>
   <arg name="model_classes_file_path"     default="$(find navmap_core)/config/sceneParse150_class_name_architecture.yaml" />
   <arg name="img_rows"                    default="480"/>
   <arg name="output"                      default="log"/>

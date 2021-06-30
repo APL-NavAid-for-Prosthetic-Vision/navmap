@@ -25,6 +25,21 @@ generate_dynamic_reconfigure_options(
 
 add_compile_options(-std=c++11)
 
+#######################################
+## Declare ROS messages and services ##
+#######################################
+## Generate services in the 'srv' folder
+add_service_files(
+  DIRECTORY srv
+  FILES
+  TriggerLandmarkInsert.srv
+)
+## Generate added messages and services with any dependencies listed here
+generate_messages(
+   DEPENDENCIES
+   std_msgs
+)
+
 catkin_package(
   CATKIN_DEPENDS aruco_ros
 )
