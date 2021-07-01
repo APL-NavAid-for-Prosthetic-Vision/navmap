@@ -1,78 +1,40 @@
  
-# General platfom and environment parameters 
+# platform specific parameters
 
 use_static_map: false
-run_realtime:   true
 use_2D_map:     true
-map_file:       'indoor/halls_shorter/halls_shorter.bt'
 
-ugv_launch_topic:       '/ugv/launch'
-ugv_pause_topic:        '/ugv/pause'
-ugv_step_topic:         '/ugv/step'
-ugv_map_topic:          '/ugv/map'
-find_platforms_topic:   '/find_platforms'
-
-goal_topic_suffix:      'goal'
-goal_vis_topic:         '/ugv/goal_vis'
-goal_manager_topic:     '/goal_manager/goals'
-rviz_goal_topic:        '/move_base_simple/goal'
-goal_complete_topic:    '/ugv/goal_complete'
-clear_goal_topic:       '/ugv/clear_goal'
-chain_rviz_goals_topic: '/ugv/chain_rviz_goals'
-rviz_goal_params_topic: '/ugv/rviz_goal_params'
-
-control_state_topic_suffix:   'control_state'
-control_topic_suffix:         'control'
-state_estimate_topic_suffix:  'state'
-joint_state_topic_suffix:     'joint_states'
-pose_topic_suffix:            'pose'
-ugv_traj_vis_topic_suffix:    'traj_vis'
-ugv_traj_topic_suffix:        'trajectory'
+ugv_hardware_control_topic: '/$(arg ugv_name)/hardware_control'
+ugv_odometry_topic:         '/t265/odom/sample' 
 
 # Biped
 urdf_plant_file:            'ugv/Biped/BipedPlant.urdf'
 control_config_file:        'BipedFMP.xml'
 hardware_config_file:       'ugv/Biped/BipedHardware.xml'
 
-ugv_hardware_control_topic: '/hardware_control'
-ugv_odometry_topic:         '/t265/odom/sample' 
-
-# Initial Condition
-#xi:                     0.0
-#yi:                     0.0
-#zi:                     0.0
-#yawi:                   0.0
-#vi:                     0.0
-
-handheld_base_controller_node:
-  control_loop_rate:    50
+$(arg ugv_name)_controller_node:
+  control_loop_rate:    8
   end_pause_distance:   0.2
+  remap_rate:           2
+  #octomap_padding:      0.05
   #v_threshold:          0.1
   #yaw_threshold:        0.175
 
-handheld_base_simulator_node:
-  simulator_loop_rate:  50
+$(arg ugv_name)_simulator_node:
+  simulator_loop_rate:  20
   launch_delay:         0.0
 
-handheld_base_interface_node:
-  interface_loop_rate:  100
+$(arg ugv_name)_interface_node:
+  interface_loop_rate:  5
   launch_delay:         0.0
   timeout_threshold:      0.249 
   zero_command_interval:  0.1
 
-handheld_base_state_publisher:
-  tf_prefix: 'handheld_base'
-
-rtk_republisher_node:
-  loop_rate:        10
-  rescan_seconds:   60
-
-handheld_base_map_converter:
-  ugv_occ_grid_topic:       '/rtabmap/grid_map'
-  ugv_converted_map_topic:  '/ugv/map'
+$(arg ugv_name)_state_publisher:
+  tf_prefix: '$(arg ugv_name)'
 
 ugv_odometry_estimator_node:
-  loop_rate:        15
+  loop_rate:        10
   tf_rate_tolerance: 0.02
   tf_correction_enable: True
   odom_frame: 't265_odom_frame'

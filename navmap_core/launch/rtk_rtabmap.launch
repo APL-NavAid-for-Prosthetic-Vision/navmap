@@ -2,8 +2,6 @@
  
   <!-- General arguments settings -->
   
-  <param name="/platform_names"     value="handheld_base"/>
-
   <!-- ********** RealSense cameras LAUNCH ********** -->	
   <arg name="serial_no_camera1"    	  default="943222110165"/>
   <arg name="serial_no_camera2"    	  default="035722250269"/> 
@@ -20,7 +18,7 @@
   <arg name="enable_semanticSegmentation" default="true"/>
   <arg name="model_ckpt"                  default="$(env HOME)/user_workspace/models_weights/MobilenetV2_LateDropout"/>
   <arg name="model_classes_file_path"     default="$(find navmap_core)/config/sceneParse150_class_name_architecture.yaml" />
-  <arg name="img_rows"                    default="480"/>
+  <arg name="img_rows"                    default="320"/>
   <arg name="output"                      default="log"/>
   
   <node if="$(arg enable_semanticSegmentation)" pkg="objectrecognition" type="objectrecognition_node.py" name="objectrecognition_node" output="$(arg output)" >
@@ -30,7 +28,7 @@
 
   <!-- APL rtabmap_ros -->
   <!-- 
-    launch_prefix: {xterm -e gdb -ex run -args} 
+    launch_prefix: { xterm -e gdb -ex run - -args } 
     rtabmap_args:  delete_db_on_start , uinfo, udebug 
   -->
   <arg name="rtabmap_args"             default="--delete_db_on_start"/>
@@ -42,8 +40,9 @@
   <arg unless="$(arg enable_semanticSegmentation)" name="queue_size"  default="200"/>
 
   <include file="$(find rtabmap_ros)/launch/rtabmap_extOdom_jetson.launch" >
+    <arg name="launch_prefix"                 default="$(arg launch_prefix)"/>
     <arg name="rtabmap_args"                  default="$(arg rtabmap_args)"/>
-    <arg name="rtabmap_output"                default="log"/>
+    <arg name="rtabmap_output"                default="screen" />
     <arg name="map_frame_id"                  default="world" /> 
     <arg name="frame_id"                      default="body_link"/>
     <arg name="odom_topic"                    default="/t265/odom/sample"/>
@@ -54,22 +53,22 @@
     <arg name="rgbd_semantic_detection_sync"  default="$(arg enable_semanticSegmentation)"/>
     <arg name="localization"                  default="false"/>
     <arg name="map_always_update"             default="true"/>
-    <arg name="rtabmap_detectionRate"         default="10"/>
+    <arg name="rtabmap_detectionRate"         default="6"/>
     <arg name="grid_maxObstacleHeight"        default="0.5"/>
     <arg name="bayes_fullPredictionUpdate"    default="false"/>
     <arg name="model_classes_file_path"       default="$(arg model_classes_file_path)"/>
     <arg name="queue_size_rgbd"               default="$(arg queue_size_rgbd)"/>  
     <arg name="queue_size"                    default="$(arg queue_size)"/>
-    <arg name="multi_level_cell_size"         default="0.05 0.05 0.05 0.02 0.01"/>   <!-- 5 layers supported {ground, ceiling, static, movable, dynamic} resolution of each octree -->
-    <arg name="ground_label_id"               default="4"/>   <!-- default -1 , disables  ground level layer, and ground gets added to static level layer -->
-    <arg name="ceiling_label_id"              default="6"/>   <!-- default -1 , disables  ceiling level layer, and ceiling gets added to static level layer -->
+    <arg name="multi_level_cell_size"         default="0.05 0.05 0.05 0.02 0.01"/>  <!-- 5 layers supported {ground, ceiling, static, movable, dynamic} resolution of each octree -->
   </include>
 
   <!-- PARAMS PUMA/CAPRA CONFIG -->
-  <arg name="biped_name"            default="handheld_base"/>
+  <arg name="platform_name"         default="device_base"/>
   <arg name="ugv_config_file"       default="biped_rs_platform_environment.yaml"/>
   <arg name="ugv_config_file_path"  default="$(find navmap_core)/config/$(arg ugv_config_file)"/>
   <arg name="use_simulator"         default="false"/>  <!-- True to use the simulator -->
+
+  <param name="/platform_names"     value="$(arg platform_name)"/>
 
   <!-- PUMA/CAPRA ENVIRONMENT -->
   <include file="$(find ugv_simulator)/launch/base/base_environment.launch">
@@ -79,22 +78,23 @@
   </include>
 
   <!-- PUMA/CAPRA PLATFORM -->
-  <!-- ctrl_prefix_args : {xterm -e gdb -ex run - -args} launch-prefix args to pass for gdb debugging for the controller node-->
+  <!-- ctrl_prefix_args : { xterm -e gdb -ex run - -args } launch-prefix args to pass for gdb debugging for the controller node-->
   <include file="$(find ugv_simulator)/launch/base/base_platform.launch">
-    <arg name="ugv_name"                value="$(arg biped_name)"/>
+    <arg name="ugv_name"                value="$(arg platform_name)"/>
     <arg name="platform_yaml"           value="$(arg ugv_config_file_path)" />
     <arg name="use_simulator"           value="$(arg use_simulator)" />
     <arg name="use_controller"          value="true"/>
     <arg name="use_estimator"           value="true"/>
     <arg name="estimator_node"          value="ugv_odometry_estimator_node"/>
     <arg name="use_platform_map"        value="false"/>
-    <arg name="use_map_converter"       value="true"/>
+    <arg name="use_map_converter"       value="false"/>
     <arg name="ctrl_prefix_args"        value=""/>
     <arg name="estimator_prefix_args"   value=""/>   
   </include>
 
   <!-- GOAL NODE -->
-  <node name="ugv_goal_node" pkg="ugv_goal" type="ugv_goal_node" output="screen" />
+  <node name="ugv_goal_node" pkg="ugv_goal" type="ugv_goal_node" output="screen" >
+  </node>
   
   
 </launch>
