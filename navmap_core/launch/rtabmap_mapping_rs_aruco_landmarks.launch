@@ -12,9 +12,12 @@
   <arg name="enable_semanticSegmentation" default="true"/>
   <arg name="model_ckpt"                  default="$(env HOME)/user_workspace/models_weights/MobilenetV2_LateDropout"/>
   <arg name="model_classes_file_path"     default="$(find navmap_core)/config/sceneParse150_class_name_architecture.yaml" />
-  <arg name="output"                      default="screen"/>
+  <arg name="img_rows"                    default="320"/>
+  <arg name="output"                      default="log"/>
+
   <node if="$(arg enable_semanticSegmentation)" pkg="objectrecognition" type="objectrecognition_node.py" name="objectrecognition_node" output="$(arg output)" >
     <param name="model_ckpt"  type="string"    value="$(arg model_ckpt)"/>
+    <param name="img_rows"    type="int"       value="$(arg img_rows)"/>
   </node>
 
   <!-- ********** static TF of ground to where sensor would be ********** -->
@@ -58,16 +61,12 @@
     <arg name="rgbd_semantic_detection_sync"  default="$(arg enable_semanticSegmentation)"/>
     <arg name="localization"                  default="false"/>
     <arg name="map_always_update"             default="true"/>
-    <arg name="raytracing"                    default="false"/>
+    <arg name="rtabmap_detectionRate"         default="6"/>
     <arg name="grid_maxObstacleHeight"        default="0.5"/>
     <arg name="model_classes_file_path"       default="$(arg model_classes_file_path)"/>
     <arg name="queue_size_rgbd"               default="$(arg queue_size_rgbd)"/>  
     <arg name="queue_size"                    default="$(arg queue_size)"/>
-    <!-- <arg name="marker_detection"              default="false"/>
-    <arg name="marker_dict_type"              default="11"/>  -->
     <arg name="multi_level_cell_size"         default="0.05 0.05 0.05 0.02 0.01"/>   <!-- 5 layers supported {ground, ceiling, static, movable, dynamic} resolution of each octree -->
-    <arg name="ground_label_id"               default="4"/>   <!-- default -1 , disables  ground level layer, and ground gets added to static level layer -->
-    <arg name="ceiling_label_id"              default="6"/>   <!-- default -1 , disables  ceiling level layer, and ceiling gets added to static level layer -->
   </include>
 
 </launch>
