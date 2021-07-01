@@ -13,10 +13,10 @@ control_config_file:        'BipedFMP.xml'
 hardware_config_file:       'ugv/Biped/BipedHardware.xml'
 
 $(arg ugv_name)_controller_node:
-  control_loop_rate:    10
+  control_loop_rate:    8
   end_pause_distance:   0.2
   remap_rate:           2
-  #octomap_padding:      1.0
+  #octomap_padding:      0.05
   #v_threshold:          0.1
   #yaw_threshold:        0.175
 
@@ -34,7 +34,7 @@ $(arg ugv_name)_state_publisher:
   tf_prefix: '$(arg ugv_name)'
 
 ugv_odometry_estimator_node:
-  loop_rate:        15
+  loop_rate:        10
   tf_rate_tolerance: 0.02
   tf_correction_enable: True
   odom_frame: 't265_odom_frame'
