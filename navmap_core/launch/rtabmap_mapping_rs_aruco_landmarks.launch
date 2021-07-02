@@ -1,8 +1,8 @@
 <launch>
 
   <!-- ********** RealSense cameras LAUNCH ********** -->	
-  <arg name="serial_no_camera1"    	      default="943222110165"/>
-  <arg name="serial_no_camera2"    	      default="035722250269"/> 
+  <arg name="serial_no_camera1"    	      default=""/>
+  <arg name="serial_no_camera2"    	      default=""/> 
   <include file="$(find navmap_sensors)/launch/rs_d455_t265_base.launch">
     <arg name="serial_no_camera1"        value="$(arg serial_no_camera1)"/>
     <arg name="serial_no_camera2"        value="$(arg serial_no_camera2)"/>
@@ -10,7 +10,7 @@
 
   <!-- ********** Object Recognition node ********** -->
   <arg name="enable_semanticSegmentation" default="true"/>
-  <arg name="model_ckpt"                  default="$(env HOME)/user_workspace/models_weights/MobilenetV2_LateDropout"/>
+  <arg name="model_ckpt"                  default="$(find navmap_core)/../../../../models_weights/MobilenetV2_LateDropout"/>
   <arg name="model_classes_file_path"     default="$(find navmap_core)/config/sceneParse150_class_name_architecture.yaml" />
   <arg name="img_rows"                    default="320"/>
   <arg name="output"                      default="log"/>
@@ -29,9 +29,9 @@
       <remap from="/image"                to="/rtabmap/semantic_occupancy_grid"/>
       <remap from="/camera_info"          to="/d400/color/camera_info"/>
       <param name="image_is_rectified"    value="True"/>
-      <param name="marker_size"           value="0.9144"/>
-      <param name="marker_id"             value="0 4"/>
-      <param name="reference_frame"       value=""/>
+      <param name="marker_size"           value="0.1"/>
+      <param name="marker_id"             value="0 1 2 3 4 5 6 7 8 9"/>
+      <param name="reference_frame"       value="base_link"/>
       <param name="camera_frame"          value="d400_color_optical_frame"/>
       <param name="marker_frame"          value="aruco_marker_frame"/>
   </node>
