@@ -26,7 +26,7 @@
       <remap from="/image"                to="/rtabmap/semantic_occupancy_grid"/>
       <remap from="/camera_info"          to="/d400/color/camera_info"/>
       <param name="image_is_rectified"    value="True"/>
-      <param name="marker_size"           value="0.9144"/>
+      <param name="marker_size"           value="0.1"/>
       <param name="marker_id"             value="0 1 2 3 4 5 6 7 8 9"/>
       <param name="reference_frame"       value="base_link"/>
       <param name="camera_frame"          value="d400_color_optical_frame"/>
@@ -66,8 +66,6 @@
     <!-- <arg name="marker_detection"              default="false"/>
     <arg name="marker_dict_type"              default="11"/>  -->
     <arg name="multi_level_cell_size"         default="0.05 0.05 0.05 0.02 0.01"/>   <!-- 5 layers supported {ground, ceiling, static, movable, dynamic} resolution of each octree -->
-    <arg name="ground_label_id"               default="4"/>   <!-- default -1 , disables  ground level layer, and ground gets added to static level layer -->
-    <arg name="ceiling_label_id"              default="6"/>   <!-- default -1 , disables  ceiling level layer, and ceiling gets added to static level layer -->
   </include>
 
 </launch>

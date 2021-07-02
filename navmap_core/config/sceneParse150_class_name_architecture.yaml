@@ -1,5 +1,30 @@
 # THIS IS THE STRUCTURE REQUIRED FOR RTABMAP in SEMANTIC SEGMENTATION MODE
 
+ground:
+  earth;ground:
+    id: 14
+    color: [120, 120, 70]
+  floor;flooring:
+    id: 4
+    color: [80, 50, 50]
+  road;route:
+    id: 7
+    color: [140, 140, 140]
+  grass:
+    id: 10
+    color: [4, 250, 7]
+  land;ground;soil:
+    id: 95
+    color: [0, 194, 255]
+
+ceiling:
+  sky:
+    id: 3
+    color: [6, 230, 230]
+  ceiling: 
+    id: 6
+    color: [120, 120, 80]
+
 static:
   unknown:
     id: 0
@@ -10,36 +35,18 @@ static:
   building;edifice: 
     id: 2
     color: [180, 120, 120]  
-  sky:
-    id: 3
-    color: [6, 230, 230]
-  floor;flooring:
-    id: 4
-    color: [80, 50, 50]
   tree:
     id: 5
     color: [4, 200, 3]
-  ceiling: 
-    id: 6
-    color: [120, 120, 80]
-  road;route:
-    id: 7
-    color: [140, 140, 140]
   bed:
     id: 8
     color: [204, 5, 255]
   windowpane;window:
     id: 9
     color: [230, 230, 230]
-  grass:
-    id: 10
-    color: [4, 250, 7]
   sidewalk;pavement: 
     id: 12
     color: [235, 255, 7]
-  earth;ground:
-    id: 14
-    color: [120, 120, 70]
   door;double;door:
     id: 15
     color: [8, 255, 51]
@@ -208,9 +215,6 @@ static:
   pole:
     id: 94
     color: [51, 0, 255]
-  land;ground;soil:
-    id: 95
-    color: [0, 194, 255]
   bannister;banister;balustrade;balusters;handrail:
     id: 96
     color: [0, 122, 255]
