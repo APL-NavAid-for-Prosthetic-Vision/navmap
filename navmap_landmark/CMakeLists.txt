@@ -32,7 +32,8 @@ add_compile_options(-std=c++11)
 add_service_files(
   DIRECTORY srv
   FILES
-  TriggerLandmarkInsert.srv
+  LandmarkExport.srv
+  LandmarksList.srv
 )
 ## Generate added messages and services with any dependencies listed here
 generate_messages(

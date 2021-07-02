@@ -58,7 +58,8 @@
 #include <rtabmap_ros/Landmark.h>
 #include <rtabmap_ros/Landmarks.h>
 #include <rtabmap_ros/LandmarksInsert.h>
-#include <navmap_landmark/TriggerLandmarkInsert.h>
+#include <navmap_landmark/LandmarkExport.h>
+#include <navmap_landmark/LandmarksList.h>
 
 class ArucoLandmarks
 {
@@ -81,7 +82,8 @@ private:
   ros::Subscriber image_sub;  // Image subscriber
 
   ros::ServiceClient insert_landmark_client;
-  ros::ServiceServer trigger_insert_landmark_server;
+  ros::ServiceServer landmark_export_server;
+  ros::ServiceServer landmarks_list_server;
 
   std::string marker_frame;     // Marker frame
   std::string camera_frame;     // Camera frame
@@ -160,7 +162,8 @@ public:
     insert_landmark_client = nh.serviceClient<rtabmap_ros::LandmarksInsert>("/rtabmap/landmarks_insert");
 
     // Servers
-    trigger_insert_landmark_server = nh.advertiseService("/navmap_landmark/trigger_insert_landmark", &ArucoLandmarks::triggerInsertLandmarkCallback, this);
+    landmark_export_server = nh.advertiseService("/navmap_landmark/landmark_export", &ArucoLandmarks::LandmarkExportCallback, this);
+    landmarks_list_server = nh.advertiseService("/navmap_landmark/landmarks_list", &ArucoLandmarks::landmarksListCallback, this);
 
     // Parameters
     nh.param<std::string>("reference_frame", reference_frame, "");
@@ -279,10 +282,9 @@ public:
   }
 
 
-  bool triggerInsertLandmarkCallback(navmap_landmark::TriggerLandmarkInsert::Request  &req,
-                                     navmap_landmark::TriggerLandmarkInsert::Response &res)
+  bool LandmarkExportCallback(navmap_landmark::LandmarkExport::Request  &req,
+                              navmap_landmark::LandmarkExport::Response &res)
   {
-
     if (landmark_buffer.find(req.landmarkId) == landmark_buffer.end())
     {
       res.success = false;
@@ -298,7 +300,17 @@ public:
       res.success = true;
     }
     return true;
+  }
 
+
+  bool landmarksListCallback(navmap_landmark::LandmarksList::Request  &req,
+                             navmap_landmark::LandmarksList::Response &res)
+  {
+    std::vector<int> landmark_ids;
+    for(std::map<int,rtabmap_ros::Landmark>::iterator it = landmark_buffer.begin(); it != landmark_buffer.end(); ++it)
+      landmark_ids.push_back(it->first);
+    res.landmarkIds = landmark_ids;
+    return true;
   }
   
 
