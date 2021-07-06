@@ -20,7 +20,8 @@
   <!-- added by APL -->
   <run_depend>navmap_sensors</run_depend>
   <run_depend>rtabmap_ros</run_depend>
+  <!-- 
   <run_depend>ugv_simulator</run_depend>
   <run_depend>ugv_description</run_depend>
-
+  -->
 </package>

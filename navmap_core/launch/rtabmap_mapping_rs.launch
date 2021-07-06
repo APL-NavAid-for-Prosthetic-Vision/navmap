@@ -56,6 +56,7 @@
     <arg name="queue_size_rgbd"               default="$(arg queue_size_rgbd)"/>  
     <arg name="queue_size"                    default="$(arg queue_size)"/>
     <arg name="multi_level_cell_size"         default="0.05 0.05 0.05 0.02 0.01"/>   <!-- 5 layers supported {ground, ceiling, static, movable, dynamic} resolution of each octree -->
+    <arg name="multi_level_cell_name"         default="ground ceiling static movable dynamic"/>   <!-- Name of octree per layer. -->
   </include>
 
 </launch>
