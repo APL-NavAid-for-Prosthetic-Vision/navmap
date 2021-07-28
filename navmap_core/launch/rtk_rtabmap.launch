@@ -6,6 +6,7 @@
   <arg name="serial_no_camera1"    	  default="943222110165"/>
   <arg name="serial_no_camera2"    	  default="035722250269"/> 
 
+  
   <include file="$(find navmap_sensors)/launch/rs_d455_t265_base.launch">
     <arg name="serial_no_camera1"               value="$(arg serial_no_camera1)"/>
     <arg name="serial_no_camera2"               value="$(arg serial_no_camera2)"/>
@@ -13,10 +14,10 @@
   
   <!-- static TF of ground to where sensor would be -->
   <node pkg="tf" type="static_transform_publisher" name="base_to_t265_pose" args="0.0 0.0 0.0 0.0 0.0 0.0 /t265_pose_frame /body_link 100"/>
-
+  
   <!-- Object Recognition node -->
   <arg name="enable_semanticSegmentation" default="true"/>
-  <arg name="model_ckpt"                  default="$(find navmap_core)/../../../../models_weights/MobilenetV2_LateDropout"/>
+  <arg name="model_ckpt"                  default="$(env HOME)/models_weights/MobilenetV2_LateDropout"/>
   <arg name="model_classes_file_path"     default="$(find navmap_core)/config/sceneParse150_class_name_architecture.yaml" />
   <arg name="img_rows"                    default="320"/>
   <arg name="output"                      default="log"/>
@@ -31,6 +32,7 @@
     launch_prefix: { xterm -e gdb -ex run - -args } 
     rtabmap_args:  delete_db_on_start , uinfo, udebug 
   -->
+  
   <arg name="rtabmap_args"             default="--delete_db_on_start"/>
   <arg name="launch_prefix"            default=""/>
   <arg if="$(arg enable_semanticSegmentation)"     name="queue_size_rgbd"  default="200"/>
@@ -60,6 +62,7 @@
     <arg name="queue_size_rgbd"               default="$(arg queue_size_rgbd)"/>  
     <arg name="queue_size"                    default="$(arg queue_size)"/>
     <arg name="multi_level_cell_size"         default="0.05 0.05 0.05 0.02 0.01"/>  <!-- 5 layers supported {ground, ceiling, static, movable, dynamic} resolution of each octree -->
+
   </include>
 
   <!-- PARAMS PUMA/CAPRA CONFIG -->
