@@ -9,20 +9,24 @@ map_file:               'indoor/halls_shorter/halls_shorter.bt'
 ugv_launch_topic:       '/ugv/launch'
 ugv_pause_topic:        '/ugv/pause'
 ugv_step_topic:         '/ugv/step'
+ugv_plan_topic:         '/ugv/plan'
 ugv_map_topic:          '/rtabmap/octomap_binary'
 find_platforms_topic:   '/find_platforms'
 
-goal_topic_suffix:          'goal'
-goal_vis_topic:             '/ugv/goal_vis'
-goal_manager_topic:         '/goal_manager/goals'
-rviz_goal_topic:            '/move_base_simple/goal'
-goal_complete_topic:        '/ugv/goal_complete'
-clear_goal_topic:           '/ugv/clear_goal'
-chain_rviz_goals_topic:     '/ugv/chain_rviz_goals'
-rviz_goal_params_topic:     '/ugv/rviz_goal_params'
+goal_topic_suffix:      'goal'
+goal_vis_topic:         '/ugv/goal_vis'
+goal_manager_topic:     '/goal_manager/goals'
+rviz_goal_topic:        '/move_base_simple/goal'
+goal_status_topic:      '/ugv/goal_status'
+clear_goal_topic:       '/ugv/clear_goal'
+chain_rviz_goals_topic: '/ugv/chain_rviz_goals'
+rviz_goal_params_topic: '/ugv/rviz_goal_params'
 
 control_state_topic_suffix:   'control_state'
 control_topic_suffix:         'control'
+teleop_mode_topic_suffix:     'teleop_mode'
+teleop_topic_suffix:          'teleop'
+boost_topic_suffix:           'boost'
 state_estimate_topic_suffix:  'state'
 joint_state_topic_suffix:     'joint_states'
 pose_topic_suffix:            'pose'
@@ -32,5 +36,4 @@ ugv_traj_topic_suffix:        'trajectory'
 rtk_republisher_node:
   loop_rate:      10
   rescan_seconds: 60
-
 
