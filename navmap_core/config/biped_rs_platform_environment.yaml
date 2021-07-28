@@ -13,6 +13,13 @@ urdf_plant_file:            'ugv/Biped/BipedPlant.urdf'
 control_config_file:        'BipedFMP.xml'
 hardware_config_file:       'ugv/Biped/BipedHardware.xml'
 
+# Dynamic Map params
+dynamic_map:
+  use_set_zslice: true
+  zslice: 0.0
+  use_set_z_bounds: true
+  max_z: 0.5
+
 $(arg ugv_name)_controller_node:
   control_loop_rate:    8
   end_pause_distance:   0.2
