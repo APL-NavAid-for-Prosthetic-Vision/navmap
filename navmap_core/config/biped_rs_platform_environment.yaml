@@ -13,12 +13,23 @@ urdf_plant_file:            'ugv/Biped/BipedPlant.urdf'
 control_config_file:        'BipedFMP.xml'
 hardware_config_file:       'ugv/Biped/BipedHardware.xml'
 
-# Dynamic Map params
-dynamic_map:
-  use_set_zslice: true
-  zslice: 0.0
-  use_set_z_bounds: true
-  max_z: 0.5
+# OctoMap params
+octomap:
+  # map_min:
+  #   x: -100
+  #   y: -100
+  #   z: -100
+  # map_max:
+  #   x: 100
+  #   y: 100
+  #   z: 100
+  2D:
+    flatten: true
+    use_set_zslice: true
+    zslice: 0.0
+    use_set_min_z: false
+    use_set_max_z: true
+    max_z: 0.5
 
 $(arg ugv_name)_controller_node:
   control_loop_rate:    8
