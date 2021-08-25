@@ -49,7 +49,7 @@ public:
                     tf::StampedTransform& transform);
 
 
-  void semanticOccupancyGridCallback(const rtabmap_ros::SemanticOccupancyGridConstPtr& msg);
+  void registeredDataCallback(const rtabmap_ros::RegisteredDataConstPtr& msg);
 
   void reconf_callback(aruco_ros::ArucoThresholdConfig &config, uint32_t level);
 

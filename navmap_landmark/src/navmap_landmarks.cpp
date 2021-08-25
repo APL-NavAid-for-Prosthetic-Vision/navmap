@@ -5,8 +5,8 @@ NavmapLandmarks::NavmapLandmarks() :
 {
 
   // Subscribers
-  image_sub = nh.subscribe("/rtabmap/semantic_occupancy_grid", 1, 
-                           &NavmapLandmarks::semanticOccupancyGridCallback, 
+  image_sub = nh.subscribe("/rtabmap/registered_data", 1, 
+                           &NavmapLandmarks::registeredDataCallback, 
                            this);
 
   // Clients

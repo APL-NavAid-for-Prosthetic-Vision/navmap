@@ -5,7 +5,7 @@
 #include <cv_bridge/cv_bridge.h>
 #include <sensor_msgs/image_encodings.h>
 
-#include <rtabmap_ros/SemanticOccupancyGrid.h>
+#include <rtabmap_ros/RegisteredData.h>
 #include <rtabmap_ros/RGBDSemanticDetection.h>
 #include <rtabmap_ros/Landmark.h>
 #include <rtabmap_ros/Landmarks.h>
@@ -33,7 +33,7 @@ public:
 
   virtual ~NavmapLandmarks() {};
 
-  virtual void semanticOccupancyGridCallback(const rtabmap_ros::SemanticOccupancyGridConstPtr& msg) {};
+  virtual void registeredDataCallback(const rtabmap_ros::RegisteredDataConstPtr& msg) {};
 
   bool LandmarkExportCallback(navmap_landmark::LandmarkExport::Request  &req,
                               navmap_landmark::LandmarkExport::Response &res);
