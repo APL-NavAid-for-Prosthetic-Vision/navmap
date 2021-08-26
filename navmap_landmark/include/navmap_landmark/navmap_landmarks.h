@@ -26,6 +26,7 @@ protected:
   ros::NodeHandle nh; // Node handle
 
   std::map<int, rtabmap_ros::Landmark> landmark_buffer;
+  bool auto_export_landmarks;
 
 public:
 

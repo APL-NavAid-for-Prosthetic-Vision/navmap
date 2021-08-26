@@ -207,6 +207,16 @@ ArucoLandmarks::registeredDataCallback(const rtabmap_ros::RegisteredDataConstPtr
         covariance.at(i*(6+1)) = 0.01;
       landmark.covariance = covariance;
       landmark_buffer[markers[i].id] = landmark;
+
+      if (auto_export_landmarks)
+      {
+        std::vector<rtabmap_ros::Landmark> landmarks;
+        landmarks.push_back(landmark_buffer[markers[i].id]);
+        rtabmap_ros::LandmarksInsert srv;
+        srv.request.landmarks = landmarks;
+        if (!insert_landmark_client.call(srv))
+          ROS_ERROR("Failed to call service LandmarksInsert");
+      }
     }
 
     return;
