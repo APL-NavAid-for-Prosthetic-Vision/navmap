@@ -47,9 +47,6 @@ static:
   sidewalk;pavement: 
     id: 12
     color: [235, 255, 7]
-  door;double;door:
-    id: 15
-    color: [8, 255, 51]
   mountain;mount:
     id: 17
     color: [143, 255, 140]
@@ -140,9 +137,6 @@ static:
   pool;table;billiard;table;snooker;table: 
     id: 57
     color: [255, 71, 0]
-  screen;door;screen: 
-    id: 59
-    color: [0, 173, 255]
   stairway;staircase: 
     id: 60
     color: [31, 0, 255]
@@ -316,6 +310,12 @@ static:
     color: [255, 214, 0]
   
 movable:
+  door;double;door:
+    id: 15
+    color: [8, 255, 51]
+  screen;door;screen: 
+    id: 59
+    color: [0, 173, 255]
   box: 
     id: 42
     color: [0, 255, 20]

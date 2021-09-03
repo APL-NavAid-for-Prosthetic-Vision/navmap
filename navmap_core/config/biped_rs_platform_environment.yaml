@@ -23,10 +23,11 @@ octomap:
   #   x: 100
   #   y: 100
   #   z: 100
+  compute_distoctree: true
   2D:
     flatten: true
     use_set_zslice: true
-    zslice: 0.0
+    zslice: 0.025
     use_set_min_z: false
     use_set_max_z: true
     max_z: 0.5
