@@ -33,26 +33,26 @@ octomap:
     max_z: 0.5
 
 $(arg ugv_name)_controller_node:
-  control_loop_rate:    8
+  control_loop_rate:    4
   end_pause_distance:   0.2
   #v_threshold:          0.1
   #yaw_threshold:        0.175
 
 $(arg ugv_name)_simulator_node:
-  simulator_loop_rate:  20
+  simulator_loop_rate:  10
   launch_delay:         0.0
 
 $(arg ugv_name)_interface_node:
   interface_loop_rate:  5
   launch_delay:         0.0
-  timeout_threshold:      0.249 
-  zero_command_interval:  0.1
+  #timeout_threshold:      0.249 
+  #zero_command_interval:  0.1
 
 $(arg ugv_name)_state_publisher:
   tf_prefix: '$(arg ugv_name)'
 
 ugv_odometry_estimator_node:
-  loop_rate:        10
+  loop_rate:        5
   tf_rate_tolerance: 0.02
   tf_correction_enable: True
   odom_frame: 't265_odom_frame'
