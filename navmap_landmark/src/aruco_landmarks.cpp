@@ -148,7 +148,7 @@ ArucoLandmarks::getTransform(const std::string& refFrame,
 
 
 void 
-ArucoLandmarks::semanticOccupancyGridCallback(const rtabmap_ros::SemanticOccupancyGridConstPtr& msg)
+ArucoLandmarks::registeredDataCallback(const rtabmap_ros::RegisteredDataConstPtr& msg)
 {
 
   // Extract image
@@ -200,13 +200,23 @@ ArucoLandmarks::semanticOccupancyGridCallback(const rtabmap_ros::SemanticOccupan
       landmark.landmarkId = markers[i].id;
       landmark.description = "aruco" + std::to_string(markers[i].id);
       landmark.timeStamp = msg->rgbImage.header.stamp.toSec();
-      landmark.signatureId = msg->signatureId;
+      landmark.nodeId = msg->nodeId;
       landmark.transform = transform_msg;
       boost::array<double, 6*6> covariance = {0.0};
       for (int i = 0; i < 6; i++)
         covariance.at(i*(6+1)) = 0.01;
       landmark.covariance = covariance;
       landmark_buffer[markers[i].id] = landmark;
+
+      if (auto_export_landmarks)
+      {
+        std::vector<rtabmap_ros::Landmark> landmarks;
+        landmarks.push_back(landmark_buffer[markers[i].id]);
+        rtabmap_ros::LandmarksInsert srv;
+        srv.request.landmarks = landmarks;
+        if (!insert_landmark_client.call(srv))
+          ROS_ERROR("Failed to call service LandmarksInsert");
+      }
     }
 
     return;
