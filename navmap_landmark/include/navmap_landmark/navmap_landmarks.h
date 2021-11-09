@@ -1,4 +1,5 @@
 #include <iostream>
+#include <mutex>
 
 #include <ros/ros.h>
 #include <image_transport/image_transport.h>
@@ -26,13 +27,17 @@ protected:
   ros::NodeHandle nh; // Node handle
 
   std::map<int, rtabmap_ros::Landmark> landmark_buffer;
+  std::mutex mutex_landmark_buffer;
   bool auto_export_landmarks;
+  
 
 public:
 
   NavmapLandmarks();
 
   virtual ~NavmapLandmarks() {};
+
+  virtual void RGBDSemanticDetectionDataCallback(const rtabmap_ros::RegisteredDataConstPtr& msg) {};
 
   virtual void registeredDataCallback(const rtabmap_ros::RegisteredDataConstPtr& msg) {};
 
