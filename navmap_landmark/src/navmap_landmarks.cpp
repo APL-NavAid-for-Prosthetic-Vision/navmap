@@ -8,9 +8,7 @@ NavmapLandmarks::NavmapLandmarks() :
   nh.param<bool>("auto_export_landmarks", auto_export_landmarks, false);
 
   // Subscribers
-  image_sub = nh.subscribe("/rtabmap/rgbd_semantic_detection_msg", 1, 
-                           &NavmapLandmarks::RGBDSemanticDetectionDataCallback, 
-                           this);
+  
   // image_sub = nh.subscribe("/rtabmap/registered_data", 1, 
   //                          &NavmapLandmarks::registeredDataCallback, 
   //                          this);

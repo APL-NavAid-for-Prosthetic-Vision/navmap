@@ -41,6 +41,9 @@ ArucoLandmarks::ArucoLandmarks() :
     NavmapLandmarks(), cam_info_received(false)
 {
 
+  image_sub = nh.subscribe("/rtabmap/rgbd_semantic_detection_msg", 1, 
+                           &ArucoLandmarks::RGBDSemanticDetectionDataCallback, 
+                           this);
   // Subscribers
   cam_info_sub = nh.subscribe("/camera_info", 1, 
                             &ArucoLandmarks::cam_info_callback, this);
@@ -151,6 +154,7 @@ void
 ArucoLandmarks::RGBDSemanticDetectionDataCallback(const rtabmap_ros::RGBDSemanticDetectionConstPtr& msg)
 {
 
+  
   // Return if no camera info available
   if (!cam_info_received)
     return;
@@ -184,6 +188,9 @@ ArucoLandmarks::RGBDSemanticDetectionDataCallback(const rtabmap_ros::RGBDSemanti
     // for each marker, draw info and its boundaries in the image
     for (std::size_t i = 0; i < markers.size(); ++i)
     {
+      std::string mark = std::to_string(markers[i].id);
+      const char* markptr = mark.c_str();
+      ROS_WARN(markptr);
       // only publishing the selected marker
       if (std::find(marker_ids.begin(), marker_ids.end(), markers[i].id) == marker_ids.end())
         continue;
@@ -312,6 +319,7 @@ ArucoLandmarks::registeredDataCallback(const rtabmap_ros::RegisteredDataConstPtr
       if (auto_export_landmarks)
       {
         std::vector<rtabmap_ros::Landmark> landmarks;
+        
 
         mutex_landmark_buffer.lock();
         landmarks.push_back(landmark_buffer[markers[i].id]);
