@@ -31,8 +31,8 @@
     launch_prefix: { xterm -e gdb -ex run - -args } 
     rtabmap_args:  delete_db_on_start , uinfo, udebug 
   -->
-  <arg name="rtabmap_args"             default="--delete_db_on_start"/>
   <arg name="launch_prefix"            default=""/>
+  <arg name="rtabmap_args"             default="--delete_db_on_start --udebug"/>
   <arg if="$(arg enable_semanticSegmentation)"     name="queue_size_rgbd"  default="200"/>
   <arg unless="$(arg enable_semanticSegmentation)" name="queue_size_rgbd"  default="30"/>
 
@@ -61,6 +61,7 @@
     <arg name="multi_level_cell_size"         default="0.05 0.05 0.05 0.05 0.05"/>   <!-- 5 layers supported {ground, ceiling, static, movable, dynamic} resolution of each octree -->
     <arg name="multi_level_cell_name"         default="ground ceiling static movable dynamic"/>   <!-- Name of octree per layer. -->
     <arg name="raytracing"                    default="false"/>
+    <arg name="grid_semanticDepthFusionCorrection"   default="true"/>
   </include>
 
    <node name="map_to_world"
