@@ -1,0 +1,10 @@
+<launch>
+
+    <!-- configuration -->
+    <arg name="target_save_file_name"   default="$(env HOME)/user_workspace/test_landmarks.yaml"/>
+
+    <node pkg="rtabmap_ros" type="store_landmarks.py" name="store_landmarks_node" output="screen">
+        <param name="target_save_file_name"     value="$(arg target_save_file_name)"/>
+    </node>
+
+</launch>
