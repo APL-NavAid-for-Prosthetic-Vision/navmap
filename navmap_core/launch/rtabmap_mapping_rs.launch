@@ -40,27 +40,28 @@
   <arg unless="$(arg enable_semanticSegmentation)" name="queue_size"  default="200"/>
 
   <include file="$(find rtabmap_ros)/launch/rtabmap_extOdom_jetson.launch" >
-    <arg name="launch_prefix"                 default="$(arg launch_prefix)"/>
-    <arg name="rtabmap_args"                  default="$(arg rtabmap_args)"/>
-    <arg name="rtabmap_output"                default="screen"/>
-    <arg name="map_frame_id"                  default="map"/>
-    <arg name="frame_id"                      default="base_link"/>
-    <arg name="odom_topic"                    default="/t265/odom/sample"/>
-    <arg name="rgb_topic"                     default="/d400/color/image_rect"/>
-    <arg name="camera_info_topic"             default="/d400/color/camera_info"/>
-    <arg name="depth_topic"                   default="/d400/aligned_depth_to_color/image_rect"/>
-    <arg name="depth_camera_info_topic"       default="/d400/aligned_depth_to_color/camera_info"/>
-    <arg name="rgbd_semantic_detection_sync"  default="$(arg enable_semanticSegmentation)"/>
-    <arg name="localization"                  default="false"/>
-    <arg name="map_always_update"             default="true"/>
-    <arg name="rtabmap_detectionRate"         default="6"/>
-    <arg name="grid_maxObstacleHeight"        default="0.5"/>
-    <arg name="model_classes_file_path"       default="$(arg model_classes_file_path)"/>
-    <arg name="queue_size_rgbd"               default="$(arg queue_size_rgbd)"/>  
-    <arg name="queue_size"                    default="$(arg queue_size)"/>
-    <arg name="multi_level_cell_size"         default="0.05 0.05 0.05 0.05 0.05"/>   <!-- 5 layers supported {ground, ceiling, static, movable, dynamic} resolution of each octree -->
-    <arg name="multi_level_cell_name"         default="ground ceiling static movable dynamic"/>   <!-- Name of octree per layer. -->
-    <arg name="raytracing"                    default="false"/>
+    <arg name="launch_prefix"                         default="$(arg launch_prefix)"/>
+    <arg name="rtabmap_args"                          default="$(arg rtabmap_args)"/>
+    <arg name="rtabmap_output"                        default="screen"/>
+    <arg name="map_frame_id"                          default="map"/>
+    <arg name="frame_id"                              default="base_link"/>
+    <arg name="odom_topic"                            default="/t265/odom/sample"/>
+    <arg name="rgb_topic"                             default="/d400/color/image_rect"/>
+    <arg name="camera_info_topic"                     default="/d400/color/camera_info"/>
+    <arg name="depth_topic"                           default="/d400/aligned_depth_to_color/image_rect"/>
+    <arg name="depth_camera_info_topic"               default="/d400/aligned_depth_to_color/camera_info"/>
+    <arg name="rgbd_semantic_detection_sync"          default="$(arg enable_semanticSegmentation)"/>
+    <arg name="localization"                          default="false"/>
+    <arg name="map_always_update"                     default="true"/>
+    <arg name="rtabmap_detectionRate"                 default="6"/>
+    <arg name="grid_maxObstacleHeight"                default="0.5"/>
+    <arg name="model_classes_file_path"               default="$(arg model_classes_file_path)"/>
+    <arg name="queue_size_rgbd"                       default="$(arg queue_size_rgbd)"/>  
+    <arg name="queue_size"                            default="$(arg queue_size)"/>
+    <arg name="multi_level_cell_size"                 default="0.05 0.05 0.05 0.05 0.05"/>   <!-- 5 layers supported {ground, ceiling, static, movable, dynamic} resolution of each octree -->
+    <arg name="multi_level_cell_name"                 default="ground ceiling static movable dynamic"/>   <!-- Name of octree per layer. -->
+    <arg name="raytracing"                            default="false"/>
+    <arg name="grid_semanticDepthFusionCorrection"    default="true"/>
   </include>
 
    <node name="map_to_world"
