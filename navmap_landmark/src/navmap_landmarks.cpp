@@ -8,9 +8,10 @@ NavmapLandmarks::NavmapLandmarks() :
   nh.param<bool>("auto_export_landmarks", auto_export_landmarks, false);
 
   // Subscribers
-  image_sub = nh.subscribe("/rtabmap/registered_data", 1, 
-                           &NavmapLandmarks::registeredDataCallback, 
-                           this);
+  
+  // image_sub = nh.subscribe("/rtabmap/registered_data", 1, 
+  //                          &NavmapLandmarks::registeredDataCallback, 
+  //                          this);
 
   // Clients
   insert_landmark_client = nh.serviceClient<rtabmap_ros::LandmarksInsert>("/rtabmap/landmarks_insert");
@@ -29,14 +30,20 @@ bool
 NavmapLandmarks::LandmarkExportCallback(navmap_landmark::LandmarkExport::Request  &req,
                                         navmap_landmark::LandmarkExport::Response &res)
 {
+
+  mutex_landmark_buffer.lock();
   if (landmark_buffer.find(req.landmarkId) == landmark_buffer.end())
   {
     res.success = false;
+    mutex_landmark_buffer.unlock();
   }
   else
   {
     std::vector<rtabmap_ros::Landmark> landmarks;
+    
     landmarks.push_back(landmark_buffer[req.landmarkId]);
+    mutex_landmark_buffer.unlock();
+
     rtabmap_ros::LandmarksInsert srv;
     srv.request.landmarks = landmarks;
     if (!insert_landmark_client.call(srv))
@@ -52,8 +59,12 @@ NavmapLandmarks::landmarksListCallback(navmap_landmark::LandmarksList::Request  
                                        navmap_landmark::LandmarksList::Response &res)
 {
   std::vector<int> landmark_ids;
+
+  mutex_landmark_buffer.lock();
   for(std::map<int,rtabmap_ros::Landmark>::iterator it = landmark_buffer.begin(); it != landmark_buffer.end(); ++it)
     landmark_ids.push_back(it->first);
+  mutex_landmark_buffer.unlock();
+  
   res.landmarkIds = landmark_ids;
   return true;
 }

@@ -41,6 +41,9 @@ ArucoLandmarks::ArucoLandmarks() :
     NavmapLandmarks(), cam_info_received(false)
 {
 
+  image_sub = nh.subscribe("/rtabmap/rgbd_semantic_detection_msg", 1, 
+                           &ArucoLandmarks::RGBDSemanticDetectionDataCallback, 
+                           this);
   // Subscribers
   cam_info_sub = nh.subscribe("/camera_info", 1, 
                             &ArucoLandmarks::cam_info_callback, this);
@@ -148,6 +151,107 @@ ArucoLandmarks::getTransform(const std::string& refFrame,
 
 
 void 
+ArucoLandmarks::RGBDSemanticDetectionDataCallback(const rtabmap_ros::RGBDSemanticDetectionConstPtr& msg)
+{
+
+  
+  // Return if no camera info available
+  if (!cam_info_received)
+    return;
+
+  // Extract RGB image
+  sensor_msgs::Image img = msg->rgb;
+
+  // Marker detection
+  ros::Time curr_stamp = img.header.stamp;
+  cv_bridge::CvImagePtr cv_ptr;
+  try
+  {
+    // Get image
+    cv_ptr = cv_bridge::toCvCopy(img, sensor_msgs::image_encodings::TYPE_8UC3);
+    inImage = cv_ptr->image;
+
+    // Get odometry pose
+    //tf::Transform odomPose;
+    geometry_msgs::Transform odomPoseMsg;
+    odomPoseMsg.rotation = msg->odom.pose.pose.orientation;
+    odomPoseMsg.translation.x = msg->odom.pose.pose.position.x;
+    odomPoseMsg.translation.y = msg->odom.pose.pose.position.y;
+    odomPoseMsg.translation.z = msg->odom.pose.pose.position.z;
+
+    // detection results will go into "markers"
+    markers.clear();
+
+    // ok, let's detect
+    mDetector.detect(inImage, markers, camParam, marker_size, false);
+    
+    // for each marker, draw info and its boundaries in the image
+    for (std::size_t i = 0; i < markers.size(); ++i)
+    {
+      std::string mark = std::to_string(markers[i].id);
+      const char* markptr = mark.c_str();
+      ROS_WARN(markptr);
+      // only publishing the selected marker
+      if (std::find(marker_ids.begin(), marker_ids.end(), markers[i].id) == marker_ids.end())
+        continue;
+
+      // get transform
+      tf::Transform transform = aruco_ros::arucoMarker2Tf(markers[i]);
+      tf::StampedTransform cameraToReference;
+      cameraToReference.setIdentity();
+      if (reference_frame != camera_frame)
+        getTransform(reference_frame, camera_frame, cameraToReference);
+      transform = static_cast<tf::Transform>(cameraToReference) * 
+                  static_cast<tf::Transform>(rightToLeft) * transform;
+      geometry_msgs::Transform transform_msg;
+      tf::transformTFToMsg(transform, transform_msg); 	
+
+      // add landmark to buffer
+      rtabmap_ros::Landmark landmark;
+      landmark.landmarkId = markers[i].id;
+      landmark.description = "aruco" + std::to_string(markers[i].id);
+      landmark.timeStamp = msg->rgb.header.stamp.toSec();
+      landmark.nodeId = 0;    // UNUSED
+      landmark.landmarkPose = transform_msg;
+      landmark.odometryPose = odomPoseMsg;
+      boost::array<double, 6*6> covariance = {0.0};
+      for (int i = 0; i < 6; i++)
+        covariance.at(i*(6+1)) = 0.01;
+      landmark.covariance = covariance;
+
+      mutex_landmark_buffer.lock();
+      landmark_buffer[markers[i].id] = landmark;      
+      mutex_landmark_buffer.unlock();
+
+      if (auto_export_landmarks)
+      {
+        std::vector<rtabmap_ros::Landmark> landmarks;
+
+        /// TODO: modify service to receive entire landmark
+        ///       rather than just the landmark id, then
+        ///       landmark_buffer does not need to be locked!
+        mutex_landmark_buffer.lock();
+        landmarks.push_back(landmark_buffer[markers[i].id]);
+        mutex_landmark_buffer.unlock();
+
+        rtabmap_ros::LandmarksInsert srv;
+        srv.request.landmarks = landmarks;
+        if (!insert_landmark_client.call(srv))
+          ROS_ERROR("Failed to call service LandmarksInsert");
+      }
+      
+    }
+
+    return;
+  }
+  catch (cv_bridge::Exception& e)
+  {
+    ROS_ERROR("cv_bridge exception: %s", e.what());
+    return;
+  }
+}
+
+void 
 ArucoLandmarks::registeredDataCallback(const rtabmap_ros::RegisteredDataConstPtr& msg)
 {
 
@@ -181,7 +285,7 @@ ArucoLandmarks::registeredDataCallback(const rtabmap_ros::RegisteredDataConstPtr
       
       // only publishing the selected marker
       if (std::find(marker_ids.begin(), marker_ids.end(), markers[i].id) == marker_ids.end())
-        return;
+        continue; //return;
 
       // get transform
       tf::Transform transform = aruco_ros::arucoMarker2Tf(markers[i]);
@@ -201,17 +305,26 @@ ArucoLandmarks::registeredDataCallback(const rtabmap_ros::RegisteredDataConstPtr
       landmark.description = "aruco" + std::to_string(markers[i].id);
       landmark.timeStamp = msg->rgbImage.header.stamp.toSec();
       landmark.nodeId = msg->nodeId;
-      landmark.transform = transform_msg;
+      //landmark.transform = transform_msg;
+      landmark.landmarkPose = transform_msg;
       boost::array<double, 6*6> covariance = {0.0};
       for (int i = 0; i < 6; i++)
         covariance.at(i*(6+1)) = 0.01;
       landmark.covariance = covariance;
+
+      mutex_landmark_buffer.lock();
       landmark_buffer[markers[i].id] = landmark;
+      mutex_landmark_buffer.unlock();
 
       if (auto_export_landmarks)
       {
         std::vector<rtabmap_ros::Landmark> landmarks;
+        
+
+        mutex_landmark_buffer.lock();
         landmarks.push_back(landmark_buffer[markers[i].id]);
+        mutex_landmark_buffer.unlock();
+
         rtabmap_ros::LandmarksInsert srv;
         srv.request.landmarks = landmarks;
         if (!insert_landmark_client.call(srv))
