@@ -64,3 +64,11 @@ add_executable(aruco_landmarks src/aruco_landmarks.cpp
                                src/aruco_ros_utils.cpp)
 add_dependencies(aruco_landmarks ${PROJECT_NAME}_gencfg)
 target_link_libraries(aruco_landmarks ${catkin_LIBRARIES} ${OpenCV_LIBRARIES})
+
+# add_executable(aruco_visual_processor 
+#   src/aruco_visual_processor.cpp
+#   src/navmap_landmarks.cpp
+#   src/aruco_ros_utils.cpp
+# )
+# add_dependencies(aruco_visual_processor ${PROJECT_NAME}_gencfg)
+# target_link_libraries(aruco_visual_processor ${catkin_LIBRARIES} ${OpenCV_LIBRARIES})

@@ -38,12 +38,15 @@
 #include <navmap_landmark/aruco_landmarks.h>
 
 ArucoLandmarks::ArucoLandmarks() :
-    NavmapLandmarks(), cam_info_received(false)
+    NavmapLandmarks(), cam_info_received(false), it(nh)
 {
 
+  
   image_sub = nh.subscribe("/rtabmap/rgbd_semantic_detection_msg", 1, 
                            &ArucoLandmarks::RGBDSemanticDetectionDataCallback, 
                            this);
+  image_pub = it.advertise("/aruco_redraw", 1);
+
   // Subscribers
   cam_info_sub = nh.subscribe("/camera_info", 1, 
                             &ArucoLandmarks::cam_info_callback, this);
@@ -169,7 +172,7 @@ ArucoLandmarks::RGBDSemanticDetectionDataCallback(const rtabmap_ros::RGBDSemanti
   {
     // Get image
     cv_ptr = cv_bridge::toCvCopy(img, sensor_msgs::image_encodings::TYPE_8UC3);
-    inImage = cv_ptr->image;
+    //inImage = cv_ptr->image;
 
     // Get odometry pose
     //tf::Transform odomPose;
@@ -183,8 +186,12 @@ ArucoLandmarks::RGBDSemanticDetectionDataCallback(const rtabmap_ros::RGBDSemanti
     markers.clear();
 
     // ok, let's detect
-    mDetector.detect(inImage, markers, camParam, marker_size, false);
-    
+    mDetector.detect(cv_ptr->image, markers, camParam, marker_size, false);
+    for (std::size_t i = 0; i < markers.size(); ++i){
+      // draw detected markers
+      markers[i].draw(cv_ptr->image, cv::Scalar(0, 0, 255), 2);
+    }
+    image_pub.publish(cv_ptr->toImageMsg());
     // for each marker, draw info and its boundaries in the image
     for (std::size_t i = 0; i < markers.size(); ++i)
     {
