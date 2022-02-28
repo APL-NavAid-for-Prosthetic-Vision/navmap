@@ -31,7 +31,7 @@
     launch_prefix: { xterm -e gdb -ex run - -args } 
     rtabmap_args:  delete_db_on_start , uinfo, udebug 
   -->
-  <arg name="rtabmap_args"             default="--delete_db_on_start"/>
+  <arg name="rtabmap_args"             default="--delete_db_on_start --uinfo"/>
   <arg name="launch_prefix"            default=""/>
   <arg if="$(arg enable_semanticSegmentation)"     name="queue_size_rgbd"  default="200"/>
   <arg unless="$(arg enable_semanticSegmentation)" name="queue_size_rgbd"  default="30"/>
@@ -54,7 +54,7 @@
     <arg name="localization"                  default="false"/>
     <arg name="map_always_update"             default="true"/>
     <arg name="rtabmap_detectionRate"         default="6"/>
-    <arg name="grid_maxObstacleHeight"        default="0.5"/>
+    <arg name="grid_maxObstacleHeight"        default="1.0"/>
     <arg name="model_classes_file_path"       default="$(arg model_classes_file_path)"/>
     <arg name="queue_size_rgbd"               default="$(arg queue_size_rgbd)"/>  
     <arg name="queue_size"                    default="$(arg queue_size)"/>
