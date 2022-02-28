@@ -6,7 +6,9 @@
 #include <visualization_msgs/Marker.h>
 #include <visualization_msgs/MarkerArray.h>
 #include <geometry_msgs/PoseArray.h>
+#include <image_transport/image_transport.h>
 
+#include <ros/ros.h>
 #include <dynamic_reconfigure/server.h>
 #include <aruco_ros/ArucoThresholdConfig.h>
 
@@ -38,6 +40,8 @@ protected:
   std::vector<int> marker_ids;  // Marks IDs
 
   dynamic_reconfigure::Server<aruco_ros::ArucoThresholdConfig> dyn_rec_server;
+  image_transport::ImageTransport it;
+  image_transport::Publisher image_pub;
 
 
 public:
