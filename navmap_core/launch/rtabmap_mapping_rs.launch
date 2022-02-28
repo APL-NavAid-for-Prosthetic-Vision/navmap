@@ -2,10 +2,17 @@
   <!-- ********** RealSense cameras LAUNCH ********** -->	
   <arg name="serial_no_camera1"    	      default="943222110165"/>
   <arg name="serial_no_camera2"    	      default="035722250269"/>
-         
+  
+  <arg name="database_path"               default="~/user_workspace/rtabmap.db"/>
+ 
+  <arg name="output_file_path"            default="/home/slamr01/data/rosbags/mp2_d455_t265_landmarks.bag"/>
+  <arg name="record_rosbag"               default="false" />
+
   <include file="$(find navmap_sensors)/launch/rs_d455_t265_base.launch">
     <arg name="serial_no_camera1"        value="$(arg serial_no_camera1)"/>
     <arg name="serial_no_camera2"        value="$(arg serial_no_camera2)"/>
+    <arg name="output_file_path"         value="$(arg output_file_path)"/>
+    <arg name="record_rosbag"            value="$(arg record_rosbag)" />
   </include>
 
   <!-- Object Recognition node -->
@@ -32,7 +39,7 @@
     rtabmap_args:  delete_db_on_start , uinfo, udebug 
   -->
   <arg name="launch_prefix"            default=""/>
-  <arg name="rtabmap_args"             default="--delete_db_on_start --udebug"/>
+  <arg name="rtabmap_args"             default="--delete_db_on_start"/>
 
   <arg if="$(arg enable_semanticSegmentation)"     name="queue_size_rgbd"  default="200"/>
   <arg unless="$(arg enable_semanticSegmentation)" name="queue_size_rgbd"  default="30"/>
@@ -41,6 +48,7 @@
   <arg unless="$(arg enable_semanticSegmentation)" name="queue_size"  default="200"/>
 
   <include file="$(find rtabmap_ros)/launch/rtabmap_extOdom_jetson.launch" >
+    <arg name="database_path"                         default="$(arg database_path)"/>
     <arg name="launch_prefix"                         default="$(arg launch_prefix)"/>
     <arg name="rtabmap_args"                          default="$(arg rtabmap_args)"/>
     <arg name="rtabmap_output"                        default="screen"/>
@@ -55,7 +63,7 @@
     <arg name="localization"                          default="false"/>
     <arg name="map_always_update"                     default="true"/>
     <arg name="rtabmap_detectionRate"                 default="6"/>
-    <arg name="grid_maxObstacleHeight"                default="0.5"/>                             <!-- only applies for depth mode -->
+    <arg name="grid_maxObstacleHeight"                default="1.0"/>                    <!-- semantic mode: filters binary full; Depth mode: as used by rtabmap -->
     <arg name="model_classes_file_path"               default="$(arg model_classes_file_path)"/>
     <arg name="queue_size_rgbd"                       default="$(arg queue_size_rgbd)"/>  
     <arg name="queue_size"                            default="$(arg queue_size)"/>

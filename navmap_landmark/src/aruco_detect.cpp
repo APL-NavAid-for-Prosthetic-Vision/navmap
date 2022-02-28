@@ -223,7 +223,7 @@ public:
     //   ROS_DEBUG("No subscribers, not looking for ArUco markers");
     //   return;
     // }
-
+    
     // Return if no camera info available
     if (!cam_info_received)
       return;
@@ -347,7 +347,7 @@ public:
         }
       }
 
-      if (image_pub.getNumSubscribers() > 0)
+      if (image_pub.getNumSubscribers() >= 0)
       {
         // show input with augmented information
         cv_bridge::CvImage out_msg;

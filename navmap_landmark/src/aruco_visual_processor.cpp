@@ -1,0 +1,236 @@
+/*****************************
+ Copyright 2011 Rafael Muñoz Salinas. All rights reserved.
+
+ Redistribution and use in source and binary forms, with or without modification, are
+ permitted provided that the following conditions are met:
+
+ 1. Redistributions of source code must retain the above copyright notice, this list of
+ conditions and the following disclaimer.
+
+ 2. Redistributions in binary form must reproduce the above copyright notice, this list
+ of conditions and the following disclaimer in the documentation and/or other materials
+ provided with the distribution.
+
+ THIS SOFTWARE IS PROVIDED BY Rafael Muñoz Salinas ''AS IS'' AND ANY EXPRESS OR IMPLIED
+ WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
+ FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL Rafael Muñoz Salinas OR
+ CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+ ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+ The views and conclusions contained in the software and documentation are those of the
+ authors and should not be interpreted as representing official policies, either expressed
+ or implied, of Rafael Muñoz Salinas.
+ ********************************/
+// MODIFIED VERSION OF SIMPLE_SINGLE.CPP FROM ARUCO_ROS 
+// DEVELOPED BY APL
+/**
+ * @file aruco_landmarks.cpp
+ * @author Adam Polevoy
+ * @date June 2021
+ * @version 0.1
+ * @brief ROS version of the example named "simple" in the ArUco software package (modified by APL).
+ */
+
+#include <navmap_landmark/aruco_landmarks.h>
+
+ArucoLandmarks::ArucoLandmarks() :
+    NavmapLandmarks(), cam_info_received(false)
+{
+
+  image_sub = nh.subscribe("/rtabmap/rgbd_semantic_detection_msg", 1, 
+                           &ArucoLandmarks::RGBDSemanticDetectionDataCallback, 
+                           this);
+  // Subscribers
+  cam_info_sub = nh.subscribe("/camera_info", 1, 
+                            &ArucoLandmarks::cam_info_callback, this);
+
+  // Deprecated parameter
+  if (nh.hasParam("corner_refinement"))
+    ROS_WARN("Corner refinement options have been removed in ArUco 3.0.0, corner_refinement ROS parameter is deprecated");
+
+  // Marker detector
+  aruco::MarkerDetector::Params params = mDetector.getParameters();
+  std::string thresh_method;
+  switch (params._thresMethod)
+  {
+    case aruco::MarkerDetector::ThresMethod::THRES_ADAPTIVE:
+      thresh_method = "THRESH_ADAPTIVE";
+      break;
+    case aruco::MarkerDetector::ThresMethod::THRES_AUTO_FIXED:
+      thresh_method = "THRESH_AUTO_FIXED";
+      break;
+    default:
+      thresh_method = "UNKNOWN";
+      break;
+  }
+
+  // Print parameters of ArUco marker detector:
+  ROS_INFO_STREAM("Threshold method: " << thresh_method);
+
+  // Marker size
+  float min_marker_size; // percentage of image area
+  nh.param<float>("min_marker_size", min_marker_size, 0.02);
+  nh.param<double>("marker_size", marker_size, 0.05);
+
+  // Marker IDs
+  std::string marker_ids_string;
+  nh.param<std::string>("marker_id", marker_ids_string, "300");
+  std::stringstream iss( marker_ids_string );
+  int number;
+  while ( iss >> number )
+      marker_ids.push_back( number );
+
+  // Detector mode
+  std::string detection_mode;
+  nh.param<std::string>("detection_mode", detection_mode, "DM_FAST");
+  if (detection_mode == "DM_FAST")
+    mDetector.setDetectionMode(aruco::DM_FAST, min_marker_size);
+  else if (detection_mode == "DM_VIDEO_FAST")
+    mDetector.setDetectionMode(aruco::DM_VIDEO_FAST, min_marker_size);
+  else
+    // Aruco version 2 mode
+    mDetector.setDetectionMode(aruco::DM_NORMAL, min_marker_size);
+
+  ROS_INFO_STREAM("Marker size min: " << min_marker_size << "% of image area");
+  ROS_INFO_STREAM("Detection mode: " << detection_mode);
+
+  // Parameters
+  nh.param<std::string>("reference_frame", reference_frame, "");
+  nh.param<std::string>("camera_frame", camera_frame, "");
+  nh.param<std::string>("marker_frame", marker_frame, "");
+  nh.param<bool>("image_is_rectified", useRectifiedImages, true);
+
+  ROS_ASSERT(camera_frame != "" && marker_frame != "");
+
+  if (reference_frame.empty())
+    reference_frame = camera_frame;
+
+  ROS_INFO("ArUco node started with marker size of %f m and marker id to track: %s", 
+            marker_size, marker_ids);
+  ROS_INFO("ArUco node will publish pose to TF with %s as parent and %s as child.", 
+            reference_frame.c_str(), marker_frame.c_str());
+
+  dyn_rec_server.setCallback(boost::bind(&ArucoLandmarks::reconf_callback, 
+                              this, _1, _2));
+}
+
+bool 
+ArucoLandmarks::getTransform(const std::string& refFrame, 
+                             const std::string& childFrame, 
+                             tf::StampedTransform& transform)
+{
+  std::string errMsg;
+
+  if (!_tfListener.waitForTransform(refFrame, childFrame, ros::Time(0), 
+                                    ros::Duration(0.5), ros::Duration(0.01),
+                                    &errMsg))
+  {
+    ROS_ERROR_STREAM("Unable to get pose from TF: " << errMsg);
+    return false;
+  }
+  else
+  {
+    try
+    {
+      _tfListener.lookupTransform(refFrame, childFrame, ros::Time(0), // get latest available
+                                  transform);
+    }
+    catch (const tf::TransformException& e)
+    {
+      ROS_ERROR_STREAM("Error in lookupTransform of " << childFrame << " in " << refFrame);
+      return false;
+    }
+
+  }
+  return true;
+}
+
+
+void 
+ArucoLandmarks::RGBDSemanticDetectionDataCallback(const rtabmap_ros::RGBDSemanticDetectionConstPtr& msg)
+{
+
+  
+  // Return if no camera info available
+  if (!cam_info_received)
+    return;
+
+  // Extract RGB image
+  sensor_msgs::Image img = msg->rgb;
+
+  // Marker detection
+  ros::Time curr_stamp = img.header.stamp;
+  cv_bridge::CvImagePtr cv_ptr;
+  try
+  {
+    // Get image
+    cv_ptr = cv_bridge::toCvCopy(img, sensor_msgs::image_encodings::TYPE_8UC3);
+    inImage = cv_ptr->image;
+
+    // Get odometry pose
+    //tf::Transform odomPose;
+    geometry_msgs::Transform odomPoseMsg;
+    odomPoseMsg.rotation = msg->odom.pose.pose.orientation;
+    odomPoseMsg.translation.x = msg->odom.pose.pose.position.x;
+    odomPoseMsg.translation.y = msg->odom.pose.pose.position.y;
+    odomPoseMsg.translation.z = msg->odom.pose.pose.position.z;
+
+    // detection results will go into "markers"
+    markers.clear();
+
+    // ok, let's detect
+    mDetector.detect(inImage, markers, camParam, marker_size, false);
+    
+    if(markers.size() > 0){
+      markers[0].draw(inImage);
+      ROS_ERROR("area: %f", markers[0].getArea());
+    }
+
+    
+
+    return;
+  }
+  catch (cv_bridge::Exception& e)
+  {
+    ROS_ERROR("cv_bridge exception: %s", e.what());
+    return;
+  }
+}
+
+void 
+ArucoLandmarks::reconf_callback(aruco_ros::ArucoThresholdConfig &config, uint32_t level)
+{
+  mDetector.setDetectionMode(aruco::DetectionMode(config.detection_mode), config.min_image_size);
+  if (config.normalizeImage)
+  {
+    ROS_WARN("normalizeImageIllumination is unimplemented!");
+  }
+}
+
+// wait for one camerainfo, then shut down that subscriber
+void 
+ArucoLandmarks::cam_info_callback(const sensor_msgs::CameraInfo &msg)
+{
+  camParam = aruco_ros::rosCameraInfo2ArucoCamParams(msg, useRectifiedImages);
+
+  // handle cartesian offset between stereo pairs
+  // see the sensor_msgs/CameraInfo documentation for details
+  rightToLeft.setIdentity();
+  rightToLeft.setOrigin(tf::Vector3(-msg.P[3] / msg.P[0], -msg.P[7] / msg.P[5], 0.0));
+
+  cam_info_received = true;
+  cam_info_sub.shutdown();
+}
+
+int main(int argc, char **argv)
+{
+  ros::init(argc, argv, "aruco_landmarks");
+
+  ArucoLandmarks node;
+
+  ros::spin();
+}

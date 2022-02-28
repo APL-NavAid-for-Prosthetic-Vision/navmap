@@ -23,6 +23,7 @@
   <!-- <arg name="json_file_path"            default="$(find navmap_sensors)/config/d455/d455_high_accuracy.json"/> -->
   <arg name="record_rosbag"             default="false" />
   <arg name="filters"                   default=""/>
+  <arg name="output_file_path"          default="/home/slamr01/data/rosbags/mp2_d455_t265_landmarks.bag"/>
 
   <node name="launch_d455" pkg="navmap_sensors" type="rs_d455_t265_base.sh"
         args="$(find navmap_sensors)/bash_scripts" output="screen"/>
@@ -57,7 +58,9 @@
   <node pkg="tf" type="static_transform_publisher" name="t265_to_d400" args="0.0 0.0 -0.03 0.0 0.0 0.0 /$(arg tf_prefix_camera1)_link /$(arg tf_prefix_camera2)_link 100"/>
   
   <group if="$(arg record_rosbag)">
-    <include file="$(find navmap_sensors)/launch/utils/rosbag_record_rs.launch" />
+    <include file="$(find navmap_sensors)/launch/utils/rosbag_record_rs.launch">
+      <arg name="output_file_path"         value="$(arg output_file_path)"/>
+    </include>
   </group>
 
 </launch>
