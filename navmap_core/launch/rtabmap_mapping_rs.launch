@@ -38,7 +38,7 @@
     launch_prefix: { xterm -e gdb -ex run - -args } 
     rtabmap_args:  delete_db_on_start , uinfo, udebug 
   -->
-  <arg name="rtabmap_args"             default="--delete_db_on_start --uinfo"/>
+  <arg name="rtabmap_args"             default="--delete_db_on_start"/>
   <arg name="launch_prefix"            default=""/>
   <arg if="$(arg enable_semanticSegmentation)"     name="queue_size_rgbd"  default="200"/>
   <arg unless="$(arg enable_semanticSegmentation)" name="queue_size_rgbd"  default="30"/>
