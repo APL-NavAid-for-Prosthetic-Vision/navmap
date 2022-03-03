@@ -11,11 +11,16 @@
     <param name="img_rows"    type="int"       value="$(arg img_rows)"/>
   </node>
 
-<!-- static TF of ground to where sensor would be -->
+  <!-- static TF  -->
   <node name="t265_pose_to_base"
         pkg="tf" 
         type="static_transform_publisher"
         args="0.0 0.0 0.0 0.0 0.0 0.0 /t265_pose_frame /base_link 100"/>
+
+   <node name="map_to_world"
+        pkg="tf"
+        type="static_transform_publisher"
+        args="0 0 0 0 0 0 /map /world 100"/>
   
   <!-- APL rtabmap_ros -->
   <!-- 
@@ -64,21 +69,12 @@
     <arg name="multi_level_cell_size"         default="0.05 0.05 0.05 0.05 0.05"/>   <!-- 5 layers supported {ground, ceiling, static, movable, dynamic} resolution of each octree -->
     <arg name="multi_level_cell_name"                 default="ground ceiling static movable dynamic"/>   <!-- Name of octree per layer. -->
     <arg name="raytracing"                            default="false"/>  <!-- this occurs at the occupancy grid, takes too long and afects mapping -->
-    <arg name="octomap_raytracing"                    default="true"/>   <!-- this occurs at the map manager update, takes too long to update map -->
+    <arg name="octomap_raytracing"                    default="false"/>   <!-- this occurs at the map manager update, takes too long to update map -->
     <arg name="grid_semanticDepthFusionCorrection"    default="true"/>
     <arg name="grid_semanticGroundCorrection"         default="true"/>
   </include>
 
-   <node name="map_to_world"
-        pkg="tf"
-        type="static_transform_publisher"
-        args="0 0 0 0 0 0 /map /world 100"/>
-
   <!-- **********  ROSBAG playback ********** -->
-  <arg name="camera1"              			default="t265"/>
-  <arg name="camera2"              			default="d400"/>
-  <arg name="tf_prefix_camera1"             default="$(arg camera1)"/>
-  <arg name="tf_prefix_camera2"             default="$(arg camera2)"/>
 
   <!-- HOST PATH
   <arg name="rosbag_file_path" default="/home/norenn1/projects/SLAMR01/rosbags/sensors_d455_t265.bag" /> 
