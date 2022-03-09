@@ -12,7 +12,7 @@
     <arg name="serial_no_camera1"        value="$(arg serial_no_camera1)"/>
     <arg name="serial_no_camera2"        value="$(arg serial_no_camera2)"/>
     <arg name="output_file_path"         value="$(arg output_file_path)"/>
-    <arg name="record_rosbag"            value="$(arg record_rosbag)" />
+    <arg name="record_rosbag"            value="$(arg record_rosbag)"/>
   </include>
 
   <!-- Object Recognition node -->
