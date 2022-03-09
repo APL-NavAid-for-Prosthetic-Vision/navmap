@@ -11,13 +11,25 @@
     <param name="img_rows"    type="int"       value="$(arg img_rows)"/>
   </node>
 
+  <!-- static TF  -->
+  <node name="t265_pose_to_base"
+        pkg="tf" 
+        type="static_transform_publisher"
+        args="0.0 0.0 0.0 0.0 0.0 0.0 /t265_pose_frame /base_link 100"/>
+
+   <node name="map_to_world"
+        pkg="tf"
+        type="static_transform_publisher"
+        args="0 0 0 0 0 0 /map /world 100"/>
+  
   <!-- APL rtabmap_ros -->
   <!-- 
     launch_prefix: { xterm -e gdb -ex run - -args } 
-    rtabmap_args:  uinfo, udebug 
+    rtabmap_args:   delete_db_on_start , uinfo, udebug 
   -->
-  <arg name="rtabmap_args"             default="--delete_db_on_start"/>
   <arg name="launch_prefix"            default=""/>
+  <arg name="rtabmap_args"             default="--delete_db_on_start"/>
+  
   <!-- HOST PATH
   <arg name="rtabmap_workingDirectory" default="~/projects/SLAMR01/workspace_rtabmap/rtabmap"/>
   <arg name="database_path"            default="~/projects/SLAMR01/workspace_rtabmap/rtabmap_map.db"/>
@@ -38,7 +50,7 @@
     <arg name="rtabmap_workingDirectory"      default="$(arg rtabmap_workingDirectory)" />
     <arg name="database_path"                 default="$(arg database_path)" />
     <arg name="rtabmap_output"                default="screen"/>
-    <arg name="map_frame_id"                  default="world"/>
+    <arg name="map_frame_id"                  default="map"/>
     <arg name="frame_id"                      default="base_link"/>
     <arg name="odom_topic"                    default="/t265/odom/sample"/>
     <arg name="rgb_topic"                     default="/d400/color/image_rect"/>
@@ -50,22 +62,20 @@
     <arg name="map_always_update"             default="true"/>
     <arg name="orb_cuda"                      default="true" />
     <arg name="rtabmap_detectionRate"         default="6"/>
-    <arg name="grid_maxObstacleHeight"        default="0.5"/>
+    <arg name="grid_maxObstacleHeight"        default="1.0"/>   <!-- only applies for depth mode -->
     <arg name="model_classes_file_path"       default="$(arg model_classes_file_path)"/>
     <arg name="queue_size_rgbd"               default="$(arg queue_size_rgbd)"/>  
     <arg name="queue_size"                    default="$(arg queue_size)"/>
-    <arg name="multi_level_cell_size"         default="0.05 0.05 0.05 0.02 0.01"/>   <!-- 5 layers supported {ground, ceiling, static, movable, dynamic} resolution of each octree -->
+    <arg name="multi_level_cell_size"         default="0.05 0.05 0.05 0.05 0.05"/>   <!-- 5 layers supported {ground, ceiling, static, movable, dynamic} resolution of each octree -->
+    <arg name="multi_level_cell_name"                 default="ground ceiling static movable dynamic"/>   <!-- Name of octree per layer. -->
+    <arg name="raytracing"                            default="false"/>  <!-- this occurs at the occupancy grid, takes too long and afects mapping -->
+    <arg name="octomap_raytracing"                    default="false"/>   <!-- this occurs at the map manager update, takes too long to update map -->
+    <arg name="grid_semanticDepthFusionCorrection"    default="true"/>
+    <arg name="grid_semanticGroundCorrection"         default="true"/>
   </include>
 
   <!-- **********  ROSBAG playback ********** -->
-  <arg name="camera1"              			default="t265"/>
-  <arg name="camera2"              			default="d400"/>
-  <arg name="tf_prefix_camera1"             default="$(arg camera1)"/>
-  <arg name="tf_prefix_camera2"             default="$(arg camera2)"/>
 
-  <!-- static TF of ground to where sensor would be -->
-  <node pkg="tf" type="static_transform_publisher" name="base_to_t265_pose" args="0.0 0.0 0.0 0.0 0.0 0.0 /t265_pose_frame /base_link 100"/>
-  
   <!-- HOST PATH
   <arg name="rosbag_file_path" default="/home/norenn1/projects/SLAMR01/rosbags/sensors_d455_t265.bag" /> 
   -->
