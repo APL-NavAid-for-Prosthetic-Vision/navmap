@@ -71,7 +71,6 @@
     <arg name="multi_level_cell_name"                 default="ground ceiling static movable dynamic"/>   <!-- Name of octree per layer. -->
     <arg name="raytracing"                            default="true"/>  <!-- this occurs at the occupancy grid, takes too long and afects mapping -->
     <arg name="grid_raytracingMaxRange"               default="4"/>
-    <arg name="octomap_raytracing"                    default="false"/>   <!-- this occurs at the map manager update, takes too long to update map -->
     <arg name="grid_semanticDepthFusionCorrection"    default="false"/>
     <arg name="grid_semanticGroundCorrection"         default="true"/>
     <arg name="grid_outlierRemoval"                   default="true"/>
