@@ -3,13 +3,19 @@
   <!-- General arguments settings -->
   
   <!-- ********** RealSense cameras LAUNCH ********** -->	
-  <arg name="serial_no_camera1"    	  default="943222110165"/>
-  <arg name="serial_no_camera2"    	  default="035722250269"/> 
+  <arg name="serial_no_camera1"    	  default=""/>
+  <arg name="serial_no_camera2"    	  default=""/>
+  <arg name="output_file_path"        default=""/>
+  <arg name="record_rosbag"           default="false" /> 
 
+  <!-- rtabmap configuration -->
+  <arg name="database_path"           default="~/user_workspace/rtabmap.db"/>
   
   <include file="$(find navmap_sensors)/launch/rs_d455_t265_base.launch">
-    <arg name="serial_no_camera1"               value="$(arg serial_no_camera1)"/>
-    <arg name="serial_no_camera2"               value="$(arg serial_no_camera2)"/>
+    <arg name="serial_no_camera1"        value="$(arg serial_no_camera1)"/>
+    <arg name="serial_no_camera2"        value="$(arg serial_no_camera2)"/>
+    <arg name="output_file_path"         value="$(arg output_file_path)"/>
+    <arg name="record_rosbag"            value="$(arg record_rosbag)"/>
   </include>
   
   <!-- static TF of ground to where sensor would be -->
@@ -36,8 +42,9 @@
     rtabmap_args:  delete_db_on_start , uinfo, udebug 
   -->
   
-  <arg name="rtabmap_args"             default=""/>
   <arg name="launch_prefix"            default=""/>
+  <arg name="rtabmap_args"             default=""/>
+  
   <arg if="$(arg enable_semanticSegmentation)"     name="queue_size_rgbd"  default="200"/>
   <arg unless="$(arg enable_semanticSegmentation)" name="queue_size_rgbd"  default="30"/>
 
@@ -45,6 +52,7 @@
   <arg unless="$(arg enable_semanticSegmentation)" name="queue_size"  default="200"/>
 
   <include file="$(find rtabmap_ros)/launch/rtabmap_extOdom_jetson.launch" >
+    <arg name="database_path"                 default="$(arg database_path)"/>
     <arg name="launch_prefix"                 default="$(arg launch_prefix)"/>
     <arg name="rtabmap_args"                  default="$(arg rtabmap_args)"/>
     <arg name="rtabmap_output"                default="screen" />
@@ -64,7 +72,12 @@
     <arg name="model_classes_file_path"       default="$(arg model_classes_file_path)"/>
     <arg name="queue_size_rgbd"               default="$(arg queue_size_rgbd)"/>  
     <arg name="queue_size"                    default="$(arg queue_size)"/>
-    <arg name="multi_level_cell_size"         default="0.05 0.05 0.05 0.05 0.05"/>  <!-- 5 layers supported {ground, ceiling, static, movable, dynamic} resolution of each octree -->
+    <arg name="multi_level_cell_size"                 default="0.05 0.05 0.05 0.05 0.05"/>  <!-- 5 layers supported {ground, ceiling, static, movable, dynamic} resolution of each octree -->
+    <arg name="multi_level_cell_name"                 default="ground ceiling static movable dynamic"/>   <!-- Name of octree per layer. -->
+    <arg name="raytracing"                            default="false"/>  <!-- this occurs at the occupancy grid, takes too long and afects mapping -->
+    <arg name="octomap_raytracing"                    default="false"/>   <!-- this occurs at the map manager update, takes too long to update map -->
+    <arg name="grid_semanticDepthFusionCorrection"    default="true"/>
+    <arg name="grid_semanticGroundCorrection"         default="true"/>
   </include>
 
   <!-- PARAMS PUMA/CAPRA CONFIG -->

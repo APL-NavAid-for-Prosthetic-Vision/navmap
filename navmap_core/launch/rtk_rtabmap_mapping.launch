@@ -3,20 +3,23 @@
   <!-- General arguments settings -->
   
   <!-- ********** RealSense cameras LAUNCH ********** -->	
-  <arg name="serial_no_camera1"    	  default="943222110165"/>
-  <arg name="serial_no_camera2"    	  default="035722250269"/> 
-
+  <arg name="serial_no_camera1"    	  default=""/>
+  <arg name="serial_no_camera2"    	  default=""/> 
+  <arg name="output_file_path"        default="/home/slamr01/data/rosbags/mp2_d455_t265_landmarks.bag"/>
+  <arg name="record_rosbag"           default="false" />
   
   <include file="$(find navmap_sensors)/launch/rs_d455_t265_base.launch">
-    <arg name="serial_no_camera1"               value="$(arg serial_no_camera1)"/>
-    <arg name="serial_no_camera2"               value="$(arg serial_no_camera2)"/>
+    <arg name="serial_no_camera1"        value="$(arg serial_no_camera1)"/>
+    <arg name="serial_no_camera2"        value="$(arg serial_no_camera2)"/>
+    <arg name="output_file_path"         value="$(arg output_file_path)"/>
+    <arg name="record_rosbag"            value="$(arg record_rosbag)"/>
   </include>
   
   <!-- static TF of ground to where sensor would be -->
   <node name="t265_pose_to_base" 
         pkg="tf" 
         type="static_transform_publisher"  
-        args="0.0 0.0 0.0 0.0 0.0 0.0 /t265_pose_frame /body_link 100"/>
+        args="0.0 0.0 0.0 0.0 0.0 0.0 /t265_pose_frame /device_base/base_link 100"/>
   
   <!-- Object Recognition node -->
   <arg name="enable_semanticSegmentation" default="true"/>
@@ -35,9 +38,9 @@
     launch_prefix: { xterm -e gdb -ex run - -args } 
     rtabmap_args:  delete_db_on_start , uinfo, udebug 
   -->
-  
-  <arg name="rtabmap_args"             default="--delete_db_on_start"/>
   <arg name="launch_prefix"            default=""/>
+  <arg name="rtabmap_args"             default="--delete_db_on_start"/>
+  
   <arg if="$(arg enable_semanticSegmentation)"     name="queue_size_rgbd"  default="200"/>
   <arg unless="$(arg enable_semanticSegmentation)" name="queue_size_rgbd"  default="30"/>
 
@@ -49,7 +52,7 @@
     <arg name="rtabmap_args"                  default="$(arg rtabmap_args)"/>
     <arg name="rtabmap_output"                default="screen" />
     <arg name="map_frame_id"                  default="map" /> 
-    <arg name="frame_id"                      default="body_link"/>
+    <arg name="frame_id"                      default="/device_base/base_link"/>
     <arg name="odom_topic"                    default="/t265/odom/sample"/>
     <arg name="rgb_topic"                     default="/d400/color/image_rect"/>
     <arg name="camera_info_topic"             default="/d400/color/camera_info"/>
@@ -60,11 +63,15 @@
     <arg name="map_always_update"             default="true"/>
     <arg name="rtabmap_detectionRate"         default="6"/>
     <arg name="grid_maxObstacleHeight"        default="0.5"/>
-    <arg name="bayes_fullPredictionUpdate"    default="false"/>
     <arg name="model_classes_file_path"       default="$(arg model_classes_file_path)"/>
     <arg name="queue_size_rgbd"               default="$(arg queue_size_rgbd)"/>  
     <arg name="queue_size"                    default="$(arg queue_size)"/>
-    <arg name="multi_level_cell_size"         default="0.05 0.05 0.05 0.05 0.05"/>  <!-- 5 layers supported {ground, ceiling, static, movable, dynamic} resolution of each octree -->
+    <arg name="multi_level_cell_size"                 default="0.05 0.05 0.05 0.05 0.05"/>  <!-- 5 layers supported {ground, ceiling, static, movable, dynamic} resolution of each octree -->
+    <arg name="multi_level_cell_name"                 default="ground ceiling static movable dynamic"/>   <!-- Name of octree per layer. -->
+    <arg name="raytracing"                            default="false"/>  <!-- this occurs at the occupancy grid, takes too long and afects mapping -->
+    <arg name="octomap_raytracing"                    default="false"/>   <!-- this occurs at the map manager update, takes too long to update map -->
+    <arg name="grid_semanticDepthFusionCorrection"    default="true"/>
+    <arg name="grid_semanticGroundCorrection"         default="true"/>
   </include>
 
   <!-- PARAMS PUMA/CAPRA CONFIG -->
