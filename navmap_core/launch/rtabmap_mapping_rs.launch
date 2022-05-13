@@ -1,7 +1,7 @@
 <launch>
   <!-- ********** RealSense cameras LAUNCH ********** -->	
-  <arg name="serial_no_camera1"    	      default="943222110165"/>
-  <arg name="serial_no_camera2"    	      default="035722250269"/>
+  <arg name="serial_no_camera1"    	      default=""/>
+  <arg name="serial_no_camera2"    	      default=""/>
   
   <arg name="database_path"               default="~/user_workspace/rtabmap.db"/>
  
