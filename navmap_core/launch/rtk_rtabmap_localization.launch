@@ -76,7 +76,7 @@
     <arg name="multi_level_cell_name"                 default="ground ceiling static movable dynamic"/>   <!-- Name of octree per layer. -->
     <arg name="raytracing"                            default="false"/>  <!-- this occurs at the occupancy grid, takes too long and afects mapping -->
     <arg name="octomap_raytracing"                    default="true"/>  <!-- raytracing at the semantic octomap update. uses grid_raytracingMaxRange to set the max range -->
-    <arg name="grid_raytracingMaxRange"               default="5"/>
+    <arg name="grid_raytracingMaxRange"               default="3"/>
     <arg name="grid_emptyMaxHeight"                   default="1.0"/>
     <arg name="grid_maxGroundHeight"                  default="0.05"/>
     <arg name="grid_semanticDepthFusionCorrection"    default="false"/>
