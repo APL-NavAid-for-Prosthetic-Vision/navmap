@@ -39,7 +39,7 @@
     rtabmap_args:  delete_db_on_start , uinfo, udebug 
   -->
   <arg name="launch_prefix"            default=""/>
-  <arg name="rtabmap_args"             default="--delete_db_on_start --udebug"/>
+  <arg name="rtabmap_args"             default="--delete_db_on_start"/>
 
   <arg if="$(arg enable_semanticSegmentation)"     name="queue_size_rgbd"  default="200"/>
   <arg unless="$(arg enable_semanticSegmentation)" name="queue_size_rgbd"  default="30"/>
