@@ -1,4 +1,9 @@
 <launch>
+
+  <!-- set logging level -->
+  <env name="ROSCONSOLE_CONFIG_FILE" value="$(find navmap_core)/launch/include/roscon/rosconsole_warn.conf"/>
+
+
   <!-- ********** RealSense cameras LAUNCH ********** -->	
   <arg name="serial_no_camera1"    	      default=""/>
   <arg name="serial_no_camera2"    	      default=""/>
