@@ -1,4 +1,7 @@
 <launch>
+  <!-- set logging level -->
+  <env name="ROSCONSOLE_CONFIG_FILE" value="$(find navmap_core)/config/roscon/rosconsole_warn.conf"/>
+
   <!-- Object Recognition node -->
   <arg name="enable_semanticSegmentation" default="true"/>
   <arg name="model_ckpt"                  default="$(env HOME)/models_weights/MobilenetV2_LateDropout"/>
