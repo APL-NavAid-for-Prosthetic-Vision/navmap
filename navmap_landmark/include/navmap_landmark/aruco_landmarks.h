@@ -53,8 +53,7 @@ public:
                     tf::StampedTransform& transform);
 
   void RGBDSemanticDetectionDataCallback(const rtabmap_ros::RGBDSemanticDetectionConstPtr& msg);
-  
-  void registeredDataCallback(const rtabmap_ros::RegisteredDataConstPtr& msg);
+  //void registeredDataCallback(const rtabmap_ros::RegisteredDataConstPtr& msg);
 
   void reconf_callback(aruco_ros::ArucoThresholdConfig &config, uint32_t level);
 
