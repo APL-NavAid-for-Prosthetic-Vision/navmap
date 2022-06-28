@@ -8,7 +8,7 @@
   <!-- ********** RealSense cameras LAUNCH ********** -->	
   <arg name="serial_no_camera1"    	  default=""/>
   <arg name="serial_no_camera2"    	  default=""/>
-  <arg name="output_file_path"        default=""/>
+  <arg name="output_file_path"        default="/home/slamr01/data/rosbags/mp2_d455_t265_landmarks.bag"/>
   <arg name="record_rosbag"           default="false" /> 
 
   <!-- rtabmap configuration -->
@@ -81,7 +81,7 @@
     <arg name="octomap_raytracing"                    default="true"/>  <!-- raytracing at the semantic octomap update. uses grid_raytracingMaxRange to set the max range -->
     <arg name="grid_raytracingMaxRange"               default="3"/>
     <arg name="grid_emptyMaxHeight"                   default="1.0"/>
-    <arg name="grid_maxGroundHeight"                  default="0.05"/>
+    <arg name="grid_maxGroundHeight"                  default="0.30"/>
     <arg name="grid_semanticDepthFusionCorrection"    default="false"/>
     <arg name="grid_semanticGroundCorrection"         default="true"/>
     <arg name="grid_outlierRemoval"                   default="true"/>
