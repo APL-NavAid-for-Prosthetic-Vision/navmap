@@ -1,6 +1,6 @@
 <launch>
   <!-- set logging level -->
-  <env name="ROSCONSOLE_CONFIG_FILE" value="$(find navmap_core)/config/roscon/rosconsole_debug.conf"/>
+  <env name="ROSCONSOLE_CONFIG_FILE" value="$(find navmap_core)/config/roscon/rosconsole_info.conf"/>
 
   <!-- Object Recognition node -->
   <arg name="enable_semanticSegmentation" default="true"/>
@@ -75,7 +75,7 @@
     <arg name="octomap_raytracing"                    default="true"/>  <!-- raytracing at the semantic octomap update. uses grid_raytracingMaxRange to set the max range -->
     <arg name="grid_raytracingMaxRange"               default="4"/>
     <arg name="grid_emptyMaxHeight"                   default="1.0"/>
-    <arg name="grid_maxGroundHeight"                  default="0.10"/>
+    <arg name="grid_maxGroundHeight"                  default="0.05"/>
     <arg name="grid_semanticDepthFusionCorrection"    default="false"/>
     <arg name="grid_semanticGroundCorrection"         default="true"/>
     <arg name="grid_outlierRemoval"                   default="true"/>
