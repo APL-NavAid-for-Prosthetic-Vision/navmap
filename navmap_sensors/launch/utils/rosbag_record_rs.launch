@@ -12,7 +12,7 @@
     <arg name="depth_topic_raw"              default="/d400/aligned_depth_to_color/image_raw"/>
     <arg name="rgb_topic_raw"                default="/d400/color/image_raw"/>
     <arg name="tf"                           default="/tf /tf_static"/>
-    <arg name="goal_topics"                  default="/goal_manager/goals /ugv/plan /ugv/launch"/>
+    <arg name="goal_topics"                  default="/goal_manager/goals /move_base_simple/goal /ugv/plan /ugv/launch"/>
     <arg name="topic_names"      default="$(arg odom_topic) $(arg rgb_topic) $(arg depth_topic) $(arg camera_info_topic) $(arg tf) $(arg goal_topics)"/>
     
     <node name="record" pkg="rosbag" type="record" args="-O $(arg output_file_path) $(arg topic_names)" output="$(arg output)" />
