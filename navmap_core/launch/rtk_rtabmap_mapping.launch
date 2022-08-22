@@ -82,7 +82,7 @@
     <arg name="grid_rayTracingCellSize"               default="0.05"/>
     <arg name="grid_rayTracingFOVSizeFactor"          default="0.85"/>
     <arg name="grid_rayTracingClipVertBoundary"       default="true"/>
-    <arg name="grid_maxGroundHeight"                  default="0.05"/>
+    <arg name="grid_maxGroundHeight"                  default="0.0"/>
     <arg name="grid_semanticDepthFusionCorrection"    default="false"/>
     <arg name="grid_semanticGroundCorrection"         default="true"/>
     <arg name="grid_outlierRemoval"                   default="true"/>
