@@ -62,7 +62,7 @@
     <arg name="depth_camera_info_topic"       default="/d400/aligned_depth_to_color/camera_info"/>
     <arg name="rgbd_semantic_detection_sync"  default="$(arg enable_semanticSegmentation)"/>
     <arg name="localization"                  default="false"/>
-    <arg name="map_always_update"             default="true"/>
+    <arg name="map_always_update"             default="false"/>
     <arg name="orb_cuda"                      default="true" />
     <arg name="rtabmap_detectionRate"         default="6.0"/>
     <arg name="grid_maxObstacleHeight"        default="1.0"/>   <!-- only applies for depth mode -->
@@ -76,7 +76,7 @@
     <arg name="grid_rayTracingMaxRange"               default="4"/>
     <arg name="grid_rayTracingVertBoundaryMaxHeight"  default="0.5"/>
     <arg name="grid_rayTracingCellSize"               default="0.05"/>
-    <arg name="grid_rayTracingFOVSizeFactor"          default="0.85"/>
+    <arg name="grid_rayTracingFOVSizeFactor"          default="0.95"/>
     <arg name="grid_rayTracingClipVertBoundary"       default="true"/>
     <arg name="grid_maxGroundHeight"                  default="0.0"/>
     <arg name="grid_semanticDepthFusionCorrection"    default="false"/>

@@ -78,7 +78,7 @@
     <arg name="grid_rayTracingMaxRange"               default="4"/>
     <arg name="grid_rayTracingVertBoundaryMaxHeight"  default="0.5"/>
     <arg name="grid_rayTracingCellSize"               default="0.05"/>
-    <arg name="grid_rayTracingFOVSizeFactor"          default="0.85"/>
+    <arg name="grid_rayTracingFOVSizeFactor"          default="0.95"/>
     <arg name="grid_rayTracingClipVertBoundary"       default="true"/>
     <arg name="grid_maxGroundHeight"                  default="0.0"/>
     <arg name="grid_semanticDepthFusionCorrection"    default="false"/>
