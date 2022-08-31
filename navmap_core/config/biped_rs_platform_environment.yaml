@@ -53,6 +53,6 @@ $(arg ugv_name)_state_publisher:
 
 ugv_odometry_estimator_node:
   loop_rate:        15
-  tf_rate_tolerance: 0.06
+  tf_rate_tolerance: 0.1
   tf_correction_enable: True
   odom_frame: 't265_odom_frame'
