@@ -69,13 +69,13 @@
     <arg name="localization"                  default="true"/>
     <arg name="map_always_update"             default="true"/>
     <arg name="rtabmap_detectionRate"         default="6"/>
-    <arg name="grid_maxObstacleHeight"        default="1.0"/>
     <arg name="bayes_fullPredictionUpdate"    default="false"/>
     <arg name="model_classes_file_path"       default="$(arg model_classes_file_path)"/>
     <arg name="queue_size_rgbd"               default="$(arg queue_size_rgbd)"/>  
     <arg name="queue_size"                    default="$(arg queue_size)"/>
     <arg name="multi_level_cell_size"         default="0.05 0.05 0.05 0.05 0.05"/>   <!-- 5 layers supported {ground, ceiling, static, movable, dynamic} resolution of each octree -->
     <arg name="multi_level_cell_name"         default="ground ceiling static movable dynamic"/>   <!-- Name of octree per layer. -->
+    <arg name="grid_maxObstacleHeight"        default="1.0"/>
     <arg name="raytracing"                            default="false"/>  <!-- this occurs at the occupancy grid, takes too long and afects mapping -->
     <arg name="octomap_raytracing"                    default="true"/>  <!-- raytracing at the semantic octomap update. uses grid_rayTracingMaxRange to set the max range -->
     <arg name="grid_rayTracingMaxRange"               default="4"/>
