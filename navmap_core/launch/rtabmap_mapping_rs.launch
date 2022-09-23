@@ -7,7 +7,8 @@
   <arg name="serial_no_camera1"    	      default=""/>
   <arg name="serial_no_camera2"    	      default=""/>
   
-  <arg name="database_path"               default="$(env HOME)/user_workspace/rtabmap.db"/>
+  <arg name="rtabmap_workingDirectory" default="$(env HOME)/workspace/rtabmap"/>
+  <arg name="database_path"            default="$(env HOME)/workspace/rtabmap/rtabmap.db"/>
  
   <arg name="output_file_path"            default="/home/slamr01/data/rosbags/mp2_d455_t265_landmarks.bag"/>
   <arg name="record_rosbag"               default="false" />
@@ -21,7 +22,7 @@
 
   <!-- Object Recognition node -->
   <arg name="enable_semanticSegmentation" default="true"/>
-  <arg name="model_ckpt"                  default="$(env HOME)/models_weights/MobilenetV2_LateDropout"/>
+  <arg name="model_ckpt"                  default="$(env HOME)/workspace/models_weights/MobilenetV2_LateDropout"/>
   <arg name="model_classes_file_path"     default="$(find navmap_core)/config/sceneParse150_class_name_architecture.yaml" />
   <arg name="img_rows"                    default="320"/>
   <arg name="output"                      default="log"/>
@@ -52,6 +53,7 @@
   <arg unless="$(arg enable_semanticSegmentation)" name="queue_size"  default="200"/>
 
   <include file="$(find rtabmap_ros)/launch/rtabmap_extOdom_jetson.launch" >
+    <arg name="rtabmap_workingDirectory"              default="$(arg rtabmap_workingDirectory)" />
     <arg name="database_path"                         default="$(arg database_path)"/>
     <arg name="launch_prefix"                         default="$(arg launch_prefix)"/>
     <arg name="rtabmap_args"                          default="$(arg rtabmap_args)"/>
