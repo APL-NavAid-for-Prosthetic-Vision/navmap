@@ -11,3 +11,16 @@ Navmap interface for ARUCO AR Tag detection
 ## Services
 * LandmarkExport: Export landmarks
 * LandmarksList: List detected landmarks
+
+## ROS dependencies
+
+```bash
+
+$ <workspace>
+$ cd src/dependecies
+$ git clone https://github.com/pal-robotics/aruco_ros.git
+# checkout the noetic branch or the tag <version> 
+$ git checkout tags/3.0.3
+
+
+```

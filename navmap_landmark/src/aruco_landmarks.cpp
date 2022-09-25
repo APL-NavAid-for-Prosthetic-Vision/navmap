@@ -41,7 +41,6 @@ ArucoLandmarks::ArucoLandmarks() :
     NavmapLandmarks(), cam_info_received(false), it(nh)
 {
 
-  
   image_sub = nh.subscribe("/rtabmap/rgbd_semantic_detection_msg", 1, 
                            &ArucoLandmarks::RGBDSemanticDetectionDataCallback, 
                            this);
@@ -85,7 +84,7 @@ ArucoLandmarks::ArucoLandmarks() :
   std::stringstream iss( marker_ids_string );
   int number;
   while ( iss >> number )
-      marker_ids.push_back( number );
+    marker_ids.push_back( number );
 
   // Detector mode
   std::string detection_mode;
@@ -112,8 +111,8 @@ ArucoLandmarks::ArucoLandmarks() :
   if (reference_frame.empty())
     reference_frame = camera_frame;
 
-  ROS_INFO("ArUco node started with marker size of %f m and marker id to track: %s", 
-            marker_size, marker_ids);
+  ROS_INFO("ArUco node started with marker size of %f m ", 
+            marker_size);
   ROS_INFO("ArUco node will publish pose to TF with %s as parent and %s as child.", 
             reference_frame.c_str(), marker_frame.c_str());
 
@@ -121,10 +120,9 @@ ArucoLandmarks::ArucoLandmarks() :
                               this, _1, _2));
 }
 
-bool 
-ArucoLandmarks::getTransform(const std::string& refFrame, 
-                             const std::string& childFrame, 
-                             tf::StampedTransform& transform)
+bool ArucoLandmarks::getTransform(const std::string& refFrame, 
+    const std::string& childFrame, 
+    tf::StampedTransform& transform)
 {
   std::string errMsg;
 
@@ -153,11 +151,9 @@ ArucoLandmarks::getTransform(const std::string& refFrame,
 }
 
 
-void 
-ArucoLandmarks::RGBDSemanticDetectionDataCallback(const rtabmap_ros::RGBDSemanticDetectionConstPtr& msg)
+void ArucoLandmarks::RGBDSemanticDetectionDataCallback(const rtabmap_ros::RGBDSemanticDetectionConstPtr& msg)
 {
 
-  
   // Return if no camera info available
   if (!cam_info_received)
     return;
@@ -172,10 +168,8 @@ ArucoLandmarks::RGBDSemanticDetectionDataCallback(const rtabmap_ros::RGBDSemanti
   {
     // Get image
     cv_ptr = cv_bridge::toCvCopy(img, sensor_msgs::image_encodings::TYPE_8UC3);
-    //inImage = cv_ptr->image;
 
     // Get odometry pose
-    //tf::Transform odomPose;
     geometry_msgs::Transform odomPoseMsg;
     odomPoseMsg.rotation = msg->odom.pose.pose.orientation;
     odomPoseMsg.translation.x = msg->odom.pose.pose.position.x;
@@ -187,7 +181,8 @@ ArucoLandmarks::RGBDSemanticDetectionDataCallback(const rtabmap_ros::RGBDSemanti
 
     // ok, let's detect
     mDetector.detect(cv_ptr->image, markers, camParam, marker_size, false);
-    for (std::size_t i = 0; i < markers.size(); ++i){
+    for (std::size_t i = 0; i < markers.size(); ++i)
+    {
       // draw detected markers
       markers[i].draw(cv_ptr->image, cv::Scalar(0, 0, 255), 2);
     }
@@ -221,6 +216,8 @@ ArucoLandmarks::RGBDSemanticDetectionDataCallback(const rtabmap_ros::RGBDSemanti
       landmark.nodeId = 0;    // UNUSED
       landmark.landmarkPose = transform_msg;
       landmark.odometryPose = odomPoseMsg;
+
+      // create some random small value for the covariance
       boost::array<double, 6*6> covariance = {0.0};
       for (int i = 0; i < 6; i++)
         covariance.at(i*(6+1)) = 0.01;
@@ -348,8 +345,7 @@ ArucoLandmarks::RGBDSemanticDetectionDataCallback(const rtabmap_ros::RGBDSemanti
 //   }
 // }
 
-void 
-ArucoLandmarks::reconf_callback(aruco_ros::ArucoThresholdConfig &config, uint32_t level)
+void ArucoLandmarks::reconf_callback(aruco_ros::ArucoThresholdConfig &config, uint32_t level)
 {
   mDetector.setDetectionMode(aruco::DetectionMode(config.detection_mode), config.min_image_size);
   if (config.normalizeImage)
@@ -359,8 +355,7 @@ ArucoLandmarks::reconf_callback(aruco_ros::ArucoThresholdConfig &config, uint32_
 }
 
 // wait for one camerainfo, then shut down that subscriber
-void 
-ArucoLandmarks::cam_info_callback(const sensor_msgs::CameraInfo &msg)
+void ArucoLandmarks::cam_info_callback(const sensor_msgs::CameraInfo &msg)
 {
   camParam = aruco_ros::rosCameraInfo2ArucoCamParams(msg, useRectifiedImages);
 

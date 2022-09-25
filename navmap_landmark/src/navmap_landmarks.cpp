@@ -9,10 +9,7 @@ NavmapLandmarks::NavmapLandmarks() :
 
   // Subscribers
   
-  // image_sub = nh.subscribe("/rtabmap/registered_data", 1, 
-  //                          &NavmapLandmarks::registeredDataCallback, 
-  //                          this);
-
+ 
   // Clients
   insert_landmark_client = nh.serviceClient<rtabmap_ros::LandmarksInsert>("/rtabmap/landmarks_insert");
 
@@ -26,9 +23,8 @@ NavmapLandmarks::NavmapLandmarks() :
 
 }
 
-bool 
-NavmapLandmarks::LandmarkExportCallback(navmap_landmark::LandmarkExport::Request  &req,
-                                        navmap_landmark::LandmarkExport::Response &res)
+bool NavmapLandmarks::LandmarkExportCallback(navmap_landmark::LandmarkExport::Request  &req,
+    navmap_landmark::LandmarkExport::Response &res)
 {
 
   mutex_landmark_buffer.lock();
@@ -54,9 +50,8 @@ NavmapLandmarks::LandmarkExportCallback(navmap_landmark::LandmarkExport::Request
 }
 
 
-bool 
-NavmapLandmarks::landmarksListCallback(navmap_landmark::LandmarksList::Request  &req,
-                                       navmap_landmark::LandmarksList::Response &res)
+bool NavmapLandmarks::landmarksListCallback(navmap_landmark::LandmarksList::Request  &req,
+    navmap_landmark::LandmarksList::Response &res)
 {
   std::vector<int> landmark_ids;
 
