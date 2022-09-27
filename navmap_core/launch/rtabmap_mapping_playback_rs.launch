@@ -1,10 +1,12 @@
 <launch>
+  <arg name="use_landmarks"       default="false"/>
+
   <!-- set logging level -->
   <env name="ROSCONSOLE_CONFIG_FILE" value="$(find navmap_core)/config/roscon/rosconsole_info.conf"/>
 
   <!-- Object Recognition node -->
   <arg name="enable_semanticSegmentation" default="true"/>
-  <arg name="model_ckpt"                  default="$(env HOME)/models_weights/MobilenetV2_LateDropout"/>
+  <arg name="model_ckpt"                  default="$(env HOME)/workspace/models_weights/MobilenetV2_LateDropout"/>
   <arg name="model_classes_file_path"     default="$(find navmap_core)/config/sceneParse150_class_name_architecture.yaml" />
   <arg name="img_rows"                    default="320"/>
   <arg name="output"                      default="log"/>
@@ -34,11 +36,11 @@
   <arg name="rtabmap_args"             default="--delete_db_on_start"/>
   
   <!-- HOST PATH
-  <arg name="rtabmap_workingDirectory" default="~/projects/SLAMR01/workspace_rtabmap/rtabmap"/>
-  <arg name="database_path"            default="~/projects/SLAMR01/workspace_rtabmap/rtabmap_map.db"/>
+  <arg name="rtabmap_workingDirectory" default="$(env HOME)/Documents/slamr01/workspace/rtabmap"/>
+  <arg name="database_path"            default="$(env HOME)/Documents/slamr01/workspace/rtabmap/rtabmap_map.db"/>
   -->
-  <arg name="rtabmap_workingDirectory" default="$(env HOME)/user_workspace/.rtabmap"/>
-  <arg name="database_path"            default="$(env HOME)/user_workspace/rtabmap.db"/>
+  <arg name="rtabmap_workingDirectory" default="$(env HOME)/workspace/rtabmap"/>
+  <arg name="database_path"            default="$(env HOME)/workspace/rtabmap/rtabmap.db"/>
   <arg name="use_sim_time"             default="true"/> 
   <arg if="$(arg enable_semanticSegmentation)"     name="queue_size_rgbd"  default="200"/>
   <arg unless="$(arg enable_semanticSegmentation)" name="queue_size_rgbd"  default="30"/>
@@ -54,7 +56,7 @@
     <arg name="database_path"                 default="$(arg database_path)" />
     <arg name="rtabmap_output"                default="screen"/>
     <arg name="map_frame_id"                  default="map"/>
-    <arg name="frame_id"                      default="base_link"/>
+    <arg name="frame_id"                      default="/base_link"/>
     <arg name="odom_topic"                    default="/t265/odom/sample"/>
     <arg name="rgb_topic"                     default="/d400/color/image_rect"/>
     <arg name="camera_info_topic"             default="/d400/color/camera_info"/>
@@ -73,6 +75,7 @@
     <arg name="grid_maxObstacleHeight"        default="0.8"/>
     <arg name="raytracing"                            default="false"/>  <!-- this occurs at the occupancy grid -->
     <arg name="octomap_raytracing"                    default="true"/>  <!-- raytracing at the semantic octomap update. uses grid_raytracingMaxRange to set the max range -->
+    <arg name="grid_rayTracingStartOffset"            default="0.7"/>
     <arg name="grid_rayTracingMaxRange"               default="4"/>
     <arg name="grid_rayTracingVertBoundaryMaxHeight"  default="0.5"/>
     <arg name="grid_rayTracingCellSize"               default="0.05"/>
@@ -86,6 +89,20 @@
     <arg name="grid_octomap_ground_max_threshold"     default="-0.5"/>
     <arg name="grid_octomap_ground_offset_height"     default="0.0"/>
   </include>
+
+   <!-- AR Tag Detection -->
+  <group if="$(arg use_landmarks)">
+    <node pkg="navmap_landmark" type="aruco_landmarks" name="aruco_landmarks" output="screen">
+      <remap from="/camera_info"          to="/d400/color/camera_info"/>
+      <param name="image_is_rectified"    value="true"/>
+      <param name="marker_size"           value="0.2195"/> <!-- "0.914" --> 
+      <param name="marker_id"             value="1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20"/>
+      <param name="reference_frame"       value="/base_link"/>
+      <param name="camera_frame"          value="d400_color_optical_frame"/>
+      <param name="marker_frame"          value="aruco_marker_frame"/>
+      <param name="auto_export_landmarks" value="true"/>
+    </node>
+  </group>
 
   <!-- **********  ROSBAG playback ********** -->
 

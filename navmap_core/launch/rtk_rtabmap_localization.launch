@@ -12,7 +12,8 @@
   <arg name="record_rosbag"           default="false" /> 
 
   <!-- rtabmap configuration -->
-  <arg name="database_path"           default="~/user_workspace/rtabmap.db"/>
+  <arg name="rtabmap_workingDirectory" default="$(env HOME)/workspace/rtabmap"/>
+  <arg name="database_path"            default="$(env HOME)/workspace/rtabmap/rtabmap.db"/>
   
   <include file="$(find navmap_sensors)/launch/rs_d455_t265_base.launch">
     <arg name="serial_no_camera1"        value="$(arg serial_no_camera1)"/>
@@ -29,7 +30,7 @@
   
   <!-- Object Recognition node -->
   <arg name="enable_semanticSegmentation" default="true"/>
-  <arg name="model_ckpt"                  default="$(env HOME)/models_weights/MobilenetV2_LateDropout"/>
+  <arg name="model_ckpt"                  default="$(env HOME)/workspace/models_weights/MobilenetV2_LateDropout"/>
   <arg name="model_classes_file_path"     default="$(find navmap_core)/config/sceneParse150_class_name_architecture.yaml" />
   <arg name="img_rows"                    default="320"/>
   <arg name="output"                      default="log"/>
@@ -55,6 +56,7 @@
   <arg unless="$(arg enable_semanticSegmentation)" name="queue_size"  default="200"/>
 
   <include file="$(find rtabmap_ros)/launch/rtabmap_extOdom_jetson.launch" >
+    <arg name="rtabmap_workingDirectory"      default="$(arg rtabmap_workingDirectory)" />
     <arg name="database_path"                 default="$(arg database_path)"/>
     <arg name="launch_prefix"                 default="$(arg launch_prefix)"/>
     <arg name="rtabmap_args"                  default="$(arg rtabmap_args)"/>
@@ -79,6 +81,7 @@
     <arg name="grid_maxObstacleHeight"        default="0.3"/>
     <arg name="raytracing"                            default="false"/>  <!-- this occurs at the occupancy grid, takes too long and afects mapping -->
     <arg name="octomap_raytracing"                    default="true"/>  <!-- raytracing at the semantic octomap update. uses grid_raytracingMaxRange to set the max range -->
+    <arg name="grid_rayTracingStartOffset"            default="0.7"/>
     <arg name="grid_rayTracingMaxRange"               default="4"/>
     <arg name="grid_rayTracingVertBoundaryMaxHeight"  default="0.5"/>
     <arg name="grid_rayTracingCellSize"               default="0.05"/>

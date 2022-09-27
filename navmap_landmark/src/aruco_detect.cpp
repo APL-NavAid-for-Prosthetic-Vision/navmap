@@ -79,7 +79,7 @@ private:
   // image_transport::ImageTransport it;       // Image transporter
   image_transport::Subscriber image_sub;    // Image subscriber
 
-  ros::Publisher pose_pub;  // Positions of markers
+  ros::Publisher pose_pub;      // Positions of markers
   ros::Publisher marker_pub;    // rviz visualization markers
   ros::Publisher pixel_pub;     // Pixel location of markers
 
@@ -177,7 +177,7 @@ public:
     if (reference_frame.empty())
       reference_frame = camera_frame;
 
-    ROS_INFO("ArUco node started with marker size of %f m and marker id to track: %s", marker_size, marker_ids);
+    ROS_INFO("ArUco node started with marker size of %f m ", marker_size);
     ROS_INFO("ArUco node will publish pose to TF with %s as parent and %s as child.", reference_frame.c_str(),
              marker_frame.c_str());
 

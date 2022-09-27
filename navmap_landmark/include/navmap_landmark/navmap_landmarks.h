@@ -36,9 +36,6 @@ public:
 
   virtual ~NavmapLandmarks() {};
 
-  // virtual void RGBDSemanticDetectionDataCallback(const rtabmap_ros::RegisteredDataConstPtr& msg) {};
-  // virtual void registeredDataCallback(const rtabmap_ros::RegisteredDataConstPtr& msg) {};
-
   bool LandmarkExportCallback(navmap_landmark::LandmarkExport::Request  &req,
                               navmap_landmark::LandmarkExport::Response &res);
 
