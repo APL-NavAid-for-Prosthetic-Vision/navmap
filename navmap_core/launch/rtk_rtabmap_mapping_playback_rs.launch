@@ -4,7 +4,7 @@
 
   <!-- Object Recognition node -->
   <arg name="enable_semanticSegmentation" default="true"/>
-  <arg name="model_ckpt"                  default="$(env HOME)/models_weights/MobilenetV2_LateDropout"/>
+  <arg name="model_ckpt"                  default="$(env HOME)/workspace/models_weights/MobilenetV2_LateDropout"/>
   <arg name="model_classes_file_path"     default="$(find navmap_core)/config/sceneParse150_class_name_architecture.yaml" />
   <arg name="img_rows"                    default="320"/>
   <arg name="output"                      default="log"/>
@@ -34,12 +34,13 @@
   <arg name="rtabmap_args"             default="--delete_db_on_start"/>
   
   <!-- HOST PATH
-  <arg name="rtabmap_workingDirectory" default="~/projects/SLAMR01/workspace_rtabmap/rtabmap"/>
-  <arg name="database_path"            default="~/projects/SLAMR01/workspace_rtabmap/rtabmap_map.db"/>
+  <arg name="rtabmap_workingDirectory" default="$(env HOME)/Documents/slamr01/workspace/rtabmap"/>
+  <arg name="database_path"            default="$(env HOME)/Documents/slamr01/workspace/rtabmap/rtabmap_map.db"/>
   -->
-  <arg name="rtabmap_workingDirectory" default="$(env HOME)/user_workspace/.rtabmap"/>
-  <arg name="database_path"            default="$(env HOME)/user_workspace/rtabmap.db"/>
+  <arg name="rtabmap_workingDirectory" default="$(env HOME)/workspace/rtabmap"/>
+  <arg name="database_path"            default="$(env HOME)/workspace/rtabmap/rtabmap.db"/>
   <arg name="use_sim_time"             default="true"/> 
+  
   <arg if="$(arg enable_semanticSegmentation)"     name="queue_size_rgbd"  default="200"/>
   <arg unless="$(arg enable_semanticSegmentation)" name="queue_size_rgbd"  default="30"/>
 
@@ -64,7 +65,7 @@
     <arg name="localization"                  default="false"/>
     <arg name="map_always_update"             default="true"/>
     <arg name="orb_cuda"                      default="true" />
-    <arg name="rtabmap_detectionRate"         default="6"/>
+    <arg name="rtabmap_detectionRate"         default="6.0"/>
     <arg name="model_classes_file_path"       default="$(arg model_classes_file_path)"/>
     <arg name="queue_size_rgbd"               default="$(arg queue_size_rgbd)"/>  
     <arg name="queue_size"                    default="$(arg queue_size)"/>
@@ -85,7 +86,7 @@
     <arg name="grid_outlierRemoval"                   default="true"/>
     <arg name="grid_octomap_ground_min_threshold"     default="-2.0"/>
     <arg name="grid_octomap_ground_max_threshold"     default="-0.5"/>
-    <arg name="grid_octomap_ground_offset_height"     default="0.15"/>
+    <arg name="grid_octomap_ground_offset_height"     default="0.0"/>
   </include>
 
   <!-- PARAMS PUMA/CAPRA CONFIG -->
