@@ -64,7 +64,7 @@
     <arg name="depth_camera_info_topic"       default="/d400/aligned_depth_to_color/camera_info"/>
     <arg name="rgbd_semantic_detection_sync"  default="$(arg enable_semanticSegmentation)"/>
     <arg name="localization"                  default="false"/>
-    <arg name="map_always_update"             default="false"/>
+    <arg name="map_always_update"             default="true"/>
     <arg name="orb_cuda"                      default="true" />
     <arg name="rtabmap_detectionRate"         default="6.0"/>
     <arg name="model_classes_file_path"       default="$(arg model_classes_file_path)"/>
