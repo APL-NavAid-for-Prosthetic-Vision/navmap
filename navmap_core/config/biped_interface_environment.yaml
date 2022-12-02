@@ -39,7 +39,7 @@ rtk_republisher_node:
 
 logger:
   # directory assumed to be in local user directory + log_dir
-  log_dir: 'user_workspace/rtk_logs'
+  log_dir: 'workspace/rtk_logs'
   log_to_stderr: false
   # INFO (0), WARNING(1), ERROR(2), FATAL(3)
   stderr_threshold: 1
