@@ -31,6 +31,8 @@ protected:
   bool useRectifiedImages;  // Use rectified images
 
   std::vector<aruco::Marker> markers; // Detected markers
+  double marker_update_interval_sec;  // markers that already exist in landmark buffer will not be updated more frequently than this
+  double marker_last_update_time_sec;
 
   std::string marker_frame;     // Marker frame
   std::string camera_frame;     // Camera frame
