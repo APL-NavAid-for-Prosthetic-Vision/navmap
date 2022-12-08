@@ -27,6 +27,7 @@
   <exec_depend>ugv_estimator</exec_depend>
   <exec_depend>ugv_controller</exec_depend>
   <exec_depend>ugv_simulator</exec_depend>
+  <exec_depend>ugv_rviz_plugins</exec_depend>
   
   <!-- <exec_depend>ugv_rviz_plugins</exec_depend> -->
 
