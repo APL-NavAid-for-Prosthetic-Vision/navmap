@@ -69,7 +69,9 @@
     <arg name="depth_camera_info_topic"       default="/d400/aligned_depth_to_color/camera_info"/>
     <arg name="rgbd_semantic_detection_sync"  default="$(arg enable_semanticSegmentation)"/>
     <arg name="localization"                  default="true"/>
+    <arg name="threaded_mode"                 default="true"/>
     <arg name="map_always_update"             default="true"/>
+    <arg name="rtabmap_detectionRate"         default="12"/>
     <arg name="bayes_fullPredictionUpdate"    default="false"/>
     <arg name="model_classes_file_path"       default="$(arg model_classes_file_path)"/>
     <arg name="queue_size_rgbd"               default="$(arg queue_size_rgbd)"/>  

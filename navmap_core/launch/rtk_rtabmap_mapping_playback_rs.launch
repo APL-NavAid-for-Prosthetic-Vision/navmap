@@ -65,6 +65,7 @@
     <arg name="localization"                  default="false"/>
     <arg name="threaded_mode"                 default="true"/>
     <arg name="map_always_update"             default="true"/>
+    <arg name="rtabmap_detectionRate"         default="12"/>
     <arg name="orb_cuda"                      default="true" />
     <arg name="model_classes_file_path"       default="$(arg model_classes_file_path)"/>
     <arg name="queue_size_rgbd"               default="$(arg queue_size_rgbd)"/>  
