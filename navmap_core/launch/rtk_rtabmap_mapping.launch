@@ -8,7 +8,7 @@
   <!-- ********** RealSense cameras LAUNCH ********** -->	
   <arg name="serial_no_camera1"    	  default=""/>
   <arg name="serial_no_camera2"    	  default=""/> 
-  <arg name="output_file_path"        default="/home/slamr01/user_workspace/rosbags/test.bag"/>
+  <arg name="output_file_path"        default="/home/slamr01/workspace/rosbags/test.bag"/>
   <arg name="record_rosbag"           default="false" />
   
   <!-- rtabmap configuration -->
