@@ -56,11 +56,11 @@ include_directories(
 
 add_executable(aruco_detect src/aruco_detect.cpp
                             src/aruco_ros_utils.cpp)
-add_dependencies(aruco_detect ${PROJECT_NAME}_gencfg)
+add_dependencies(aruco_detect ${PROJECT_NAME}_gencfg ${catkin_EXPORTED_TARGETS})
 target_link_libraries(aruco_detect ${catkin_LIBRARIES} ${OpenCV_LIBRARIES})
 
 add_executable(aruco_landmarks src/aruco_landmarks.cpp
                                src/navmap_landmarks.cpp
                                src/aruco_ros_utils.cpp)
-add_dependencies(aruco_landmarks ${PROJECT_NAME}_gencfg)
+add_dependencies(aruco_landmarks ${PROJECT_NAME}_gencfg ${catkin_EXPORTED_TARGETS})
 target_link_libraries(aruco_landmarks ${catkin_LIBRARIES} ${OpenCV_LIBRARIES})
