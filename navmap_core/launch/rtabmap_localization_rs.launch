@@ -65,7 +65,7 @@
     <arg name="odom_topic"                    default="/t265/odom/sample"/>
     <arg name="rgb_topic"                     default="/d400/color/image_rect"/>
     <arg name="camera_info_topic"             default="/d400/color/camera_info"/>
-    <arg name="depth_topic"                   default="/d400/aligned_depth_to_color/image_rect"/>
+    <arg name="depth_topic"                   default="/d400/aligned_depth_to_color/image_raw"/>     <!-- when align_depth=true ; image_raw is rectified -->
     <arg name="depth_camera_info_topic"       default="/d400/aligned_depth_to_color/camera_info"/>
     <arg name="rgbd_semantic_detection_sync"  default="$(arg enable_semanticSegmentation)"/>
     <arg name="localization"                  default="true"/>

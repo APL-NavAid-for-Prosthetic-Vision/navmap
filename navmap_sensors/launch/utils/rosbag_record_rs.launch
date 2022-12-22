@@ -5,7 +5,7 @@
 
     <arg name="output"                       default="screen"/> 
     <arg name="output_file_path"             default="/home/slamr01/data/rosbags/mp2_d455_t265_landmarks.bag"/>
-    <arg name="depth_topic"                  default="/d400/aligned_depth_to_color/image_rect"/>
+    <arg name="depth_topic"                  default="/d400/aligned_depth_to_color/image_raw"/>
     <arg name="odom_topic"                   default="/t265/odom/sample"/>
     <arg name="rgb_topic"                    default="/d400/color/image_rect"/>
     <arg name="camera_info_topic"            default="/d400/color/camera_info"/>

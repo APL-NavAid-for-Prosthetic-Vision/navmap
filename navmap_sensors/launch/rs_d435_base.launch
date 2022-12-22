@@ -52,7 +52,7 @@
   </node>
 
   <!-- depth image rectification -->
-  <arg name="depth_registed_info_topic"      default="/d400/aligned_depth_to_color/camera_info"/>
+  <!-- <arg name="depth_registed_info_topic"      default="/d400/aligned_depth_to_color/camera_info"/>
   <arg name="depth_registed_image_topic"     default="/d400/aligned_depth_to_color/image_raw"/>
   <arg name="depth_image_rect_topic"         default="/d400/aligned_depth_to_color/image_rect"/>
 
@@ -62,6 +62,6 @@
     <remap from="image_rect"  to="$(arg depth_image_rect_topic)" />
     <param name="queue_size"     type="int"  value="1" />
     <param name="interpolation"  type="int"  value="0" />
-  </node>
+  </node> -->
   
 </launch>

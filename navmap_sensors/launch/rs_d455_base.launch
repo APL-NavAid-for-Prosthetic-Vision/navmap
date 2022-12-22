@@ -1,4 +1,11 @@
 <launch>
+  <arg name="external_manager"          default="false"/>
+  <arg name="manager"                   default="realsense2_camera_manager"/>
+
+  <!-- Disable bond topics by default -->
+  <arg name="bond"                            default="false" />
+  <arg name="respawn"                         default="$(arg bond)" />
+
   <arg name="device_type_camera2"    		default="d455"/>		<!-- Note: using regular expression. match D435, D435i, D415... -->
   <arg name="serial_no_camera2"    			default=""/>
   <arg name="camera2"              			default="d400"/>
@@ -15,25 +22,71 @@
   <arg name="json_file_path"            default="$(find navmap_sensors)/config/d455/d455_high_accuracy.json"/>
   <arg name="filters"                   default=""/>
 
+  <arg name="infra_width"               default="848"/>
+  <arg name="infra_height"              default="480"/>
+  <arg name="enable_infra"              default="false"/>
+
+  <arg name="confidence_width"          default="840"/>
+  <arg name="confidence_height"         default="480"/>
+  <arg name="enable_confidence"         default="true"/>
+  <arg name="confidence_fps"            default="15"/>
+
   <group ns="$(arg camera2)">
     <include file="$(find realsense2_camera)/launch/includes/nodelet.launch.xml">
-      <arg name="device_type"           value="$(arg device_type_camera2)"/>
-      <arg name="serial_no"             value="$(arg serial_no_camera2)"/>
-      <arg name="tf_prefix"		          value="$(arg tf_prefix_camera2)"/>
-      <arg name="initial_reset"         value="$(arg initial_reset)"/>
-      <arg name="align_depth"           value="true"/>
-      <arg name="filters"               value="$(arg filters)"/>
-      <arg name="color_width"           value="$(arg color_width)"/>
-      <arg name="color_height"          value="$(arg color_height)"/>
-      <arg name="depth_width"           value="$(arg depth_width)"/>
-      <arg name="depth_height"          value="$(arg depth_height)"/>
-      <arg name="clip_distance"         value="$(arg clip_distance)"/>
-      <arg name="enable_sync"           value="true"/>
-      <arg name="unite_imu_method"      value="none"/>
-      <arg name="color_fps"             value="$(arg color_fps)"/>
-      <arg name="depth_fps"             value="$(arg depth_fps)"/>
-      <arg name="json_file_path"        value="$(arg json_file_path)"/>
+      <arg name="external_manager"      default="$(arg external_manager)"/>
+      <arg name="manager"               default="$(arg manager)"/>
+      <arg name="device_type"           default="$(arg device_type_camera2)"/>
+      <arg name="serial_no"             default="$(arg serial_no_camera2)"/>
+      <arg name="tf_prefix"		          default="$(arg tf_prefix_camera2)"/>
+      <arg name="initial_reset"         default="$(arg initial_reset)"/>
+      <arg name="align_depth"           default="true"/>
+      <arg name="enable_sync"           default="true"/>
+      <arg name="unite_imu_method"      default="none"/>
+      <arg name="filters"               default="$(arg filters)"/>
+      <arg name="color_width"           default="$(arg color_width)"/>
+      <arg name="color_height"          default="$(arg color_height)"/>
+      <arg name="depth_width"           default="$(arg depth_width)"/>
+      <arg name="depth_height"          default="$(arg depth_height)"/>
+      <arg name="clip_distance"         default="$(arg clip_distance)"/>
+      <arg name="color_fps"             default="$(arg color_fps)"/>
+      <arg name="depth_fps"             default="$(arg depth_fps)"/>
+      <arg name="json_file_path"        default="$(arg json_file_path)"/>
+      <arg name="infra_width"           default="$(arg infra_width)"/>
+      <arg name="infra_height"          default="$(arg infra_height)"/>
+      <arg name="enable_infra"          default="$(arg enable_infra)"/>
+      <arg name="confidence_width"      default="$(arg confidence_width)"/>
+      <arg name="confidence_height"     default="$(arg confidence_height)"/>
+      <arg name="enable_confidence"     default="$(arg enable_confidence)"/>
+      <arg name="confidence_fps"        default="$(arg confidence_fps)"/>
     </include>
+
+    <!-- Color rectified image -->
+    <arg name="camera_raw_topic"         default="/d400/color/image_raw"/>
+    <arg name="camera_info_topic"        default="/d400/color/camera_info"/>
+    <arg name="image_rect_topic"         default="/d400/color/image_rect"/>  <!-- output topic -->
+
+    <node pkg="nodelet" type="nodelet" name="rectify_color" 
+          args="load image_proc/rectify $(arg manager) $(arg bond)" respawn="$(arg respawn)">
+      <remap from="image_mono"  to="$(arg camera_raw_topic)" />
+      <remap from="camera_info" to="$(arg camera_info_topic)"/>
+      <remap from="image_rect"  to="$(arg image_rect_topic)" />
+      <param name="queue_size"  type="int"     value="1" />
+    </node>
+
+    <!-- depth image rectification (IS THIS CORRECT) -->
+    <!-- <arg name="depth_registed_info_topic"      default="/d400/aligned_depth_to_color/camera_info"/>
+    <arg name="depth_registed_image_topic"     default="/d400/aligned_depth_to_color/image_raw"/>
+    <arg name="depth_image_rect_topic"         default="/d400/aligned_depth_to_color/image_rect"/>
+
+    <node pkg="nodelet" type="nodelet" name="rectify_depth" 
+          args="load image_proc/rectify $(arg manager) $(arg bond)" respawn="$(arg respawn)">
+      <remap from="image_mono"  to="$(arg depth_registed_image_topic)" />
+      <remap from="camera_info" to="$(arg depth_registed_info_topic)"/>
+      <remap from="image_rect"  to="$(arg depth_image_rect_topic)" />
+      <param name="queue_size"     type="int"  value="1" />
+      <param name="interpolation"  type="int"  value="0" />
+    </node> -->
+
   </group>
 
 </launch>

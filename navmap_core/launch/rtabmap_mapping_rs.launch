@@ -3,13 +3,13 @@
   <!-- set logging level -->
   <env name="ROSCONSOLE_CONFIG_FILE" value="$(find navmap_core)/config/roscon/rosconsole_info.conf"/>
 
+  <arg name="rtabmap_workingDirectory" default="$(env HOME)/workspace/rtabmap"/>
+  <arg name="database_path"            default="$(env HOME)/workspace/rtabmap/rtabmap.db"/>
+
   <!-- ********** RealSense cameras LAUNCH ********** -->	
   <arg name="serial_no_camera1"    	      default=""/>
   <arg name="serial_no_camera2"    	      default=""/>
   
-  <arg name="rtabmap_workingDirectory" default="$(env HOME)/workspace/rtabmap"/>
-  <arg name="database_path"            default="$(env HOME)/workspace/rtabmap/rtabmap.db"/>
- 
   <arg name="output_file_path"            default="/home/slamr01/data/rosbags/mp2_d455_t265_landmarks.bag"/>
   <arg name="record_rosbag"               default="false" />
 
@@ -32,11 +32,16 @@
     <param name="img_rows"    type="int"       value="$(arg img_rows)"/>
   </node>
 
-  <!-- static TF of ground to where sensor would be -->
+  <!-- static TF  -->
   <node name="t265_pose_to_base" 
         pkg="tf" 
         type="static_transform_publisher"  
-        args="0.0 0.0 0.0 0.0 0.0 0.0 /t265_pose_frame /base_link 100"/>
+        args="0.0 0.0 0.0 0.0 0.0 0.0 /t265_pose_frame /base_link 100" />
+
+  <node name="map_to_world"
+        pkg="tf"
+        type="static_transform_publisher"
+        args="0 0 0 0 0 0 /map /world 100" />
 
   <!-- APL rtabmap_ros -->
   <!-- 
@@ -63,7 +68,7 @@
     <arg name="odom_topic"                            default="/t265/odom/sample"/>
     <arg name="rgb_topic"                             default="/d400/color/image_rect"/>
     <arg name="camera_info_topic"                     default="/d400/color/camera_info"/>
-    <arg name="depth_topic"                           default="/d400/aligned_depth_to_color/image_rect"/>
+    <arg name="depth_topic"                           default="/d400/aligned_depth_to_color/image_raw"/>  <!-- when align_depth=true ; image_raw is rectified -->
     <arg name="depth_camera_info_topic"               default="/d400/aligned_depth_to_color/camera_info"/>
     <arg name="rgbd_semantic_detection_sync"          default="$(arg enable_semanticSegmentation)"/>
     <arg name="localization"                          default="false"/>
@@ -92,11 +97,5 @@
     <arg name="grid_octomap_ground_max_threshold"     default="-0.5"/>
     <arg name="grid_octomap_ground_offset_height"     default="0.0"/>
   </include>
-
-   <node name="map_to_world"
-        pkg="tf"
-        type="static_transform_publisher"
-        args="0 0 0 0 0 0 /map /world 100" />
-  
 
 </launch>
