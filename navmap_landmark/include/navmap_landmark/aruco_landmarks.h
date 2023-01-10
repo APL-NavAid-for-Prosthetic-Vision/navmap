@@ -41,6 +41,15 @@ protected:
   double marker_size;           // Marker size
   std::vector<int> marker_ids;  // Marks IDs
 
+  // a cache is used to store the landmarks for a specified amount of time
+  // in order to delay landmark insertion into the map; a delayed insertion is
+  // needed in order to give the map time to process and map the frame to which the
+  // landmarks belong; otherwise the landmark will be associated to an earlier keyframe
+  // which will be less accurate for the landmark positioning
+  double landmark_mapping_delay;
+  typedef std::pair<double, std::vector<rtabmap_ros::Landmark>> LandmarkFrameType;  // pair holds the frame processing time and the vector of landmarks for one frame
+  std::queue<LandmarkFrameType> landmark_frame_queue;
+
   dynamic_reconfigure::Server<aruco_ros::ArucoThresholdConfig> dyn_rec_server;
   image_transport::ImageTransport it;
   image_transport::Publisher image_pub;

@@ -42,6 +42,7 @@ ArucoLandmarks::ArucoLandmarks() :
 {
   marker_update_interval_sec = 1.0;
   marker_last_update_time_sec = 0.0;
+  landmark_mapping_delay = 1.0;
 
   image_sub = nh.subscribe("/rtabmap/rgbd_semantic_detection_msg", 1, 
                            &ArucoLandmarks::RGBDSemanticDetectionDataCallback, 
@@ -155,7 +156,6 @@ bool ArucoLandmarks::getTransform(const std::string& refFrame,
 
 void ArucoLandmarks::RGBDSemanticDetectionDataCallback(const rtabmap_ros::RGBDSemanticDetectionConstPtr& msg)
 {
-
   // Return if no camera info available
   if (!cam_info_received)
     return;
@@ -192,6 +192,8 @@ void ArucoLandmarks::RGBDSemanticDetectionDataCallback(const rtabmap_ros::RGBDSe
 
   // ok, let's detect
   mDetector.detect(cv_ptr->image, markers, camParam, marker_size, false);
+  
+  // process detected markers
   for (std::size_t i = 0; i < markers.size(); ++i)
   {
     // draw detected markers
@@ -252,23 +254,39 @@ void ArucoLandmarks::RGBDSemanticDetectionDataCallback(const rtabmap_ros::RGBDSe
     }
   }
 
+  double current_time = ros::Time::now().toSec();
+
   if (auto_export_landmarks && !landmarks_in_frame.empty())
   {
     // update markers if we have a new marker or if we haven't updated for
     // longer than the update interval
-    double current_time = ros::Time::now().toSec();
     if (new_marker || current_time > marker_last_update_time_sec + marker_update_interval_sec)
     {
+      // add marker to processed queue
+      landmark_frame_queue.push(std::make_pair(current_time, landmarks_in_frame));
+      marker_last_update_time_sec = current_time;
+    }
+  }
+
+  // add queued landmarks to map once the mapping delay has expired
+  while(!landmark_frame_queue.empty())
+  {
+    double next_landmark_time = landmark_frame_queue.front().first;
+    if (current_time >= next_landmark_time + landmark_mapping_delay)
+    { // send landmark to mapping
       rtabmap_ros::LandmarksInsert srv;
-      srv.request.landmarks = landmarks_in_frame;
+      srv.request.landmarks = landmark_frame_queue.front().second;
       if (!insert_landmark_client.call(srv))
       {
         ROS_ERROR("Failed to call service LandmarksInsert");
       }
-      else
-      {
-        marker_last_update_time_sec = current_time;
-      }
+
+      // remove element from queue
+      landmark_frame_queue.pop();
+    }
+    else
+    {
+      break;
     }
   }
 
