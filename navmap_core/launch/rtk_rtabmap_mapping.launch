@@ -126,6 +126,7 @@
     <arg name="estimator_node"          value="ugv_odometry_estimator_node"/>
     <arg name="use_platform_map"        value="false"/>
     <arg name="use_map_converter"       value="false"/>
+    <arg name="control_respawn"         default="true"/>
     <arg name="ctrl_prefix_args"        value=""/>
     <arg name="estimator_prefix_args"   value=""/>   
   </include>
