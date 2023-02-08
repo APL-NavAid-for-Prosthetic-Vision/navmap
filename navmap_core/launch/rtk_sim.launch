@@ -23,7 +23,9 @@
   </include>
 
   <!-- GOAL NODE -->
+  <!--
   <node name="ugv_goal_node" pkg="ugv_goal" type="ugv_goal_node" output="screen"/>
+  -->
 
 
   <!-- Goal manager -->
