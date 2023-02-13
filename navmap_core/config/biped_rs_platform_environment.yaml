@@ -33,8 +33,8 @@ octomap:
     max_z: 0.5
 
 $(arg ugv_name)_controller_node:
-  control_loop_rate:    2
-  end_pause_distance:   0.2
+  control_loop_rate:    4
+  end_pause_distance:   0.5
   #v_threshold:          0.1
   #yaw_threshold:        0.175
 
