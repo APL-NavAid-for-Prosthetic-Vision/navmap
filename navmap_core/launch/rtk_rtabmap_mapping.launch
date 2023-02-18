@@ -96,7 +96,7 @@
     <arg name="grid_outlierRemoval"                   default="true"/>
     <arg name="grid_octomap_ground_min_threshold"     default="-2.0"/>
     <arg name="grid_octomap_ground_max_threshold"     default="-0.5"/>
-    <arg name="grid_octomap_ground_offset_height"     default="0.10"/>
+    <arg name="grid_octomap_ground_offset_height"     default="0.30"/>
     <arg name="grid_maxObstacleHeightAboveGnd"        default="2.0"/>
   </include>
 
