@@ -59,6 +59,11 @@
   <arg if="$(arg enable_semanticSegmentation)"     name="queue_size"  default="1"/>
   <arg unless="$(arg enable_semanticSegmentation)" name="queue_size"  default="200"/>
 
+  <arg name="grid_octomap_ground_min_threshold"     default="-2.0"/>
+  <arg name="grid_octomap_ground_max_threshold"     default="-0.5"/>
+  <arg name="grid_octomap_ground_offset_height"     default="0.15"/>
+  <arg name="grid_maxObstacleHeightAboveGnd"        default="2.0"/>
+
   <include file="$(find rtabmap_ros)/launch/rtabmap_extOdom_jetson.launch" >
     <arg name="rtabmap_workingDirectory"      default="$(arg rtabmap_workingDirectory)" />
     <arg name="database_path"                 default="$(arg database_path)"/>
@@ -94,10 +99,10 @@
     <arg name="grid_semanticDepthFusionCorrection"    default="false"/>
     <arg name="grid_semanticGroundCorrection"         default="true"/>
     <arg name="grid_outlierRemoval"                   default="true"/>
-    <arg name="grid_octomap_ground_min_threshold"     default="-2.0"/>
-    <arg name="grid_octomap_ground_max_threshold"     default="-0.5"/>
-    <arg name="grid_octomap_ground_offset_height"     default="0.30"/>
-    <arg name="grid_maxObstacleHeightAboveGnd"        default="2.0"/>
+    <arg name="grid_octomap_ground_min_threshold"     default="$(arg grid_octomap_ground_min_threshold)"/>
+    <arg name="grid_octomap_ground_max_threshold"     default="$(arg grid_octomap_ground_max_threshold)"/>
+    <arg name="grid_octomap_ground_offset_height"     default="$(arg grid_octomap_ground_offset_height)"/>
+    <arg name="grid_maxObstacleHeightAboveGnd"        default="$(arg grid_maxObstacleHeightAboveGnd)"/>
   </include>
 
   <!-- PARAMS PUMA/CAPRA CONFIG -->
