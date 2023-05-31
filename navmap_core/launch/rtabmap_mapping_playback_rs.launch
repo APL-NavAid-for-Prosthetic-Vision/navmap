@@ -3,12 +3,6 @@
   <!-- set logging level -->
   <env name="ROSCONSOLE_CONFIG_FILE" value="$(find navmap_core)/config/roscon/rosconsole_info.conf"/>
 
-
-  <arg name="rtabmap_workingDirectory" default="$(env HOME)/workspace/rtabmap"/>
-  <arg name="database_path"            default="$(env HOME)/workspace/rtabmap/rtabmap.db"/>
-  <arg name="use_sim_time"             default="true"/>
-  <arg name="use_landmarks"            default="false"/>
-
   <!-- Object Recognition node -->
   <arg name="enable_semanticSegmentation" default="true"/>
   <arg name="model_ckpt"                  default="$(env HOME)/workspace/models_weights/MobilenetV2_LateDropout"/>
@@ -40,18 +34,38 @@
   <arg name="launch_prefix"            default=""/>
   <arg name="rtabmap_args"             default="--delete_db_on_start"/>
 
+  <arg name="rtabmap_workingDirectory" default="$(env HOME)/workspace/rtabmap"/>
+  <arg name="database_path"            default="$(env HOME)/workspace/rtabmap/rtabmap.db"/>
+
+  <arg name="use_sim_time"             default="true"/>
+  <arg name="use_landmarks"            default="false"/>
+
   <arg if="$(arg enable_semanticSegmentation)"     name="queue_size_rgbd"  default="200"/>
   <arg unless="$(arg enable_semanticSegmentation)" name="queue_size_rgbd"  default="30"/>
 
   <arg if="$(arg enable_semanticSegmentation)"     name="queue_size"  default="1"/>
   <arg unless="$(arg enable_semanticSegmentation)" name="queue_size"  default="200"/>
 
+  <arg name="grid_octomap_ground_min_threshold"     default="-2.0"/>
+  <arg name="grid_octomap_ground_max_threshold"     default="-0.5"/>
+  <arg name="grid_octomap_ground_offset_height"     default="0.15"/>
+  <arg name="grid_maxObstacleHeightAboveGnd"        default="2.5"/>
+
+  <!-- for obstacle bounding box used for more efficient visualization in RVIZ
+       and used for local obstacle tracking and avoidance alerts -->
+  <arg name="publish_obstacles_bbx_min_x"           default="-5.0"/> <!-- must be negative -->
+  <arg name="publish_obstacles_bbx_min_y"           default="-5.0"/> <!-- must be negative -->
+  <arg name="publish_obstacles_bbx_min_z"           default="-2.0"/> <!-- must be negative -->
+  <arg name="publish_obstacles_bbx_max_x"           default="5.0"/> <!-- must be positive -->
+  <arg name="publish_obstacles_bbx_max_y"           default="5.0"/> <!-- must be positive -->
+  <arg name="publish_obstacles_bbx_max_z"           default="0.5"/> <!-- must be positive -->
+
   <include file="$(find rtabmap_ros)/launch/rtabmap_extOdom_jetson.launch" >
-    <arg name="use_sim_time"                          default="$(arg use_sim_time)"/>
     <arg name="rtabmap_workingDirectory"              default="$(arg rtabmap_workingDirectory)" />
     <arg name="database_path"                         default="$(arg database_path)"/>
     <arg name="launch_prefix"                         default="$(arg launch_prefix)"/>
     <arg name="rtabmap_args"                          default="$(arg rtabmap_args)"/>
+    <arg name="use_sim_time"                          default="$(arg use_sim_time)"/>
     <arg name="rtabmap_output"                        default="screen"/>
     <arg name="map_frame_id"                          default="map"/>
     <arg name="frame_id"                              default="/base_link"/>
@@ -65,13 +79,14 @@
     <arg name="threaded_mode"                         default="true"/>
     <arg name="map_always_update"                     default="true"/>
     <arg name="rtabmap_detectionRate"                 default="12"/>
+    <arg name="orb_cuda"                              default="true" />
     <arg name="model_classes_file_path"               default="$(arg model_classes_file_path)"/>
     <arg name="queue_size_rgbd"                       default="$(arg queue_size_rgbd)"/>  
     <arg name="queue_size"                            default="$(arg queue_size)"/>
     <arg name="multi_level_cell_size"                 default="0.05 0.05 0.05 0.05 0.05"/>   <!-- 5 layers supported {ground, ceiling, static, movable, dynamic} resolution of each octree -->
     <arg name="multi_level_cell_name"                 default="ground ceiling static movable dynamic"/>   <!-- Name of octree per layer. -->
     <arg name="raytracing"                            default="false"/>  <!-- this occurs at the occupancy grid, takes too long and afects mapping -->
-    <arg name="octomap_raytracing"                    default="true"/>  <!-- raytracing at the semantic octomap update. uses grid_raytracingMaxRange to set the max range -->
+    <arg name="octomap_raytracing"                    default="true"/>  <!-- raytracing at the semantic octomap update. uses grid_rayTracingMaxRange to set the max range -->
     <arg name="grid_rayTracingStartOffset"            default="0.25"/>
     <arg name="grid_rayTracingMaxRange"               default="4"/>
     <arg name="grid_rayTracingVertBoundaryMaxHeight"  default="0.5"/>   <!-- relative to the base_link position -->
@@ -82,11 +97,16 @@
     <arg name="grid_semanticDepthFusionCorrection"    default="false"/>
     <arg name="grid_semanticGroundCorrection"         default="true"/>
     <arg name="grid_outlierRemoval"                   default="true"/>
-    <arg name="grid_octomap_ground_min_threshold"     default="-2.0"/>
-    <arg name="grid_octomap_ground_max_threshold"     default="-0.5"/>
-    <arg name="grid_octomap_ground_offset_height"     default="0.0"/>
-    <arg name="grid_maxObstacleHeightAboveGnd"        default="0.0"/>
-    <!-- <arg name="grid_max_publish_height"               default="0.8"/> -->
+    <arg name="grid_octomap_ground_min_threshold"     default="$(arg grid_octomap_ground_min_threshold)"/>
+    <arg name="grid_octomap_ground_max_threshold"     default="$(arg grid_octomap_ground_max_threshold)"/>
+    <arg name="grid_octomap_ground_offset_height"     default="$(arg grid_octomap_ground_offset_height)"/>
+    <arg name="grid_maxObstacleHeightAboveGnd"        default="$(arg grid_maxObstacleHeightAboveGnd)"/>
+    <arg name="publish_obstacles_bbx_min_x"           default="$(arg publish_obstacles_bbx_min_x)"/> <!-- must be negative -->
+    <arg name="publish_obstacles_bbx_min_y"           default="$(arg publish_obstacles_bbx_min_y)"/> <!-- must be negative -->
+    <arg name="publish_obstacles_bbx_min_z"           default="$(arg publish_obstacles_bbx_min_z)"/> <!-- must be negative -->
+    <arg name="publish_obstacles_bbx_max_x"           default="$(arg publish_obstacles_bbx_max_x)"/> <!-- must be positive -->
+    <arg name="publish_obstacles_bbx_max_y"           default="$(arg publish_obstacles_bbx_max_y)"/> <!-- must be positive -->
+    <arg name="publish_obstacles_bbx_max_z"           default="$(arg publish_obstacles_bbx_max_z)"/> <!-- must be positive -->
   </include>
 
   <!-- AR Tag Detection -->
@@ -94,9 +114,9 @@
     <node pkg="navmap_landmark" type="aruco_landmarks" name="aruco_landmarks" output="screen">
       <remap from="/camera_info"          to="/d400/color/camera_info"/>
       <param name="image_is_rectified"    value="true"/>
-      <param name="marker_size"           value="0.2195"/> <!-- "0.914" --> 
+      <param name="marker_size"           value= "0.18"/> <!-- correct value (letter size tags) is "0.2" but use "0.18" to brings tags closer off the walls --> <!-- "0.914" --> 
       <param name="marker_id"             value="1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20"/>
-      <param name="reference_frame"       value="/base_link"/>
+      <param name="reference_frame"       value="base_link"/>
       <param name="camera_frame"          value="d400_color_optical_frame"/>
       <param name="marker_frame"          value="aruco_marker_frame"/>
       <param name="auto_export_landmarks" value="true"/>

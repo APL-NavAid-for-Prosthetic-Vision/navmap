@@ -60,6 +60,15 @@
   <arg name="grid_octomap_ground_offset_height"     default="0.15"/>
   <arg name="grid_maxObstacleHeightAboveGnd"        default="2.5"/>
 
+  <!-- for obstacle bounding box used for more efficient visualization in RVIZ
+       and used for local obstacle tracking and avoidance alerts -->
+  <arg name="publish_obstacles_bbx_min_x"           default="-5.0"/> <!-- must be negative -->
+  <arg name="publish_obstacles_bbx_min_y"           default="-5.0"/> <!-- must be negative -->
+  <arg name="publish_obstacles_bbx_min_z"           default="-2.0"/> <!-- must be negative -->
+  <arg name="publish_obstacles_bbx_max_x"           default="5.0"/> <!-- must be positive -->
+  <arg name="publish_obstacles_bbx_max_y"           default="5.0"/> <!-- must be positive -->
+  <arg name="publish_obstacles_bbx_max_z"           default="0.5"/> <!-- must be positive -->
+
   <include file="$(find rtabmap_ros)/launch/rtabmap_extOdom_jetson.launch" >
     <arg name="rtabmap_workingDirectory"      default="$(arg rtabmap_workingDirectory)" />
     <arg name="database_path"                 default="$(arg database_path)"/>
@@ -100,6 +109,12 @@
     <arg name="grid_octomap_ground_max_threshold"     default="$(arg grid_octomap_ground_max_threshold)"/>
     <arg name="grid_octomap_ground_offset_height"     default="$(arg grid_octomap_ground_offset_height)"/>
     <arg name="grid_maxObstacleHeightAboveGnd"        default="$(arg grid_maxObstacleHeightAboveGnd)"/>
+    <arg name="publish_obstacles_bbx_min_x"           default="$(arg publish_obstacles_bbx_min_x)"/> <!-- must be negative -->
+    <arg name="publish_obstacles_bbx_min_y"           default="$(arg publish_obstacles_bbx_min_y)"/> <!-- must be negative -->
+    <arg name="publish_obstacles_bbx_min_z"           default="$(arg publish_obstacles_bbx_min_z)"/> <!-- must be negative -->
+    <arg name="publish_obstacles_bbx_max_x"           default="$(arg publish_obstacles_bbx_max_x)"/> <!-- must be positive -->
+    <arg name="publish_obstacles_bbx_max_y"           default="$(arg publish_obstacles_bbx_max_y)"/> <!-- must be positive -->
+    <arg name="publish_obstacles_bbx_max_z"           default="$(arg publish_obstacles_bbx_max_z)"/> <!-- must be positive -->
   </include>
 
   <!-- PARAMS PUMA/CAPRA CONFIG -->
