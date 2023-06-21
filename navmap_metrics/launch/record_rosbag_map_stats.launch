@@ -1,0 +1,21 @@
+<!-- launch file for recording -->
+<!-- run example: roslaunch navamap_ .launch output_file_path:={path_to_file} -->
+
+<launch>
+
+    <arg name="output"                       default="screen"/> 
+    <arg name="output_file_path"             default="/home/slamr01/data/rosbags/mp2_d455_t265_landmarks.bag"/>
+    
+    <arg name="map_manager_stats"            default="rtabmap/map_manager_stats"/>
+    <arg name="info"                         default="rtabmap/info"/>
+    <arg name="input_thread_stats"           default="rtabmap/input_process_thread_stats"/>
+    <arg name="baselink_pose"                default="/rtabmap/localization_pose"/>
+    
+    <arg name="tf"                           default="/tf /tf_static"/>
+    
+    <!--- topics -->
+    <arg name="topic_names"      default="$(arg map_manager_stats) $(arg info) $(arg input_thread_stats) $(arg baselink_pose) $(arg tf)"/>
+    
+    <node name="record" pkg="rosbag" type="record" args="-O $(arg output_file_path) $(arg topic_names)" output="$(arg output)" />
+
+</launch>
