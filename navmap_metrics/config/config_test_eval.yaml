@@ -1,0 +1,10 @@
+
+rosbags_dir: /home/norenn1/Documents/projects/slamr01/data/rosbag_stats
+rosbags:
+  - 201_test_1_map_stats.bag
+
+rosbags_test_description:
+  - test_1_host_all 
+
+
+  

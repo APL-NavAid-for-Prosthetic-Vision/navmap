@@ -16,6 +16,7 @@
 
   <depend>rospy</depend>
 
+  <exec_depend>rtabmap_ros</exec_depend>
 
   <!-- <test_depend>python-mock</test_depend> -->
 

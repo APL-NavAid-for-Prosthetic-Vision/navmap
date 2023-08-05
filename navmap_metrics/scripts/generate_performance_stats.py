@@ -1,0 +1,167 @@
+"""
+  Copyright 2023 The Johns Hopkins University /
+  Applied Physics Laboratory LLC. All Rights Reserved.
+
+  This is written for >= python 3.8
+
+"""
+
+#!/usr/bin/env python3
+
+# Python Imports
+import os
+import yaml
+
+# visualization
+import matplotlib.pyplot as plt
+
+# ROS Imports
+import rospy
+
+# local 
+from utils.rosbag_processing import *
+
+class NavmapPerformance():
+  """
+  """
+
+  def __init__(self):
+    """
+    """
+    rospy.init_node('navmap_metrics', anonymous=False)
+
+    # ROS Params
+    config_file = rospy.get_param('~config_file_path', "../config/config_test_eval.yaml")
+    
+    # load yaml config file
+    with open(config_file, 'r') as file:
+      self.config_params = yaml.safe_load(file)
+      
+    # pull all the rosbags name and file path
+    rosbags_names = []
+    self.rosbags_file_path = {}
+    for rosbag_file in self.config_params["rosbags"]:
+      rosbag_name = rosbag_file.split(".")[0]
+      rosbags_names.append(rosbag_name)
+      self.rosbags_file_path[rosbag_name] = os.path.join(self.config_params["rosbags_dir"], rosbag_file)
+      
+    # extract rosbag description
+    self.rosbags_descriptions = {}
+    if len(rosbags_names) != len(self.config_params["rosbags_test_description"]):
+      rospy.logfatal("rosbags_test_description does not have the same as the number of rosbags")
+      
+    for idx, description_str in enumerate(self.config_params["rosbags_test_description"]):
+      self.rosbags_descriptions[rosbags_names[idx]] = description_str
+      
+    
+  def generate_performance_graphs(self):
+    """ """
+    
+    rosbags_all_data = get_rosbag_data(self.rosbags_file_path)
+    
+    data_raw = get_performance_data(rosbags_all_data)
+    
+    # Create a new figure
+    # Create a 1x2 grid of subplots
+    fig_perf, axes = plt.subplots(nrows=3, ncols=1, figsize=(12, 8))
+    
+    axes[0].set_title('Map Input Registration (stage 1)')
+    # axes[0].set_xlabel('X-axis time [secs]')
+    # axes[0].set_ylabel('Y-axis time-elapsed [secs]')
+    
+    axes[1].set_title('Map Rtabmap Processing (stage 2)')
+    # axes[1].set_xlabel('X-axis time [secs]')
+    # axes[1].set_ylabel('Y-axis time-elapsed [secs]')
+    
+    axes[2].set_title('Map Manager - 3D Occupancy Grid (stage 3)')
+    # axes[2].set_xlabel('X-axis time [secs]')
+    # axes[2].set_ylabel('Y-axis time-elapsed [secs]')
+    
+    fig_perf.supxlabel('X-axis time [secs]')
+    fig_perf.supylabel('Y-axis time-elapsed [secs]')
+    
+    fig_gnd = plt.figure(figsize=(8,4))  # Create another new figure
+    plt.title('Map Manager - Ground Estimate')
+    plt.xlabel('X-axis time [secs]')
+    plt.ylabel('Y-axis reference height [meters]')
+    
+    # 
+    for bag_name, msg_data in data_raw.items():
+      data_description = self.rosbags_descriptions[bag_name]
+      for topic, graph_data in msg_data.items():
+        # 
+        if topic == "rtabmap/input_process_thread_stats":
+          if "map_preprocessing" in graph_data:
+            plt.figure(fig_perf)
+            # data duple structure (Time x-axis, data y-axis, description (label))
+            data = graph_data["map_preprocessing"]
+            
+            timestamps = data[0]
+            y_values = data[1]
+            
+            # Plot on the first subplot
+            axes[0].plot(timestamps, y_values, label=data_description)
+        
+        elif topic == "rtabmap/info":
+          if "rtabmap_processing" in graph_data:
+            plt.figure(fig_perf)
+            # data duple structure (Time x-axis, data y-axis, description (label))
+            data = graph_data["rtabmap_processing"]
+
+            timestamps = data[0]
+            y_values = data[1]
+          
+            # Plot on the second subplot
+            axes[1].plot(timestamps, y_values, label=data_description)
+        
+        elif topic == "rtabmap/map_manager_stats":
+          if "map_manager_processing" in graph_data:
+            plt.figure(fig_perf)
+            # data duple structure (Time x-axis, data y-axis, description (label))
+            data = graph_data["map_manager_processing"]
+            
+            timestamps = data[0]
+            y_values = data[1]
+          
+            # Plot on the second subplot
+            axes[2].plot(timestamps, y_values, label=data_description)
+            
+          if "estimated_gnd_height" in graph_data:
+            plt.figure(fig_gnd)
+            # data duple structure (Time x-axis, data y-axis, description (label))
+            data = graph_data["estimated_gnd_height"]
+            
+            timestamps = data[0]
+            y_values = data[1]
+            plt.plot(timestamps, y_values, label=data_description)
+          
+    plt.figure(fig_perf)
+    # position at which legend to be added
+    axes[0].legend(loc='upper left')
+    axes[1].legend(loc='upper left')
+    axes[2].legend(loc='upper left')
+    
+    plt.tight_layout()  # Adjust spacing between subplots
+    
+    plt.figure(fig_gnd)
+    plt.legend(loc='upper left')
+    plt.show()
+    
+    plt.close(fig_perf)
+    plt.close(fig_gnd)
+    
+
+
+def main():
+  """ """
+  
+  evalHandler = NavmapPerformance()
+  
+  evalHandler.generate_performance_graphs()
+
+
+
+if __name__ == '__main__':
+  main()
+
+  

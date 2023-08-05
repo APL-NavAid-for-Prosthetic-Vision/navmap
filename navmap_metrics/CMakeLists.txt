@@ -30,9 +30,9 @@ catkin_package(
 )
 catkin_python_setup()
 
-# catkin_install_python(
-#   PROGRAMS
-#     scripts/.py
-#   DESTINATION
-#     ${CATKIN_PACKAGE_BIN_DESTINATION}
-# )
+catkin_install_python(
+  PROGRAMS
+    scripts/generate_performance_stats.py
+  DESTINATION
+    ${CATKIN_PACKAGE_BIN_DESTINATION}
+)
