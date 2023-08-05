@@ -11,9 +11,12 @@
 # Python Imports
 import os
 import yaml
+import numpy as np
 
 # visualization
 import matplotlib.pyplot as plt
+import matplotlib as mpl
+
 
 # ROS Imports
 import rospy
@@ -65,6 +68,10 @@ class NavmapPerformance():
     # Create a 1x2 grid of subplots
     fig_perf, axes = plt.subplots(nrows=3, ncols=1, figsize=(12, 8))
     
+    fig_perf.suptitle('Mapping Performance Comparison - Jetson AGX')
+    fig_perf.supxlabel('X-axis time [secs]')
+    fig_perf.supylabel('Y-axis time-elapsed [secs]')
+    
     axes[0].set_title('Map Input Registration (stage 1)')
     # axes[0].set_xlabel('X-axis time [secs]')
     # axes[0].set_ylabel('Y-axis time-elapsed [secs]')
@@ -77,17 +84,26 @@ class NavmapPerformance():
     # axes[2].set_xlabel('X-axis time [secs]')
     # axes[2].set_ylabel('Y-axis time-elapsed [secs]')
     
-    fig_perf.supxlabel('X-axis time [secs]')
-    fig_perf.supylabel('Y-axis time-elapsed [secs]')
-    
-    fig_gnd = plt.figure(figsize=(8,4))  # Create another new figure
+    # Create another new figure 
+    fig_gnd = plt.figure(figsize=(8,4))  
     plt.title('Map Manager - Ground Estimate')
     plt.xlabel('X-axis time [secs]')
     plt.ylabel('Y-axis reference height [meters]')
     
+    # color table
+    num_trial = len(data_raw.keys())
+    if num_trial > 20:
+      rospy.logfatal(f" Can only compare up to 20 trials per graph")
+    colormap = mpl.colormaps["tab20"].colors
+    cmap = np.array([[r,g,b] for r,g,b in colormap])
+        
     # 
+    bags_count = 0
     for bag_name, msg_data in data_raw.items():
       data_description = self.rosbags_descriptions[bag_name]
+      color = (cmap[bags_count][0], cmap[bags_count][1], cmap[bags_count][2])
+      
+      bags_count += 1
       for topic, graph_data in msg_data.items():
         # 
         if topic == "rtabmap/input_process_thread_stats":
@@ -100,7 +116,7 @@ class NavmapPerformance():
             y_values = data[1]
             
             # Plot on the first subplot
-            axes[0].plot(timestamps, y_values, label=data_description)
+            axes[0].plot(timestamps, y_values, label=data_description, color=color)
         
         elif topic == "rtabmap/info":
           if "rtabmap_processing" in graph_data:
@@ -112,7 +128,7 @@ class NavmapPerformance():
             y_values = data[1]
           
             # Plot on the second subplot
-            axes[1].plot(timestamps, y_values, label=data_description)
+            axes[1].plot(timestamps, y_values, label=data_description, color=color)
         
         elif topic == "rtabmap/map_manager_stats":
           if "map_manager_processing" in graph_data:
@@ -124,7 +140,7 @@ class NavmapPerformance():
             y_values = data[1]
           
             # Plot on the second subplot
-            axes[2].plot(timestamps, y_values, label=data_description)
+            axes[2].plot(timestamps, y_values, label=data_description, color=color)
             
           if "estimated_gnd_height" in graph_data:
             plt.figure(fig_gnd)
@@ -133,7 +149,7 @@ class NavmapPerformance():
             
             timestamps = data[0]
             y_values = data[1]
-            plt.plot(timestamps, y_values, label=data_description)
+            plt.plot(timestamps, y_values, label=data_description, color=color)
           
     plt.figure(fig_perf)
     # position at which legend to be added
@@ -145,6 +161,9 @@ class NavmapPerformance():
     
     plt.figure(fig_gnd)
     plt.legend(loc='upper left')
+    plt.tight_layout()  # Adjust spacing between subplots
+    
+    # display all figures
     plt.show()
     
     plt.close(fig_perf)
