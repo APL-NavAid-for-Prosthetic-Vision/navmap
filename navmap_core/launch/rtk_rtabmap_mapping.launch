@@ -75,7 +75,6 @@
 
   <arg name="obstacle_feedback_grid_resolution"     default="10"/>
   <arg name="obstacle_feedback_min_connected_component_size" default="5"/>
-  <arg name="obstacle_feedback_print_grid"          default="false"/>
 
   <include file="$(find rtabmap_ros)/launch/rtabmap_extOdom_jetson.launch" >
     <arg name="rtabmap_workingDirectory"      default="$(arg rtabmap_workingDirectory)" />
@@ -124,7 +123,6 @@
     <arg name="publish_obstacles_bbx_max_z"           default="$(arg publish_obstacles_bbx_max_z)"/> <!-- must be positive -->
     <arg name="obstacle_feedback_grid_resolution"     default="$(arg obstacle_feedback_grid_resolution)"/>
     <arg name="obstacle_feedback_min_connected_component_size" default="$(arg obstacle_feedback_min_connected_component_size)"/>
-    <arg name="obstacle_feedback_print_grid"          default="$(arg obstacle_feedback_print_grid)"/>
   </include>
 
 
