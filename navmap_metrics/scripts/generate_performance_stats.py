@@ -68,7 +68,9 @@ class NavmapPerformance():
     # Create a 1x2 grid of subplots
     fig_perf, axes = plt.subplots(nrows=3, ncols=1, figsize=(12, 8))
     
-    fig_perf.suptitle('Mapping Performance Comparison - Jetson AGX')
+    # fig_perf.suptitle('Mapping Performance Comparison - Jetson AGX')
+    title_name = str(self.config_params["graph_title"])
+    fig_perf.suptitle(title_name, fontweight='bold')
     fig_perf.supxlabel('X-axis time [secs]')
     fig_perf.supylabel('Y-axis time-elapsed [secs]')
     
@@ -92,9 +94,9 @@ class NavmapPerformance():
     
     # color table
     num_trial = len(data_raw.keys())
-    if num_trial > 20:
-      rospy.logfatal(f" Can only compare up to 20 trials per graph")
-    colormap = mpl.colormaps["tab20"].colors
+    if num_trial > 10:
+      rospy.logfatal(f" Can only compare up to 10 trials per graph")
+    colormap = mpl.colormaps["tab10"].colors
     cmap = np.array([[r,g,b] for r,g,b in colormap])
         
     # 
@@ -103,7 +105,6 @@ class NavmapPerformance():
       data_description = self.rosbags_descriptions[bag_name]
       color = (cmap[bags_count][0], cmap[bags_count][1], cmap[bags_count][2])
       
-      bags_count += 1
       for topic, graph_data in msg_data.items():
         # 
         if topic == "rtabmap/input_process_thread_stats":
@@ -128,7 +129,10 @@ class NavmapPerformance():
             y_values = data[1]
           
             # Plot on the second subplot
-            axes[1].plot(timestamps, y_values, label=data_description, color=color)
+            if bags_count == 0:
+              axes[1].plot(timestamps, y_values, linestyle="dashed", label=data_description, color=color)
+            else:
+              axes[1].plot(timestamps, y_values, label=data_description, color=color)
         
         elif topic == "rtabmap/map_manager_stats":
           if "map_manager_processing" in graph_data:
@@ -150,6 +154,7 @@ class NavmapPerformance():
             timestamps = data[0]
             y_values = data[1]
             plt.plot(timestamps, y_values, label=data_description, color=color)
+      bags_count += 1
           
     plt.figure(fig_perf)
     # position at which legend to be added

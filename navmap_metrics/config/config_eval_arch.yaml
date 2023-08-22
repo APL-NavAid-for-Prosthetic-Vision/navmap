@@ -1,0 +1,14 @@
+
+rosbags_dir: /home/norenn1/Documents/projects/slamr01/data/rosbag_stats
+
+# always place the reference first
+rosbags:
+  - b201_office_2_stats_nonthread_all_mode.bag
+  - b201_office_2_stats_thread_all_mode.bag
+
+rosbags_test_description:
+  - non-threaded_Orin_all_fea
+  - threaded_Orin_all_fea
+
+graph_title: "Architecture Mapping Performance Evaluation"
+  
