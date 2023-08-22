@@ -1,6 +1,6 @@
 <launch>
   <!-- set logging level -->
-  <env name="ROSCONSOLE_CONFIG_FILE" value="$(find navmap_core)/config/roscon/rosconsole_info.conf"/>
+  <env name="ROSCONSOLE_CONFIG_FILE" value="$(find navmap_core)/config/roscon/rosconsole_warn.conf"/>
 
   <!-- Object Recognition node -->
   <arg name="enable_semanticSegmentation" default="true"/>
@@ -47,9 +47,9 @@
 
   <arg name="grid_octomap_ground_min_threshold"     default="-2.0"/>
   <arg name="grid_octomap_ground_max_threshold"     default="-0.5"/>
-  <arg name="grid_octomap_ground_offset_height"     default="0.0"/>
-  <arg name="grid_maxObstacleHeightAboveGnd"        default="2.5"/>  <!-- ignore points above value w.r.t ground level -->
-  <arg name="grid_max_publish_height"               default="2.0"/>  <!-- overrall filter at value w.r.t to cartesian coordinates -->
+  <arg name="grid_octomap_ground_offset_height"     default="0.15"/>
+  <arg name="grid_maxObstacleHeightAboveGnd"        default="2.3"/>  <!-- ignore points above value w.r.t ground level -->
+  <arg name="grid_max_publish_height"               default="2.5"/>  <!-- overrall filter at value w.r.t to cartesian coordinates -->
 
   <!-- for obstacle bounding box used for more efficient visualization in RVIZ
        and used for local obstacle tracking and avoidance alerts -->
@@ -89,9 +89,9 @@
     <!-- <arg name="octomap_raytracing"                    default="true"/> -->  <!-- raytracing at the semantic octomap update. uses grid_rayTracingMaxRange to set the max range -->
     <arg name="grid_rayTracingStartOffset"            default="0.25"/>
     <arg name="grid_rayTracingMaxRange"               default="4"/>
-    <arg name="grid_rayTracingVertBoundaryMaxHeight"  default="0.5"/>   <!-- relative to the base_link position -->
+    <arg name="grid_rayTracingVertBoundaryMaxHeight"  default="0.7"/>   <!-- relative to the base_link position -->
     <arg name="grid_rayTracingCellSize"               default="0.05"/>
-    <arg name="grid_rayTracingFOVSizeFactor"          default="0.95"/>
+    <arg name="grid_rayTracingFOVSizeFactor"          default="0.98"/>
     <arg name="grid_rayTracingClipVertBoundary"       default="true"/>
     <arg name="grid_maxGroundHeight"                  default="0.0"/>
     <arg name="grid_semanticDepthFusionCorrection"    default="false"/>
@@ -114,6 +114,12 @@
     <arg name="octomap_raytracing"                    default="false"/>
     <arg name="grid_semanticGroundCorrection"         default="false"/>
     <arg name="grid_outlierRemoval"                   default="false"/> -->
+    <!--  5) non-thread: depth filter preprocess + outlier point cloud removal + octomap raytracing -->
+    <!-- <arg name="threaded_mode"                         default="false"/>
+    <arg name="depth_Filters"                         default="true"/>
+    <arg name="octomap_raytracing"                    default="true"/>
+    <arg name="grid_semanticGroundCorrection"         default="true"/>
+    <arg name="grid_outlierRemoval"                   default="true"/> -->
     <!--  6) thread mode: all features  -->
     <arg name="threaded_mode"                         default="true"/>
     <arg name="depth_Filters"                         default="true"/>
