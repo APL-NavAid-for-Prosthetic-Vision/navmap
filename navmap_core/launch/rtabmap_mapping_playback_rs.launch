@@ -48,17 +48,18 @@
 
   <arg name="grid_octomap_ground_min_threshold"     default="-2.0"/>
   <arg name="grid_octomap_ground_max_threshold"     default="-0.5"/>
-  <arg name="grid_octomap_ground_offset_height"     default="0.15"/>
-  <arg name="grid_maxObstacleHeightAboveGnd"        default="2.5"/>
+  <arg name="grid_octomap_ground_offset_height"     default="0.05"/>
+  <arg name="grid_maxObstacleHeightAboveGnd"        default="2.5"/>  <!-- ignore points above value w.r.t ground level -->
+  <arg name="grid_max_publish_height"               default="2.0"/>  <!-- overrall filter at value w.r.t to cartesian coordinates -->
 
   <!-- for obstacle bounding box used for more efficient visualization in RVIZ
        and used for local obstacle tracking and avoidance alerts -->
-  <arg name="publish_obstacles_bbx_min_x"           default="-5.0"/> <!-- must be negative -->
-  <arg name="publish_obstacles_bbx_min_y"           default="-5.0"/> <!-- must be negative -->
+  <arg name="publish_obstacles_bbx_min_x"           default="-15.0"/> <!-- must be negative -->
+  <arg name="publish_obstacles_bbx_min_y"           default="-15.0"/> <!-- must be negative -->
   <arg name="publish_obstacles_bbx_min_z"           default="-2.0"/> <!-- must be negative -->
-  <arg name="publish_obstacles_bbx_max_x"           default="5.0"/> <!-- must be positive -->
-  <arg name="publish_obstacles_bbx_max_y"           default="5.0"/> <!-- must be positive -->
-  <arg name="publish_obstacles_bbx_max_z"           default="0.5"/> <!-- must be positive -->
+  <arg name="publish_obstacles_bbx_max_x"           default="15.0"/> <!-- must be positive -->
+  <arg name="publish_obstacles_bbx_max_y"           default="15.0"/> <!-- must be positive -->
+  <arg name="publish_obstacles_bbx_max_z"           default="0.8"/> <!-- must be positive -->
 
   <include file="$(find rtabmap_ros)/launch/rtabmap_extOdom_jetson.launch" >
     <arg name="rtabmap_workingDirectory"              default="$(arg rtabmap_workingDirectory)" />
@@ -107,6 +108,7 @@
     <arg name="publish_obstacles_bbx_max_x"           default="$(arg publish_obstacles_bbx_max_x)"/> <!-- must be positive -->
     <arg name="publish_obstacles_bbx_max_y"           default="$(arg publish_obstacles_bbx_max_y)"/> <!-- must be positive -->
     <arg name="publish_obstacles_bbx_max_z"           default="$(arg publish_obstacles_bbx_max_z)"/> <!-- must be positive -->
+    <arg name="grid_max_publish_height"               default="$(arg grid_max_publish_height)"/>
   </include>
 
   <!-- AR Tag Detection -->

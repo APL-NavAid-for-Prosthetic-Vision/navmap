@@ -1,0 +1,14 @@
+
+rosbags_dir: /home/norenn1/Documents/projects/slamr01/data/rosbag_stats
+
+# always place the reference first
+rosbags:
+  - b201_office_2_stats_nonthread_all_mode.bag
+  - b201_office_2_stats_thread_all_mode.bag
+
+rosbags_test_description:
+  - single-threaded_Orin
+  - multi-threaded_Orin
+
+graph_title: "Runtime Performance Evaluation"
+  

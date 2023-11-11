@@ -1,0 +1,24 @@
+<package format="2">
+  <name>navmap_metrics</name>
+  <version>0.0.1</version>
+  <description>
+    This package provides .
+  </description>
+
+  <maintainer email="nicolas.norena@jhuapl.edu">Nicolas Norena-Acosta</maintainer>
+  
+  <!-- One maintainer tag required, multiple allowed, one person per tag -->
+  <license>TODO</license>
+
+  <author>Nicolas Norena-Acosta</author>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>rospy</depend>
+
+  <exec_depend>rtabmap_ros</exec_depend>
+
+  <!-- <test_depend>python-mock</test_depend> -->
+
+  
+</package>
