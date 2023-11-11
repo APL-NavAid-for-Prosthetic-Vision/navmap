@@ -66,25 +66,33 @@ class NavmapPerformance():
     
     # Create a new figure
     # Create a 1x2 grid of subplots
-    fig_perf, axes = plt.subplots(nrows=3, ncols=1, figsize=(12, 8))
+    fig_perf, axes = plt.subplots(nrows=4, ncols=1, figsize=(12, 9))
     
     # fig_perf.suptitle('Mapping Performance Comparison - Jetson AGX')
     title_name = str(self.config_params["graph_title"])
-    fig_perf.suptitle(title_name, fontweight='bold')
-    fig_perf.supxlabel('X-axis time [secs]')
-    fig_perf.supylabel('Y-axis time-elapsed [secs]')
+    fig_perf.suptitle(title_name, fontweight='bold', fontsize=20)
+    fig_perf.supxlabel('Elapsed Time [secs]', fontsize=16) # x-axis
+    fig_perf.supylabel('Loop Period [secs]', fontsize=16)  # y-axis
     
-    axes[0].set_title('Map Input Registration (stage 1)')
-    # axes[0].set_xlabel('X-axis time [secs]')
+    axes[0].set_title('RTAB-Map single-thread', fontsize=18)
+    axes[0].set_ylabel('a)', loc='top', rotation='horizontal', fontweight='bold', fontsize=16)
     # axes[0].set_ylabel('Y-axis time-elapsed [secs]')
+    axes[0].yaxis.set_ticks(np.arange(0, 4, 1.0))
     
-    axes[1].set_title('Map Rtabmap Processing (stage 2)')
-    # axes[1].set_xlabel('X-axis time [secs]')
+    axes[1].set_title('Preprocessing thread', fontsize=18)
+    axes[1].set_ylabel('b)', loc='top', rotation='horizontal', fontweight='bold', fontsize=16)
     # axes[1].set_ylabel('Y-axis time-elapsed [secs]')
+    axes[1].yaxis.set_ticks(np.arange(0, 0.38, 0.1))
     
-    axes[2].set_title('Map Manager - 3D Occupancy Grid (stage 3)')
-    # axes[2].set_xlabel('X-axis time [secs]')
+    axes[2].set_title('RTAB-Map thread', fontsize=18)
+    axes[2].set_ylabel('c)', loc='top', rotation='horizontal', fontweight='bold', fontsize=16)
     # axes[2].set_ylabel('Y-axis time-elapsed [secs]')
+    #axes[2].yaxis.set_ticks(np.arange(0, 1.2, 0.3))
+    
+    axes[3].set_title('Map Manager thread', fontsize=18)
+    axes[3].set_ylabel('d)', loc='top', rotation='horizontal', fontweight='bold',fontsize=16)
+    # axes[3].set_ylabel('Y-axis time-elapsed [secs]')
+    #axes[3].yaxis.set_ticks(np.arange(0, 4.5, 0.3))
     
     # Create another new figure 
     fig_gnd = plt.figure(figsize=(8,4))  
@@ -116,8 +124,8 @@ class NavmapPerformance():
             timestamps = data[0]
             y_values = data[1]
             
-            # Plot on the first subplot
-            axes[0].plot(timestamps, y_values, label=data_description, color=color)
+            # Plot on the sencond subplot
+            axes[1].plot(timestamps, y_values, label=data_description, color=color)
         
         elif topic == "rtabmap/info":
           if "rtabmap_processing" in graph_data:
@@ -128,11 +136,13 @@ class NavmapPerformance():
             timestamps = data[0]
             y_values = data[1]
           
-            # Plot on the second subplot
+            # Plot on the subplot
             if bags_count == 0:
-              axes[1].plot(timestamps, y_values, linestyle="dashed", label=data_description, color=color)
+              # single-thread
+              axes[0].plot(timestamps, y_values, linestyle="dashed", label=data_description, color=color)
             else:
-              axes[1].plot(timestamps, y_values, label=data_description, color=color)
+              # multi-threaded
+              axes[2].plot(timestamps, y_values, label=data_description, color=color)
         
         elif topic == "rtabmap/map_manager_stats":
           if "map_manager_processing" in graph_data:
@@ -143,8 +153,8 @@ class NavmapPerformance():
             timestamps = data[0]
             y_values = data[1]
           
-            # Plot on the second subplot
-            axes[2].plot(timestamps, y_values, label=data_description, color=color)
+            # Plot on the subplot
+            axes[3].plot(timestamps, y_values, label=data_description, color=color)
             
           if "estimated_gnd_height" in graph_data:
             plt.figure(fig_gnd)
@@ -158,9 +168,10 @@ class NavmapPerformance():
           
     plt.figure(fig_perf)
     # position at which legend to be added
-    axes[0].legend(loc='upper left')
-    axes[1].legend(loc='upper left')
-    axes[2].legend(loc='upper left')
+    axes[0].legend(loc='upper left', fontsize=14)
+    axes[1].legend(loc='upper left', fontsize=14)
+    axes[2].legend(loc='upper left', fontsize=14)
+    axes[3].legend(loc='upper left', fontsize=14)
     
     plt.tight_layout()  # Adjust spacing between subplots
     

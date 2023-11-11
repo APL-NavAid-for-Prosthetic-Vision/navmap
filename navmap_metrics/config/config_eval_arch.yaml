@@ -7,8 +7,8 @@ rosbags:
   - b201_office_2_stats_thread_all_mode.bag
 
 rosbags_test_description:
-  - non-threaded_Orin_all_fea
-  - threaded_Orin_all_fea
+  - single-threaded_Orin
+  - multi-threaded_Orin
 
-graph_title: "Architecture Mapping Performance Evaluation"
+graph_title: "Runtime Performance Evaluation"
   
