@@ -224,7 +224,7 @@ void ArucoLandmarks::RGBDSemanticDetectionDataCallback(const rtabmap_ros::RGBDSe
     // add landmark to buffer
     rtabmap_ros::Landmark landmark;
     landmark.landmarkId = markers[i].id;
-    landmark.description = "aruco" + std::to_string(markers[i].id);
+    landmark.description = "aruco-" + std::to_string(markers[i].id);
     landmark.timeStamp = msg->rgb.header.stamp.toSec();
     landmark.nodeId = 0;    // UNUSED
     landmark.landmarkPose = transform_msg;
