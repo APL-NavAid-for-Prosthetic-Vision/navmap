@@ -1,1 +1,5 @@
 *.o
+*.pyc
+**/__pycache__/** 
+
+navmap_metrics/src/utils/__pycache__/rosbag_processing.cpython-38.pyc

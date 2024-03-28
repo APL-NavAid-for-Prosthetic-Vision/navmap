@@ -1,10 +1,10 @@
 
-rosbags_dir: /home/norenn1/Documents/projects/slamr01/data/rosbag_stats
+rosbags_dir: /home/slamr01/rosbags/stats
 
 # always place the reference first
 rosbags:
-  - b201_office_2_stats_nonthread_all_mode.bag
-  - b201_office_2_stats_thread_all_mode.bag
+  - stats_mapping_eval_apl-b201_022724_non-thread_all.bag
+  - stats_mapping_eval_apl-b201_022724_thread_all.bag
 
 rosbags_test_description:
   - single-threaded_Orin
