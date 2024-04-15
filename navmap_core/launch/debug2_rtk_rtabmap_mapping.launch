@@ -1,0 +1,136 @@
+<launch>
+
+  <!-- General arguments settings -->
+  
+  <!-- set logging level -->
+  <env name="ROSCONSOLE_CONFIG_FILE" value="$(find navmap_core)/config/roscon/rosconsole_warn.conf"/>
+
+  <!-- rtabmap configuration -->
+  <arg name="rtabmap_workingDirectory" default="$(env HOME)/workspace/rtabmap"/>
+  <arg name="database_path"            default="$(env HOME)/workspace/rtabmap/rtabmap.db"/>
+  
+  <!-- ********** RealSense cameras LAUNCH ********** -->	
+  <arg name="serial_no_camera1"    	  default=""/>
+  <arg name="serial_no_camera2"    	  default=""/> 
+  <arg name="output_file_path"        default="/home/slamr01/workspace/rosbags/test.bag"/>
+  <arg name="record_rosbag"           default="false" />
+  
+  <include file="$(find navmap_sensors)/launch/rs_d455_t265_base.launch">
+    <arg name="serial_no_camera1"        value="$(arg serial_no_camera1)"/>
+    <arg name="serial_no_camera2"        value="$(arg serial_no_camera2)"/>
+    <arg name="output_file_path"         value="$(arg output_file_path)"/>
+    <arg name="record_rosbag"            value="$(arg record_rosbag)"/>
+  </include>
+  
+  <!-- static TF of ground to where sensor would be -->
+  <node name="t265_pose_to_base" 
+        pkg="tf" 
+        type="static_transform_publisher"  
+        args="0.0 0.0 0.0 0.0 0.0 0.0 /t265_pose_frame /base_link 100"/>
+
+  <node name="map_to_world"
+        pkg="tf"
+        type="static_transform_publisher"
+        args="0 0 0 0 0 0 /map /world 100" />
+  
+  <!-- Object Recognition node -->
+  <arg name="enable_semanticSegmentation" default="true"/>
+  <arg name="model_ckpt"                  default="$(env HOME)/workspace/models_weights/MobilenetV2_LateDropout"/>
+  <arg name="model_classes_file_path"     default="$(find navmap_core)/config/sceneParse150_class_name_architecture.yaml" />
+  <arg name="img_rows"                    default="320"/>
+  <arg name="output"                      default="log"/>
+  
+  <node if="$(arg enable_semanticSegmentation)" pkg="objectrecognition" type="objectrecognition_node.py" name="objectrecognition_node" output="$(arg output)" >
+    <param name="model_ckpt"  type="string"    value="$(arg model_ckpt)"/>
+    <param name="img_rows"    type="int"       value="$(arg img_rows)"/>
+  </node>
+
+  <!-- APL rtabmap_ros -->
+  <!-- 
+    launch_prefix: { xterm -e gdb -ex run - -args } 
+    rtabmap_args:  delete_db_on_start , uinfo, udebug 
+  -->
+  <arg name="launch_prefix"            default=""/>
+  <arg name="rtabmap_args"             default="--delete_db_on_start"/>
+  
+  <arg if="$(arg enable_semanticSegmentation)"     name="queue_size_rgbd"  default="200"/>
+  <arg unless="$(arg enable_semanticSegmentation)" name="queue_size_rgbd"  default="30"/>
+
+  <arg if="$(arg enable_semanticSegmentation)"     name="queue_size"  default="1"/>
+  <arg unless="$(arg enable_semanticSegmentation)" name="queue_size"  default="200"/>
+
+  <arg name="grid_octomap_ground_min_threshold"     default="-2.0"/>
+  <arg name="grid_octomap_ground_max_threshold"     default="-0.5"/>
+  <arg name="grid_octomap_ground_offset_height"     default="0.15"/>
+  <arg name="grid_maxObstacleHeightAboveGnd"        default="2"/>
+
+  <!-- for obstacle bounding box used for more efficient visualization in RVIZ
+       and used for local obstacle tracking and avoidance alerts -->
+  <arg name="publish_obstacles_bbx_min_x"           default="-5.0"/> <!-- must be negative -->
+  <arg name="publish_obstacles_bbx_min_y"           default="-5.0"/> <!-- must be negative -->
+  <arg name="publish_obstacles_bbx_min_z"           default="-2.0"/> <!-- must be negative -->
+  <arg name="publish_obstacles_bbx_max_x"           default="5.0"/> <!-- must be positive -->
+  <arg name="publish_obstacles_bbx_max_y"           default="5.0"/> <!-- must be positive -->
+  <arg name="publish_obstacles_bbx_max_z"           default="0.5"/> <!-- must be positive -->
+
+  <arg name="obstacle_feedback_grid_resolution"     default="10"/>
+  <arg name="obstacle_feedback_min_connected_component_size" default="5"/>
+
+  <!--
+  <include file="$(find rtabmap_ros)/launch/rtabmap_extOdom_jetson.launch" >
+    <arg name="rtabmap_workingDirectory"      default="$(arg rtabmap_workingDirectory)" />
+    <arg name="database_path"                 default="$(arg database_path)"/>
+    <arg name="launch_prefix"                 default="$(arg launch_prefix)"/>
+    <arg name="rtabmap_args"                  default="$(arg rtabmap_args)"/>
+    <arg name="rtabmap_output"                default="screen" />
+    <arg name="map_frame_id"                  default="map" /> 
+    <arg name="frame_id"                      default="/base_link"/>
+    <arg name="odom_topic"                    default="/t265/odom/sample"/>
+    <arg name="rgb_topic"                     default="/d400/color/image_rect"/>
+    <arg name="camera_info_topic"             default="/d400/color/camera_info"/>
+    <arg name="depth_topic"                   default="/d400/aligned_depth_to_color/image_raw"/> -->  <!-- when align_depth=true ; image_raw is rectified --><!--
+    <arg name="depth_camera_info_topic"       default="/d400/aligned_depth_to_color/camera_info"/>
+    <arg name="rgbd_semantic_detection_sync"  default="$(arg enable_semanticSegmentation)"/>
+    <arg name="localization"                  default="false"/>
+    <arg name="threaded_mode"                 default="true"/>
+    <arg name="map_always_update"             default="true"/>
+    <arg name="rtabmap_detectionRate"         default="12"/>
+    <arg name="model_classes_file_path"       default="$(arg model_classes_file_path)"/>
+    <arg name="queue_size_rgbd"               default="$(arg queue_size_rgbd)"/>  
+    <arg name="queue_size"                    default="$(arg queue_size)"/>
+    <arg name="multi_level_cell_size"         default="0.05 0.05 0.05 0.05 0.05"/>  --><!-- 5 layers supported {ground, ceiling, static, movable, dynamic} resolution of each octree --><!--
+    <arg name="multi_level_cell_name"         default="ground ceiling static movable dynamic"/>   --><!-- Name of octree per layer. --><!--
+    
+    <arg name="raytracing"                            default="false"/> --><!-- this occurs at the occupancy grid, takes too long and afects mapping --><!--
+    <arg name="octomap_raytracing"                    default="true"/>  --><!-- raytracing at the semantic octomap update. uses grid_raytracingMaxRange to set the max range --><!--
+    <arg name="grid_rayTracingStartOffset"            default="0.25"/>
+    <arg name="grid_rayTracingMaxRange"               default="4"/>
+    <arg name="grid_rayTracingVertBoundaryMaxHeight"  default="0.7"/>   --><!-- relative to the base_link position --><!--
+    <arg name="grid_rayTracingCellSize"               default="0.05"/>
+    <arg name="grid_rayTracingFOVSizeFactor"          default="0.95"/>
+    <arg name="grid_rayTracingClipVertBoundary"       default="true"/>
+    <arg name="grid_maxGroundHeight"                  default="0.0"/>
+    <arg name="grid_semanticDepthFusionCorrection"    default="false"/>
+    <arg name="grid_semanticGroundCorrection"         default="true"/>
+    <arg name="grid_outlierRemoval"                   default="true"/>
+    <arg name="grid_octomap_ground_min_threshold"     default="$(arg grid_octomap_ground_min_threshold)"/>
+    <arg name="grid_octomap_ground_max_threshold"     default="$(arg grid_octomap_ground_max_threshold)"/>
+    <arg name="grid_octomap_ground_offset_height"     default="$(arg grid_octomap_ground_offset_height)"/>
+    <arg name="grid_maxObstacleHeightAboveGnd"        default="$(arg grid_maxObstacleHeightAboveGnd)"/>
+    <arg name="publish_obstacles_bbx_min_x"           default="$(arg publish_obstacles_bbx_min_x)"/> --><!-- must be negative --><!--
+    <arg name="publish_obstacles_bbx_min_y"           default="$(arg publish_obstacles_bbx_min_y)"/> --><!-- must be negative --><!--
+    <arg name="publish_obstacles_bbx_min_z"           default="$(arg publish_obstacles_bbx_min_z)"/> --><!-- must be negative --><!--
+    <arg name="publish_obstacles_bbx_max_x"           default="$(arg publish_obstacles_bbx_max_x)"/> --><!-- must be positive --><!--
+    <arg name="publish_obstacles_bbx_max_y"           default="$(arg publish_obstacles_bbx_max_y)"/> --><!-- must be positive --><!--
+    <arg name="publish_obstacles_bbx_max_z"           default="$(arg publish_obstacles_bbx_max_z)"/> --><!-- must be positive --><!--
+    <arg name="obstacle_feedback_grid_resolution"     default="$(arg obstacle_feedback_grid_resolution)"/>
+    <arg name="obstacle_feedback_min_connected_component_size" default="$(arg obstacle_feedback_min_connected_component_size)"/>
+  </include>
+  -->
+
+  <!-- PUMA/CAPRA -->
+  <include file="$(find navmap_core)/launch/rtk.launch">
+  </include>
+
+  
+</launch>
