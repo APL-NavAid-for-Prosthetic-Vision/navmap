@@ -77,22 +77,22 @@ class NavmapPerformance():
     axes[0].set_title('RTAB-Map single-thread', fontsize=18)
     axes[0].set_ylabel('a)', loc='top', rotation='horizontal', fontweight='bold', fontsize=16)
     # axes[0].set_ylabel('Y-axis time-elapsed [secs]')
-    axes[0].yaxis.set_ticks(np.arange(0, 4, 1.0))
+    axes[0].yaxis.set_ticks(np.arange(0, 5, 1.0))
     
     axes[1].set_title('Preprocessing thread', fontsize=18)
     axes[1].set_ylabel('b)', loc='top', rotation='horizontal', fontweight='bold', fontsize=16)
     # axes[1].set_ylabel('Y-axis time-elapsed [secs]')
-    axes[1].yaxis.set_ticks(np.arange(0, 0.38, 0.1))
+    axes[1].yaxis.set_ticks(np.arange(0, 1.0, 0.1))
     
     axes[2].set_title('RTAB-Map thread', fontsize=18)
     axes[2].set_ylabel('c)', loc='top', rotation='horizontal', fontweight='bold', fontsize=16)
     # axes[2].set_ylabel('Y-axis time-elapsed [secs]')
-    #axes[2].yaxis.set_ticks(np.arange(0, 1.2, 0.3))
+    axes[2].yaxis.set_ticks(np.arange(0, 20.0, 0.5))
     
     axes[3].set_title('Map Manager thread', fontsize=18)
     axes[3].set_ylabel('d)', loc='top', rotation='horizontal', fontweight='bold',fontsize=16)
     # axes[3].set_ylabel('Y-axis time-elapsed [secs]')
-    #axes[3].yaxis.set_ticks(np.arange(0, 4.5, 0.3))
+    axes[3].yaxis.set_ticks(np.arange(0, 30.0, 4.0))
     
     # Create another new figure 
     fig_gnd = plt.figure(figsize=(8,4))  
