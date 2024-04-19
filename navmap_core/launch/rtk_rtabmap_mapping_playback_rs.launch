@@ -110,55 +110,9 @@
     <arg name="publish_obstacles_bbx_max_z"           default="$(arg publish_obstacles_bbx_max_z)"/> <!-- must be positive -->
   </include>
 
-  <!-- AR Tag Detection -->
-    <group if="$(arg use_landmarks)">
-        <node pkg="navmap_landmark" type="aruco_landmarks" name="aruco_landmarks" output="screen">
-            <remap from="/camera_info"          to="/d400/color/camera_info"/>
-            <param name="image_is_rectified"    value="true"/>
-            <param name="marker_size"           value= "0.18"/> <!-- correct value (letter size tags) is "0.2" but use "0.18" to brings tags closer off the walls --> <!-- "0.914" --> 
-            <param name="marker_id"             value="1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20"/>
-            <param name="reference_frame"       value="base_link"/>
-            <param name="camera_frame"          value="d400_color_optical_frame"/>
-            <param name="marker_frame"          value="aruco_marker_frame"/>
-            <param name="auto_export_landmarks" value="true"/>
-        </node>
-    </group>
-
-  <!-- PARAMS PUMA/CAPRA CONFIG -->
-  <arg name="platform_name"         default="device_base"/>
-  <arg name="ugv_config_file"       default="biped_rs_platform_environment.yaml"/>
-  <arg name="ugv_config_file_path"  default="$(find navmap_core)/config/$(arg ugv_config_file)"/>
-  <arg name="use_simulator"         default="false"/>  <!-- True to use the simulator -->
-
-  <param name="/platform_names"     value="$(arg platform_name)"/>
-
-  <!-- PUMA/CAPRA ENVIRONMENT -->
-  <include file="$(find ugv_simulator)/launch/base/base_environment.launch">
-    <arg name="environment_yaml"    value="$(find navmap_core)/config/biped_interface_environment.yaml"/>
-    <arg name="use_rviz"            value="false"/>
-    <arg name="use_static_map"      value="false"/>
+  <!-- PUMA/CAPRA -->
+  <include file="$(find navmap_core)/launch/rtk.launch">
   </include>
-
-  <!-- PUMA/CAPRA PLATFORM -->
-  <!-- ctrl_prefix_args : { xterm -e gdb -ex run - -args } launch-prefix args to pass for gdb debugging for the controller node-->
-  <include file="$(find ugv_simulator)/launch/base/base_platform.launch">
-    <arg name="ugv_name"                value="$(arg platform_name)"/>
-    <arg name="platform_yaml"           value="$(arg ugv_config_file_path)" />
-    <arg name="use_simulator"           value="$(arg use_simulator)" />
-    <arg name="use_controller"          value="true"/>
-    <arg name="use_estimator"           value="true"/>
-    <arg name="estimator_node"          value="ugv_odometry_estimator_node"/>
-    <arg name="use_platform_map"        value="false"/>
-    <arg name="use_map_converter"       value="false"/>
-    <arg name="ctrl_prefix_args"        value=""/>
-    <arg name="estimator_prefix_args"   value=""/>   
-  </include>
-
-  <!-- GOAL NODE is commented out when using external goal manager -->
-  <!--
-  <node name="ugv_goal_node" pkg="ugv_goal" type="ugv_goal_node" output="screen" >
-  </node>
-  -->
 
   <!-- **********  ROSBAG playback ********** -->
 

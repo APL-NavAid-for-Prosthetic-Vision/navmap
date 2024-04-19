@@ -84,11 +84,11 @@
     <arg name="octomap_raytracing"                    default="true"/>   <!-- Default: true. raytracing at the semantic octomap update. uses grid_raytracingMaxRange to set the max range -->
     <arg name="grid_rayTracingStartOffset"            default="0.25"/>
     <arg name="grid_rayTracingMaxRange"               default="4"/>
-    <arg name="grid_rayTracingVertBoundaryMaxHeight"  default="0.5"/>    <!-- relative to the base_link position -->
+    <arg name="grid_rayTracingVertBoundaryMaxHeight"  default="0.7"/>    <!-- relative to the base_link position -->
     <arg name="grid_rayTracingCellSize"               default="0.05"/>
     <arg name="grid_rayTracingFOVSizeFactor"          default="0.95"/>
     <arg name="grid_rayTracingClipVertBoundary"       default="true"/>
-    <arg name="grid_maxGroundHeight"                  default="0.0"/>
+    <arg name="grid_maxGroundHeight"                  default="0.0"/>    <!-- pre processing - additional ground offset -->
     <arg name="grid_semanticDepthFusionCorrection"    default="false"/>  <!-- NOT in USE -->
     <arg name="grid_semanticGroundCorrection"         default="true"/>
     <arg name="grid_outlierRemoval"                   default="true"/>

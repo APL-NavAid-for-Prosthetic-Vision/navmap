@@ -27,6 +27,11 @@
         pkg="tf" 
         type="static_transform_publisher"  
         args="0.0 0.0 0.0 0.0 0.0 0.0 /t265_pose_frame /base_link 100"/>
+
+  <node name="map_to_world"
+        pkg="tf"
+        type="static_transform_publisher"
+        args="0 0 0 0 0 0 /map /world 100" />
   
   <!-- Object Recognition node -->
   <arg name="enable_semanticSegmentation" default="true"/>
@@ -104,8 +109,8 @@
     <arg name="grid_rayTracingCellSize"               default="0.05"/>
     <arg name="grid_rayTracingFOVSizeFactor"          default="0.95"/>
     <arg name="grid_rayTracingClipVertBoundary"       default="true"/>
-    <arg name="grid_maxGroundHeight"                  default="0.0"/>
-    <arg name="grid_semanticDepthFusionCorrection"    default="false"/>
+    <arg name="grid_maxGroundHeight"                  default="0.0"/>    <!-- pre processing - additional ground offset -->
+    <arg name="grid_semanticDepthFusionCorrection"    default="false"/>  <!-- NOT in USE -->
     <arg name="grid_semanticGroundCorrection"         default="true"/>
     <arg name="grid_outlierRemoval"                   default="true"/>
     <arg name="grid_octomap_ground_min_threshold"     default="$(arg grid_octomap_ground_min_threshold)"/>
@@ -127,10 +132,5 @@
   <include file="$(find navmap_core)/launch/rtk.launch">
   </include>
 
-
-  <node name="map_to_world"
-        pkg="tf"
-        type="static_transform_publisher"
-        args="0 0 0 0 0 0 /map /world 100" />
   
 </launch>
