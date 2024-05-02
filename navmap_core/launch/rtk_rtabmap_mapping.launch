@@ -4,6 +4,7 @@
   
   <!-- set logging level -->
   <env name="ROSCONSOLE_CONFIG_FILE" value="$(find navmap_core)/config/roscon/rosconsole_warn.conf"/>
+  <!-- <env name="ROSCONSOLE_CONFIG_FILE" value="$(find navmap_core)/config/roscon/rosconsole_info.conf"/> -->
 
   <!-- rtabmap configuration -->
   <arg name="rtabmap_workingDirectory" default="$(env HOME)/workspace/rtabmap"/>
@@ -64,14 +65,22 @@
   <arg name="grid_octomap_ground_offset_height"     default="0.15"/>
   <arg name="grid_maxObstacleHeightAboveGnd"        default="2"/>
 
-  <!-- for obstacle bounding box used for more efficient visualization in RVIZ
-       and used for local obstacle tracking and avoidance alerts -->
-  <arg name="publish_obstacles_bbx_min_x"           default="-5.0"/> <!-- must be negative -->
-  <arg name="publish_obstacles_bbx_min_y"           default="-5.0"/> <!-- must be negative -->
+  <!-- for obstacle bounding box used for more efficient visualization in RVIZ -->
+  <arg name="publish_obstacles_bbx_min_x"           default="-15.0"/> <!-- must be negative -->
+  <arg name="publish_obstacles_bbx_min_y"           default="-15.0"/> <!-- must be negative -->
   <arg name="publish_obstacles_bbx_min_z"           default="-2.0"/> <!-- must be negative -->
-  <arg name="publish_obstacles_bbx_max_x"           default="5.0"/> <!-- must be positive -->
-  <arg name="publish_obstacles_bbx_max_y"           default="5.0"/> <!-- must be positive -->
+  <arg name="publish_obstacles_bbx_max_x"           default="15.0"/> <!-- must be positive -->
+  <arg name="publish_obstacles_bbx_max_y"           default="15.0"/> <!-- must be positive -->
   <arg name="publish_obstacles_bbx_max_z"           default="0.5"/> <!-- must be positive -->
+
+  <!-- for obstacle bounding box used for  local obstacle tracking and avoidance alerts -->
+  <arg name="obstacles_feedback_bbx_min_range_x"    default="-4.0"/> <!-- must be negative -->
+  <arg name="obstacles_feedback_bbx_min_range_y"    default="-4.0"/> <!-- must be negative -->
+  <arg name="obstacles_feedback_bbx_min_range_z"    default="-1.0"/> <!-- must be negative -->
+  <arg name="obstacles_feedback_bbx_max_range_x"    default="4.0"/> <!-- must be positive -->
+  <arg name="obstacles_feedback_bbx_max_range_y"    default="4.0"/> <!-- must be positive -->
+  <arg name="obstacles_feedback_bbx_max_range_z"    default="0.5"/> <!-- must be positive -->
+    
 
   <arg name="obstacle_feedback_grid_resolution"     default="10"/>
   <arg name="obstacle_feedback_min_connected_component_size" default="5"/>

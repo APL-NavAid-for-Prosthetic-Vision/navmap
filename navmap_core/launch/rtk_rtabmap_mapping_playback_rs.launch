@@ -50,14 +50,22 @@
   <arg name="grid_octomap_ground_offset_height"     default="0.15"/>
   <arg name="grid_maxObstacleHeightAboveGnd"        default="2"/>
 
-  <!-- for obstacle bounding box used for more efficient visualization in RVIZ
-       and used for local obstacle tracking and avoidance alerts -->
-  <arg name="publish_obstacles_bbx_min_x"           default="-5.0"/> <!-- must be negative -->
-  <arg name="publish_obstacles_bbx_min_y"           default="-5.0"/> <!-- must be negative -->
+  <!-- for obstacle bounding box used for more efficient visualization in RVIZ -->
+  <arg name="publish_obstacles_bbx_min_x"           default="-15.0"/> <!-- must be negative -->
+  <arg name="publish_obstacles_bbx_min_y"           default="-15.0"/> <!-- must be negative -->
   <arg name="publish_obstacles_bbx_min_z"           default="-2.0"/> <!-- must be negative -->
-  <arg name="publish_obstacles_bbx_max_x"           default="5.0"/> <!-- must be positive -->
-  <arg name="publish_obstacles_bbx_max_y"           default="5.0"/> <!-- must be positive -->
+  <arg name="publish_obstacles_bbx_max_x"           default="15.0"/> <!-- must be positive -->
+  <arg name="publish_obstacles_bbx_max_y"           default="15.0"/> <!-- must be positive -->
   <arg name="publish_obstacles_bbx_max_z"           default="0.5"/> <!-- must be positive -->
+
+  <!-- for obstacle bounding box used for  local obstacle tracking and avoidance alerts -->
+  <arg name="obstacles_feedback_bbx_min_range_x"    default="-4.0"/> <!-- must be negative -->
+  <arg name="obstacles_feedback_bbx_min_range_y"    default="-4.0"/> <!-- must be negative -->
+  <arg name="obstacles_feedback_bbx_min_range_z"    default="-1.0"/> <!-- must be negative -->
+  <arg name="obstacles_feedback_bbx_max_range_x"    default="4.0"/> <!-- must be positive -->
+  <arg name="obstacles_feedback_bbx_max_range_y"    default="4.0"/> <!-- must be positive -->
+  <arg name="obstacles_feedback_bbx_max_range_z"    default="0.5"/> <!-- must be positive -->
+  
 
   <include file="$(find rtabmap_ros)/launch/rtabmap_extOdom_jetson.launch" >
     <arg name="rtabmap_workingDirectory"      default="$(arg rtabmap_workingDirectory)" />
