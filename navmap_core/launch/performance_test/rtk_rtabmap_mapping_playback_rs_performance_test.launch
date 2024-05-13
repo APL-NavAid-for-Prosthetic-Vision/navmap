@@ -37,7 +37,7 @@
   <arg name="database_path"            default="$(env HOME)/workspace/rtabmap/rtabmap.db"/>
 
   <arg name="use_sim_time"             default="true"/>
-  <arg name="use_landmarks"            default="false"/>
+  <arg name="use_aruco_tag_landmarks"            default="false"/>
   
   <arg if="$(arg enable_semanticSegmentation)"     name="queue_size_rgbd"  default="200"/>
   <arg unless="$(arg enable_semanticSegmentation)" name="queue_size_rgbd"  default="30"/>
@@ -130,7 +130,7 @@
   </include>
 
   <!-- AR Tag Detection -->
-    <group if="$(arg use_landmarks)">
+    <group if="$(arg use_aruco_tag_landmarks)">
         <node pkg="navmap_landmark" type="aruco_landmarks" name="aruco_landmarks" output="screen">
             <remap from="/camera_info"          to="/d400/color/camera_info"/>
             <param name="image_is_rectified"    value="true"/>
