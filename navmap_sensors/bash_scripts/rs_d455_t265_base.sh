@@ -24,7 +24,14 @@ wait $D455
 printf "First Realsense D455 topic is published!\n\n"
 
 
-
-
 # Kill all xterm
 xterm -iconic -e python $directory/kill_xterm.py --wait &
+#
+# NOTE: -iconic option doesn't work for minimizing the window; also tried other options
+#       below, none of which provide the desired effect of minimizing the python window.
+#       This is an obstacle, since the python window comes up after a long wait and may
+#       occlude the argus node output window used to interface with the Argus.
+#
+#(xterm -iconic -e python $directory/kill_xterm.py --wait &); xdotool windowminimize $(xdotool search --sync --class xterm |head -1)
+#(xterm -iconic -e python $directory/kill_xterm.py --wait &); for id in $(xdotool search --sync --class xterm | head -10); do xdotool windowminimize $id; done
+#pkill xterm
